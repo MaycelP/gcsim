@@ -10001,6 +10001,152 @@
       "radius": 3
     }
   ],
+  "nefer": [
+    {
+      "ability": "attack",
+      "name": "N1",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 0.5,
+      "radius": 1.5
+    },
+    {
+      "ability": "attack",
+      "name": "N2",
+      "shape": "Box",
+      "center": "Player",
+      "offset_y": 1.2,
+      "box_x": 2,
+      "box_y": 3.5
+    },
+    {
+      "ability": "attack",
+      "name": "N3-1",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 1.2,
+      "radius": 2.1
+    },
+    {
+      "ability": "attack",
+      "name": "N3-2",
+      "shape": "Box",
+      "center": "Player",
+      "offset_y": -0.3,
+      "box_x": 2.5,
+      "box_y": 3
+    },
+    {
+      "ability": "attack",
+      "name": "N4",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 1,
+      "radius": 2.5
+    },
+    {
+      "ability": "charge",
+      "name": "CA",
+      "shape": "Circle",
+      "center": "PrimaryTarget",
+      "radius": 3
+    },
+    {
+      "ability": "charge",
+      "name": "Phantasm-Nefer-1",
+      "shape": "Circle",
+      "center": "PrimaryTarget",
+      "radius": 3.5
+    },
+    {
+      "ability": "charge",
+      "name": "Phantasm-Nefer-2",
+      "note": "Also the C6 Lunar-Bloom version of this hit.",
+      "shape": "Circle",
+      "center": "PrimaryTarget",
+      "radius": 4
+    },
+    {
+      "ability": "charge",
+      "name": "Phantasm-Shade-1",
+      "shape": "Circle",
+      "center": "PrimaryTarget",
+      "radius": 3.3
+    },
+    {
+      "ability": "charge",
+      "name": "Phantasm-Shade-2",
+      "shape": "Circle",
+      "center": "PrimaryTarget",
+      "radius": 3.3
+    },
+    {
+      "ability": "charge",
+      "name": "Phantasm-Shade-3",
+      "shape": "Circle",
+      "center": "PrimaryTarget",
+      "radius": 4
+    },
+    {
+      "ability": "charge",
+      "name": "C6-Extra",
+      "shape": "Circle",
+      "center": "PrimaryTarget",
+      "radius": 4.5
+    },
+    {
+      "ability": "low_plunge",
+      "name": "Collision",
+      "shape": "Circle",
+      "center": "Player",
+      "radius": 1.5
+    },
+    {
+      "ability": "low_plunge",
+      "name": "Low-Plunge",
+      "shape": "Circle",
+      "center": "Player",
+      "radius": 3
+    },
+    {
+      "ability": "high_plunge",
+      "name": "Collision",
+      "shape": "Circle",
+      "center": "Player",
+      "radius": 1.5
+    },
+    {
+      "ability": "high_plunge",
+      "name": "High-Plunge",
+      "shape": "Circle",
+      "center": "Player",
+      "radius": 3.5
+    },
+    {
+      "ability": "skill",
+      "name": "E",
+      "shape": "Circle",
+      "center": "PrimaryTarget",
+      "radius": 5
+    },
+    {
+      "ability": "burst",
+      "name": "Q-1",
+      "note": "Both hits come from a gadget 5 m ahead of the player.",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 5,
+      "radius": 6.5
+    },
+    {
+      "ability": "burst",
+      "name": "Q-2",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 5,
+      "radius": 6.5
+    }
+  ],
   "neuvillette": [
     {
       "ability": "attack",

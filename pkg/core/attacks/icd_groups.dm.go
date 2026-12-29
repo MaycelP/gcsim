@@ -52,6 +52,7 @@ const (
 	ICDGroupMizukiSkill
 	ICDGroupNahidaSkill
 	ICDGroupNaviaBurst
+	ICDGroupNeferExtraAttack
 	ICDGroupNilou
 	ICDGroupOdetteDanceDuo
 	ICDGroupOroronElementalBurst
@@ -121,6 +122,7 @@ var ICDGroupResetTimer = []int{
 	ICDGroupMizukiSkill:               72,   // 1.2s
 	ICDGroupNahidaSkill:               60,   // 1s
 	ICDGroupNaviaBurst:                720,  // 12s
+	ICDGroupNeferExtraAttack:          18,   // 0.3s
 	ICDGroupNilou:                     114,  // 1.9s
 	ICDGroupOdetteDanceDuo:            180,  // 3s
 	ICDGroupOroronElementalBurst:      180,  // 3s
@@ -190,6 +192,7 @@ var ICDGroupEleApplicationSequence = [][]float64{
 	ICDGroupMizukiSkill:               {1.0, 0.0, 0.0, 0.0},
 	ICDGroupNahidaSkill:               {1.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
 	ICDGroupNaviaBurst:                {1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0},
+	ICDGroupNeferExtraAttack:          {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0},
 	ICDGroupNilou:                     {1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0},
 	ICDGroupOdetteDanceDuo:            {1.0, 0.0, 0.0, 0.0},
 	ICDGroupOroronElementalBurst:      {1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
@@ -259,6 +262,7 @@ var ICDGroupDamageSequence = [][]float64{
 	ICDGroupMizukiSkill:               {1.0, 1.0, 1.0, 1.0},
 	ICDGroupNahidaSkill:               {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0},
 	ICDGroupNaviaBurst:                {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0},
+	ICDGroupNeferExtraAttack:          {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0},
 	ICDGroupNilou:                     {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0},
 	ICDGroupOdetteDanceDuo:            {1.0, 1.0, 1.0, 1.0},
 	ICDGroupOroronElementalBurst:      {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0},

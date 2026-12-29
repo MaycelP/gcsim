@@ -207,6 +207,24 @@
       "desc": "Number of Crystal Shrapnel stacks."
     }
   ],
+  "nefer": [
+    {
+      "field": ".nefer.dance",
+      "desc": "Frames of Shadow Dance left (0 outside Shadow Dance)."
+    },
+    {
+      "field": ".nefer.phantasm",
+      "desc": "Phantasm Performance charges left in the current Shadow Dance (0 outside Shadow Dance)."
+    },
+    {
+      "field": ".nefer.seeds",
+      "desc": "Seeds of Deceit on the field."
+    },
+    {
+      "field": ".nefer.veil",
+      "desc": "Current Veil of Falsehood stacks (0-3, 0-5 at C2)."
+    }
+  ],
   "neuvillette": [
     {
       "field": ".neuvillette.droplets",

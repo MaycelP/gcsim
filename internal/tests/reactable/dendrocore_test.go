@@ -82,6 +82,72 @@ func TestModifyDendroCore(t *testing.T) {
 	}
 }
 
+// test replacing dendro cores before they spawn
+func TestReplaceDendroCore(t *testing.T) {
+	c, _ := makeCore(1)
+	err := c.Init()
+	if err != nil {
+		t.Errorf("error initializing core: %v", err)
+		t.FailNow()
+	}
+	cores := 0
+	c.Events.Subscribe(event.OnDendroCore, func(args ...any) {
+		cores++
+	}, "count-cores")
+	replace := true
+	err = c.Combat.SetDendroCoreReplacer(func(a *info.AttackEvent) func(info.Point) info.Gadget {
+		if !replace {
+			return nil
+		}
+		return func(pos info.Point) info.Gadget {
+			return &fakeCore{
+				Gadget: gadget.New(c, pos, 0.2, info.GadgetTypTest),
+			}
+		}
+	})
+	if err != nil {
+		t.Fatalf("error setting replacer: %v", err)
+	}
+	if err := c.Combat.SetDendroCoreReplacer(nil); err == nil {
+		t.Errorf("expected an error setting a second replacer")
+	}
+
+	bloom := func() {
+		c.QueueAttackEvent(&info.AttackEvent{
+			Info: info.AttackInfo{
+				Element:    attributes.Dendro,
+				Durability: 25,
+			},
+			Pattern: combat.NewCircleHitOnTarget(info.Point{}, nil, 100),
+		}, 0)
+		advanceCoreFrame(c)
+		c.QueueAttackEvent(&info.AttackEvent{
+			Info: info.AttackInfo{
+				Element:    attributes.Hydro,
+				Durability: 50,
+			},
+			Pattern: combat.NewCircleHitOnTarget(info.Point{}, nil, 100),
+		}, 0)
+		for range dendrocore.Delay + 1 {
+			advanceCoreFrame(c)
+		}
+	}
+
+	bloom()
+	if c.Combat.GadgetCount() != 1 || cores != 0 {
+		t.Errorf("expected 1 gadget and no dendro core, got %v gadgets and %v cores", c.Combat.GadgetCount(), cores)
+	}
+	if _, ok := c.Combat.Gadget(0).(*fakeCore); !ok {
+		t.Errorf("gadget is not the replacement")
+	}
+
+	replace = false
+	bloom()
+	if cores == 0 {
+		t.Errorf("expected a dendro core once the replacer declines")
+	}
+}
+
 type fakeCore struct {
 	*gadget.Gadget
 }

@@ -22,6 +22,7 @@ const (
 	GadgetTypPolestarField
 	GadgetTypStellarVortex
 	GadgetTypWanderingVortex // From Vodyanitsa A1
+	GadgetTypSeedOfDeceit    // From Nefer A1
 	GadgetTypTest
 	EndGadgetTyp
 )

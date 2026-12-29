@@ -67,7 +67,9 @@ type Handler struct {
 
 	verdantDewExpiryFrame int
 	verdantDew            int
-	partialDewCount       int
+	partialDew            float64
+	verdantDewRateMods    []verdantDewMod
+	verdantDewSources     []verdantDewMod
 
 	moonridgeDew int
 }

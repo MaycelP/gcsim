@@ -12,23 +12,77 @@ const (
 	maxPartialDew      = 146
 )
 
-// this has to be checked after the animation handler, since the task is set by the handler
-func (h *Handler) verdantDewTick() {
-	if h.verdantDew >= 3 || h.verdantDewExpiryFrame < *h.F {
-		return
-	}
-	h.verdantDewGen()
+// verdantDewMod is a Verdant Dew rate modifier or an extra source of dew.
+// amount is read every frame; 0 means the modifier is currently off.
+type verdantDewMod struct {
+	key    string
+	amount func() float64
 }
 
-func (h *Handler) verdantDewGen() {
-	if h.verdantDewExpiryFrame == *h.F {
-		h.Log.NewEvent("verdant dew generation stopped", glog.LogElementEvent, -1)
+func addVerdantDewMod(mods []verdantDewMod, key string, amount func() float64) []verdantDewMod {
+	for i := range mods {
+		if mods[i].key == key {
+			mods[i].amount = amount
+			return mods
+		}
+	}
+	return append(mods, verdantDewMod{key: key, amount: amount})
+}
+
+// AddVerdantDewRateMod adds (or replaces, by key) a Verdant Dew generation
+// rate modifier: the dew gained each frame is multiplied by 1 + the sum of
+// every modifier's amount (e.g. 0.25 for 25% faster).
+func (h *Handler) AddVerdantDewRateMod(key string, amount func() float64) {
+	h.verdantDewRateMods = addVerdantDewMod(h.verdantDewRateMods, key, amount)
+}
+
+// AddVerdantDewSource adds (or replaces, by key) a source of Verdant Dew that needs no recent
+// Lunar-Bloom. amount is partial dew per frame: the base is 1 (12 per 0.1 s in game) and 146
+// partials make a dew.
+func (h *Handler) AddVerdantDewSource(key string, amount func() float64) {
+	h.verdantDewSources = addVerdantDewMod(h.verdantDewSources, key, amount)
+}
+
+// PartialVerdantDew returns the partial dew gathered toward the next dew.
+func (h *Handler) PartialVerdantDew() float64 {
+	return h.partialDew
+}
+
+// this has to be checked after the animation handler, since the task is set by the handler
+func (h *Handler) verdantDewTick() {
+	if h.verdantDew >= 3 {
+		return
 	}
 
-	h.partialDewCount++
-	if h.partialDewCount >= maxPartialDew {
+	gain := 0.0
+	if h.verdantDewExpiryFrame >= *h.F {
+		if h.verdantDewExpiryFrame == *h.F {
+			h.Log.NewEvent("verdant dew generation stopped", glog.LogElementEvent, -1)
+		}
+		gain = 1
+	}
+	for _, s := range h.verdantDewSources {
+		if v := s.amount(); v > 0 {
+			gain += v
+		}
+	}
+	if gain <= 0 {
+		return
+	}
+	if len(h.verdantDewRateMods) > 0 {
+		mult := 1.0
+		for _, m := range h.verdantDewRateMods {
+			mult += m.amount()
+		}
+		gain *= mult
+	}
+
+	// The overflow above a full dew carries over, so modifiers change the long-run rate by
+	// exactly their amount. Whether the game keeps the overflow is not known.
+	h.partialDew += gain
+	if h.partialDew >= maxPartialDew {
 		h.AddVerdantDew()
-		h.partialDewCount = 0
+		h.partialDew -= maxPartialDew
 	}
 }
 

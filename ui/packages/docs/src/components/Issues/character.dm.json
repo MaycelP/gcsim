@@ -23,6 +23,29 @@
   "mualani": [
     "Doing Mualani E-> Shark Bite -> Swap will trigger 2 or 3 yelan/xq waves. In game it only does 1. Do Mualani E -> Shark Bite -> Walk -> Swap to workaround this issue."
   ],
+  "nefer": [
+    "Frames are from the count credited above, with three changes: the Skill's cooldown starts with its hit (24 f, the count has 22); the normal Charged Attack's N1 and swap cancels are moved from 29 and 28 to 45, since they cannot come before its hit at 44; the shade hit times (next item).",
+    "Shade hit times: the ability data fixes their ratio (1 : 1.29 : 2.40 from the shade gadget's spawn), which the count's 15 / 23 / 25 f contradicts. Shade 3 is kept at +25 f from the Phantasm Performance start and shades 1-2 are placed by the ratio at +10 / +13.",
+    "Estimated, not counted: the Phantasm Performance success point (dew and charge spent) at +9 f (0.35 of an estimated 26 f clip); the C6 extra hit at +38 f (from the C6 gadget's data; the count has none); N4 -> CA is taken as N4 -> N1; the 2 f between dew arriving during a held Charged Attack and the Phantasm start.",
+    "The burst's ability start (Veil consumed, gadget spawned) is estimated at 98 f: the count's hits at 104 / 149 minus the gadget's own hit times. The ability data gives those as 0.02 and 0.17 of the gadget's Idle clip, whose length it does not give; the clip is taken to be the gadget's 5 s life (hits at +6 and +51 f), which the count's 45 f between the two hits supports.",
+    "Plunging Attack frames are Lisa's; no count exists for Nefer.",
+    "A dash or burst can cancel Phantasm Performance from +10 f (count) only with charge[cancel=1]; Nefer's second hit is lost only if the dash or burst comes before it lands (+24 f from the Phantasm Performance start, +44 f from the press). By default a dash or burst leaves at +25 f, the first frame after her second hit, so nothing is lost; that frame is not counted, the count gives only +10 f. Every other action waits for the full Phantasm Performance.",
+    "With Lauma (or another Lunar-Bloom Moonsign Benediction) in the party, both Base DMG bonuses are added. How several Benedictions combine is not known.",
+    "A4's extra Verdant Dew is read as a separate source of 6 per 0.1 s x (1 + min(max(0.001 x EM - 0.5, 0), 0.5)) while she Slithers in Shadow Dance within 5 s of a party Lunar-Bloom. Another reading is a multiplier on the base rate stepped per 100 EM.",
+    "C4's 25% faster Verdant Dew is applied to every source of dew, A4's included; the text does not say.",
+    "The burst's Veil of Falsehood bonus is read as Burst DMG Bonus on the burst's hits for 10 s; it could instead multiply the talent multiplier.",
+    "Seeds of Deceit have their own gadget type and do not count toward the 5 Dendro Core limit; whether they do in game is not known.",
+    "In Ascendant Gleam her Skill turns every party Bloom core into a Seed of Deceit for 15 s, so there is no Hyperbloom, Burgeon or core Bloom DMG in that window (Nilou's Bountiful Cores are replaced too).",
+    "She rushes to the target during her Skill, Charged Attack and Phantasm Performance; gcsim does not move the player, so those hits are centred on the target.",
+    "The normal Charged Attack and the Phantasm Performance hits share a tag in different attenuation groups and so use separate ICD counters.",
+    "The Charged Attack's Stamina is taken at the press for the route it expects (none for a Phantasm Performance, else 50, or 25 in Shadow Dance) and settled when the route resolves, at the charge completion or later: a Phantasm Performance costs none (a press without dew in Shadow Dance is refunded when dew arrives), a normal Charged Attack pays 50, or 25 in Shadow Dance, as it is when released (a press with dew that falls back to a normal Charged Attack because Shadow Dance ended pays then). The press itself still needs the Stamina of the route it expects. A held charge that goes on Slithering to wait for dew is given the press's Stamina back at the charge completion, so that Stamina does not shorten the Slither; the Slither then ends when dew arrives in Shadow Dance, when the hold frames are up, or when Stamina runs out. A normal Charged Attack released with less Stamina than its cost takes what is left (nothing if Stamina ran out) and still hits; whether the game does the same is not known.",
+    "Using the Skill or sprinting while Nefer Slithers does not end the Slither state in the ability data. This is not modelled: while a held Charged Attack has not resolved (before the 0.3 s charge completion, or while charge[hold=N] waits for dew), every next action, a Skill or a dash included, waits for the whole Charged Attack.",
+    "The shade and C6 gadgets are speed-synced to her animation in the ability data, so her hitlag is taken to delay their hits; the burst gadget is not synced, so her hitlag does not delay the burst's hits. Both are inferred from the data, not confirmed in game.",
+    "Shade 1 and her first Phantasm Performance hit land on the same frame; shade 1 is resolved first, so her hitlag does not delay it. Which the game resolves first is not known.",
+    "Shadow Dance ends on the frame she leaves the field. The ability data ends it on leaving the field; that this is immediate is inferred.",
+    "When Verdant Dew is gained faster than 1 partial per frame (A4, C4), the partial dew above a full dew is carried to the next one. Whether the game keeps or drops it is not known; with the base rate alone nothing is left over.",
+    "The Xingqiu / Yelan N0 start delay is not set (no count for it)."
+  ],
   "xianyun": [
     "Not all characters can plunge after a Adeptal Assistance boosted jump"
   ]

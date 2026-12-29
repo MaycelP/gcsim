@@ -26,11 +26,12 @@ type Gadget struct {
 }
 
 func New(c *core.Core, shp info.Shape, a *info.AttackEvent) *Gadget {
-	s := &Gadget{
-		srcFrame:  c.F,
-		CharIndex: a.Info.ActorIndex,
-	}
+	return NewAt(c, SpawnPoint(c, shp), a)
+}
 
+// SpawnPoint returns a random point for a Dendro Core created by a reaction on
+// a target with this shape.
+func SpawnPoint(c *core.Core, shp info.Shape) info.Point {
 	circ, ok := shp.(*info.Circle)
 	if !ok {
 		panic("rectangle target hurtbox is not supported for dendro core spawning")
@@ -38,7 +39,17 @@ func New(c *core.Core, shp info.Shape, a *info.AttackEvent) *Gadget {
 
 	// for simplicity, seeds spawn randomly at radius + 0.5
 	r := circ.Radius() + 0.5
-	s.Gadget = gadget.New(c, info.CalcRandomPointFromCenter(circ.Pos(), r, r, c.Rand), 2, info.GadgetTypDendroCore)
+	return info.CalcRandomPointFromCenter(circ.Pos(), r, r, c.Rand)
+}
+
+// NewAt creates a Dendro Core at pos.
+func NewAt(c *core.Core, pos info.Point, a *info.AttackEvent) *Gadget {
+	s := &Gadget{
+		srcFrame:  c.F,
+		CharIndex: a.Info.ActorIndex,
+	}
+
+	s.Gadget = gadget.New(c, pos, 2, info.GadgetTypDendroCore)
 	s.Duration = 300 // ??
 
 	char := s.Core.Player.ByIndex(a.Info.ActorIndex)

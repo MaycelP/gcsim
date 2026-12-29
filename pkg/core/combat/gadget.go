@@ -1,6 +1,7 @@
 package combat
 
 import (
+	"errors"
 	"math"
 
 	"github.com/genshinsim/gcsim/pkg/core/info"
@@ -76,4 +77,29 @@ func (h *Handler) GadgetCount() int {
 	}
 
 	return count
+}
+
+// DendroCoreReplacer returns nil to let a Bloom's Dendro Core spawn, or a builder for the
+// gadget that takes its place. It counts toward the core limit only as GadgetTypDendroCore.
+type DendroCoreReplacer func(a *info.AttackEvent) func(pos info.Point) info.Gadget
+
+// ErrDendroCoreReplacerSet is returned when a second replacer is set.
+var ErrDendroCoreReplacerSet = errors.New("a dendro core replacer is already set")
+
+// SetDendroCoreReplacer sets the replacer. Only one can be set.
+func (h *Handler) SetDendroCoreReplacer(f DendroCoreReplacer) error {
+	if h.dendroCoreReplacer != nil {
+		return ErrDendroCoreReplacerSet
+	}
+	h.dendroCoreReplacer = f
+	return nil
+}
+
+// DendroCoreReplacement returns the function building the gadget that replaces
+// the Dendro Core created by this reaction, or nil if the core should spawn.
+func (h *Handler) DendroCoreReplacement(a *info.AttackEvent) func(pos info.Point) info.Gadget {
+	if h.dendroCoreReplacer == nil {
+		return nil
+	}
+	return h.dendroCoreReplacer(a)
 }

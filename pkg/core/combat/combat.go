@@ -31,6 +31,8 @@ type Handler struct {
 	TotalDamage float64
 	gccount     int
 	keycount    info.TargetKey
+
+	dendroCoreReplacer DendroCoreReplacer
 }
 
 type Opt struct {

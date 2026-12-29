@@ -89,8 +89,24 @@ func (r *Reactable) tryQuickenBloom(a *info.AttackEvent) {
 }
 
 func (r *Reactable) addBloomGadget(a *info.AttackEvent) {
+	// a replacement (e.g. Nefer's Seeds of Deceit) is decided at the reaction
+	// and spawns where the core would have, instead of the core
+	replace := r.core.Combat.DendroCoreReplacement(a)
 	r.core.Tasks.Add(func() {
-		t := dendrocore.New(r.core, r.self.Shape(), a)
+		pos := dendrocore.SpawnPoint(r.core, r.self.Shape())
+		if replace != nil {
+			g := replace(pos)
+			r.core.Combat.AddGadget(g)
+			r.core.Log.NewEvent(
+				"dendro core replaced",
+				glog.LogElementEvent,
+				a.Info.ActorIndex,
+			).
+				Write("src", g.Src()).
+				Write("key", g.Key())
+			return
+		}
+		t := dendrocore.NewAt(r.core, pos, a)
 		r.core.Combat.AddGadget(t)
 		r.core.Events.Emit(event.OnDendroCore, t, a)
 		r.core.Log.NewEvent(

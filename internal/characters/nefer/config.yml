@@ -1,0 +1,236 @@
+use: pipeline
+kind: character
+name: nefer
+
+# The normal Charged Attack uses the Nefer_ExtraAttack attenuation group
+# (0.3 s reset, every hit applies). Phantasm Performance's two hits by Nefer
+# use the same tag in the default group, so they use ICDTagExtraAttack with
+# ICDGroupDefault.
+override:
+  icd_group:
+    NeferExtraAttack:
+      name: Nefer_ExtraAttack
+
+combat:
+  icd_groups:
+    - NeferExtraAttack
+
+talents:
+  - attack:
+      - attack(1-Hit DMG)
+      - attack(2-Hit DMG)
+      - - attack(3-Hit DMG)
+        - attack(3-Hit DMG)
+      - attack(4-Hit DMG)
+  - charge: attack(Charged Attack DMG)
+  - collision: attack(Plunge DMG)
+  - lowPlunge: attack(Low/High Plunge DMG)
+  - highPlunge: attack(Low/High Plunge DMG|1)
+
+  - skillAtk: skill(Skill DMG)
+  - skillEM: skill(Skill DMG|1)
+  - phantasm1Atk: skill(Phantasm Performance 1-Hit DMG (Nefer))
+  - phantasm1EM: skill(Phantasm Performance 1-Hit DMG (Nefer)|1)
+  - phantasm2Atk: skill(Phantasm Performance 2-Hit DMG (Nefer))
+  - phantasm2EM: skill(Phantasm Performance 2-Hit DMG (Nefer)|1)
+  - shade:
+      - skill(Phantasm Performance 1-Hit DMG (Shades))
+      - skill(Phantasm Performance 2-Hit DMG (Shades))
+      - skill(Phantasm Performance 3-Hit DMG (Shades))
+
+  - burst1Atk: burst(1-Hit DMG)
+  - burst1EM: burst(1-Hit DMG|1)
+  - burst2Atk: burst(2-Hit DMG)
+  - burst2EM: burst(2-Hit DMG|1)
+  - burstVeil: burst(DMG Bonus)
+
+  - a1VeilMax: a1#0 # 3 stacks
+  - a1VeilDur: a1#1 # 9 s
+  - a1VeilEM: a1#2 # 100
+  - a1VeilEMDur: a1#3 # 8 s
+  - a1SeedWindow: a1#4 # 15 s
+  - a1VeilFactor: a1#5 # 8% per stack
+  - a4Speed: a4#0 # 6 per 0.1 s
+  - a4Window: a4#1 # 5 s
+  - a4EMMin: a4#2 # 500
+  - a4Factor: a4#3 # 0.001 per EM
+  - a4Max: a4#4 # 0.5
+  - c1Bonus: c1#0 # 0.6
+  - c2Stacks: c2#0 # 2
+  - c2Dur: c2#1 # 5 s
+  - c2EM: c2#2 # 200
+  - c4DewRate: c4#0 # 0.25
+  - c4Linger: c4#1 # 4.5 s
+  - c4Shred: c4#2 # 0.2
+  - c6Hit2: c6#0 # 0.85
+  - c6Extra: c6#1 # 1.2
+  - c6Elevation: c6#2 # 0.15
+
+docs:
+  frames:
+    - count: https://docs.google.com/spreadsheets/d/1VpqRMv7FHPayKm9PBbazJs6gL2pr4Ka2F-EI0VgkpDQ/
+      count_credit: caramielle.
+      video: https://youtu.be/QeYtpxgiZeo
+      video_credit: caramielle.
+  fields:
+    .nefer.veil: Current Veil of Falsehood stacks (0-3, 0-5 at C2).
+    .nefer.phantasm: Phantasm Performance charges left in the current Shadow Dance (0 outside Shadow Dance).
+    .nefer.dance: Frames of Shadow Dance left (0 outside Shadow Dance).
+    .nefer.seeds: Seeds of Deceit on the field.
+  issues:
+    - "Frames are from the count credited above, with three changes: the Skill's cooldown starts with its hit (24 f, the count has 22); the normal Charged Attack's N1 and swap cancels are moved from 29 and 28 to 45, since they cannot come before its hit at 44; the shade hit times (next item)."
+    - "Shade hit times: the ability data fixes their ratio (1 : 1.29 : 2.40 from the shade gadget's spawn), which the count's 15 / 23 / 25 f contradicts. Shade 3 is kept at +25 f from the Phantasm Performance start and shades 1-2 are placed by the ratio at +10 / +13."
+    - "Estimated, not counted: the Phantasm Performance success point (dew and charge spent) at +9 f (0.35 of an estimated 26 f clip); the C6 extra hit at +38 f (from the C6 gadget's data; the count has none); N4 -> CA is taken as N4 -> N1; the 2 f between dew arriving during a held Charged Attack and the Phantasm start."
+    - "The burst's ability start (Veil consumed, gadget spawned) is estimated at 98 f: the count's hits at 104 / 149 minus the gadget's own hit times. The ability data gives those as 0.02 and 0.17 of the gadget's Idle clip, whose length it does not give; the clip is taken to be the gadget's 5 s life (hits at +6 and +51 f), which the count's 45 f between the two hits supports."
+    - "Plunging Attack frames are Lisa's; no count exists for Nefer."
+    - "A dash or burst can cancel Phantasm Performance from +10 f (count) only with charge[cancel=1]; Nefer's second hit is lost only if the dash or burst comes before it lands (+24 f from the Phantasm Performance start, +44 f from the press). By default a dash or burst leaves at +25 f, the first frame after her second hit, so nothing is lost; that frame is not counted, the count gives only +10 f. Every other action waits for the full Phantasm Performance."
+    - "With Lauma (or another Lunar-Bloom Moonsign Benediction) in the party, both Base DMG bonuses are added. How several Benedictions combine is not known."
+    - "A4's extra Verdant Dew is read as a separate source of 6 per 0.1 s x (1 + min(max(0.001 x EM - 0.5, 0), 0.5)) while she Slithers in Shadow Dance within 5 s of a party Lunar-Bloom. Another reading is a multiplier on the base rate stepped per 100 EM."
+    - "C4's 25% faster Verdant Dew is applied to every source of dew, A4's included; the text does not say."
+    - "The burst's Veil of Falsehood bonus is read as Burst DMG Bonus on the burst's hits for 10 s; it could instead multiply the talent multiplier."
+    - "Seeds of Deceit have their own gadget type and do not count toward the 5 Dendro Core limit; whether they do in game is not known."
+    - "In Ascendant Gleam her Skill turns every party Bloom core into a Seed of Deceit for 15 s, so there is no Hyperbloom, Burgeon or core Bloom DMG in that window (Nilou's Bountiful Cores are replaced too)."
+    - "She rushes to the target during her Skill, Charged Attack and Phantasm Performance; gcsim does not move the player, so those hits are centred on the target."
+    - "The normal Charged Attack and the Phantasm Performance hits share a tag in different attenuation groups and so use separate ICD counters."
+    - "The Charged Attack's Stamina is taken at the press for the route it expects (none for a Phantasm Performance, else 50, or 25 in Shadow Dance) and settled when the route resolves, at the charge completion or later: a Phantasm Performance costs none (a press without dew in Shadow Dance is refunded when dew arrives), a normal Charged Attack pays 50, or 25 in Shadow Dance, as it is when released (a press with dew that falls back to a normal Charged Attack because Shadow Dance ended pays then). The press itself still needs the Stamina of the route it expects. A held charge that goes on Slithering to wait for dew is given the press's Stamina back at the charge completion, so that Stamina does not shorten the Slither; the Slither then ends when dew arrives in Shadow Dance, when the hold frames are up, or when Stamina runs out. A normal Charged Attack released with less Stamina than its cost takes what is left (nothing if Stamina ran out) and still hits; whether the game does the same is not known."
+    - "Using the Skill or sprinting while Nefer Slithers does not end the Slither state in the ability data. This is not modelled: while a held Charged Attack has not resolved (before the 0.3 s charge completion, or while charge[hold=N] waits for dew), every next action, a Skill or a dash included, waits for the whole Charged Attack."
+    - "The shade and C6 gadgets are speed-synced to her animation in the ability data, so her hitlag is taken to delay their hits; the burst gadget is not synced, so her hitlag does not delay the burst's hits. Both are inferred from the data, not confirmed in game."
+    - "Shade 1 and her first Phantasm Performance hit land on the same frame; shade 1 is resolved first, so her hitlag does not delay it. Which the game resolves first is not known."
+    - "Shadow Dance ends on the frame she leaves the field. The ability data ends it on leaving the field; that this is immediate is inferred."
+    - "When Verdant Dew is gained faster than 1 partial per frame (A4, C4), the partial dew above a full dew is carried to the next one. Whether the game keeps or drops it is not known; with the base rate alone nothing is left over."
+    - "The Xingqiu / Yelan N0 start delay is not set (no count for it)."
+
+abilities:
+  - name: charge
+    params:
+      hold: Frames to keep Slithering after the 0.3 s charge completion while waiting for Verdant Dew (0-150). Default 0 (release at once). If dew arrives in Shadow Dance while Slithering, Phantasm Performance starts 2 frames later; otherwise a normal Charged Attack is released at the end. Seeds of Deceit are absorbed only while Slithering.
+      short: 1 releases before the 0.3 s charge completion (no Slither, so no Seeds of Deceit are absorbed; hold must then be 0). Default 0.
+      cancel: 1 allows a dash or burst to cancel Phantasm Performance from 10 frames in; Nefer's second hit is lost if the cancel comes before it lands (24 frames in). Default 0 (a dash or burst leaves 25 frames in, after her second hit, so nothing is lost; everything else waits for the full Phantasm Performance).
+    hitbox:
+      - name: CA
+        shape: Circle
+        center: PrimaryTarget
+        radius: 3
+        hitlag: {time: 0.07, scale: 0.01, defense_halt: true}
+
+      - name: Phantasm-Nefer-1
+        shape: Circle
+        center: PrimaryTarget
+        radius: 3.5
+        hitlag: {time: 0.06, scale: 0.01, defense_halt: true}
+
+      - name: Phantasm-Nefer-2
+        note: Also the C6 Lunar-Bloom version of this hit.
+        shape: Circle
+        center: PrimaryTarget
+        radius: 4
+        hitlag: {time: 0.08, scale: 0.01, defense_halt: true}
+
+      - name: Phantasm-Shade-1
+        shape: Circle
+        center: PrimaryTarget
+        radius: 3.3
+
+      - name: Phantasm-Shade-2
+        shape: Circle
+        center: PrimaryTarget
+        radius: 3.3
+
+      - name: Phantasm-Shade-3
+        shape: Circle
+        center: PrimaryTarget
+        radius: 4
+
+      - name: C6-Extra
+        shape: Circle
+        center: PrimaryTarget
+        radius: 4.5
+
+  - name: attack
+    hitbox:
+      - name: N1
+        shape: Circle
+        center: Player
+        offset: [0, 0.5]
+        radius: 1.5
+        hitlag: {time: 0.035, scale: 0.01, defense_halt: true}
+
+      - name: N2
+        shape: Box
+        center: Player
+        offset: [0, 1.2]
+        box: [2, 3.5]
+        hitlag: {time: 0.035, scale: 0.01, defense_halt: true}
+
+      - name: N3-1
+        shape: Circle
+        center: Player
+        offset: [0, 1.2]
+        radius: 2.1
+        hitlag: {time: 0.03, scale: 0.01, defense_halt: true}
+
+      - name: N3-2
+        shape: Box
+        center: Player
+        offset: [0, -0.3]
+        box: [2.5, 3]
+        hitlag: {time: 0.03, scale: 0.01, defense_halt: true}
+
+      - name: N4
+        shape: Circle
+        center: Player
+        offset: [0, 1]
+        radius: 2.5
+        hitlag: {time: 0.05, scale: 0.01, defense_halt: true}
+
+  - name: skill
+    hitbox:
+      - name: E
+        shape: Circle
+        center: PrimaryTarget
+        radius: 5
+
+  - name: burst
+    hitbox:
+      - name: Q-1
+        note: Both hits come from a gadget 5 m ahead of the player.
+        shape: Circle
+        center: Player
+        offset: [0, 5]
+        radius: 6.5
+
+      - name: Q-2
+        shape: Circle
+        center: Player
+        offset: [0, 5]
+        radius: 6.5
+
+  - name: low_plunge
+    note: Previous action must be a jump buffed via Xianyun's burst, or a jump in a Stellar Swirl vortex.
+    params:
+      collision: 0 for no collision dmg (default), 1 for collision dmg.
+    hitbox:
+      - name: Collision
+        shape: Circle
+        center: Player
+        radius: 1.5
+
+      - name: Low-Plunge
+        shape: Circle
+        center: Player
+        radius: 3
+
+  - name: high_plunge
+    note: Previous action must be a jump buffed via Xianyun's burst, or a jump in a Stellar Swirl vortex.
+    params:
+      collision: 0 for no collision dmg (default), 1 for collision dmg.
+    hitbox:
+      - name: Collision
+        shape: Circle
+        center: Player
+        radius: 1.5
+
+      - name: High-Plunge
+        shape: Circle
+        center: Player
+        radius: 3.5

@@ -1553,6 +1553,33 @@
       "desc": "0 for Tap (default), value between 1 and 241 for Hold. The number is added to the minimum holding frames for Tap to turn into Hold (41), subtracted by 1 to account for requiring a 1 to activate."
     }
   ],
+  "nefer": [
+    {
+      "ability": "charge",
+      "param": "cancel",
+      "desc": "1 allows a dash or burst to cancel Phantasm Performance from 10 frames in; Nefer's second hit is lost if the cancel comes before it lands (24 frames in). Default 0 (a dash or burst leaves 25 frames in, after her second hit, so nothing is lost; everything else waits for the full Phantasm Performance)."
+    },
+    {
+      "ability": "charge",
+      "param": "hold",
+      "desc": "Frames to keep Slithering after the 0.3 s charge completion while waiting for Verdant Dew (0-150). Default 0 (release at once). If dew arrives in Shadow Dance while Slithering, Phantasm Performance starts 2 frames later; otherwise a normal Charged Attack is released at the end. Seeds of Deceit are absorbed only while Slithering."
+    },
+    {
+      "ability": "charge",
+      "param": "short",
+      "desc": "1 releases before the 0.3 s charge completion (no Slither, so no Seeds of Deceit are absorbed; hold must then be 0). Default 0."
+    },
+    {
+      "ability": "low_plunge",
+      "param": "collision",
+      "desc": "0 for no collision dmg (default), 1 for collision dmg."
+    },
+    {
+      "ability": "high_plunge",
+      "param": "collision",
+      "desc": "0 for no collision dmg (default), 1 for collision dmg."
+    }
+  ],
   "neuvillette": [
     {
       "ability": "charge",
