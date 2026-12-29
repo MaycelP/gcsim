@@ -318,6 +318,43 @@
       "desc": "Frames to hold bunny for (for throwing). Default 0 frames."
     }
   ],
+  "anastasya": [
+    {
+      "ability": "attack",
+      "param": "travel",
+      "desc": "Projectile travel time of the bow Normal Attacks. Default 10 frames."
+    },
+    {
+      "ability": "aim",
+      "param": "hold",
+      "desc": "0 for Physical Aimed Shot, 1 for Fully-Charged Aimed Shot (default). Not available while she holds the Blessing of Honor."
+    },
+    {
+      "ability": "aim",
+      "param": "travel",
+      "desc": "Projectile travel time. Default 10 frames."
+    },
+    {
+      "ability": "aim",
+      "param": "weakspot",
+      "desc": "Hit weakspot with aimed shot. Default 0 (false), 1 for true."
+    },
+    {
+      "ability": "low_plunge",
+      "param": "collision",
+      "desc": "0 for no collision dmg (default), 1 for collision dmg."
+    },
+    {
+      "ability": "high_plunge",
+      "param": "collision",
+      "desc": "0 for no collision dmg (default), 1 for collision dmg."
+    },
+    {
+      "ability": "skill",
+      "param": "hold",
+      "desc": "0 for tap, the Blessing of Love and the Palestar Crown (default); 1 for hold, the Blessing of Honor. While a Palestar Edict - Doom stage is available, the Skill uses it instead."
+    }
+  ],
   "aratakiitto": [
     {
       "ability": "low_plunge",

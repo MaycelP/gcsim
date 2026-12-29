@@ -22,6 +22,10 @@ const (
 	sscBuffDur             = sscThinkInterval + 1 // one frame higher so it isn't constantly expiring and then reapplying on the same frame
 )
 
+// PolestarFieldExtraStacksKey is added to the stacks each time a Polestar Field grants its buff
+// (Anastasya A4).
+const PolestarFieldExtraStacksKey = PolestarFieldKey + "-extra-stacks"
+
 var stellarConductBuff = []float64{
 	0.2,
 	0.29,
@@ -45,7 +49,7 @@ type PolestarField struct {
 	fieldArea info.AttackPattern
 }
 
-func (r *Reactable) newPolestarField() *PolestarField {
+func (r *Reactable) newPolestarField() {
 	p := &PolestarField{}
 
 	p.Gadget = gadget.New(r.core, r.core.Combat.Player().Pos(), 1, info.GadgetTypPolestarField)
@@ -93,7 +97,6 @@ func (r *Reactable) newPolestarField() *PolestarField {
 	p.refreshBuffs()
 
 	r.core.Combat.AddGadget(p)
-	return p
 }
 
 func (p *PolestarField) HandleAttack(atk *info.AttackEvent) float64 { return 0 }
@@ -112,7 +115,7 @@ func (p *PolestarField) unsub() {
 
 func (p *PolestarField) refreshBuffs() {
 	oldStacks := int(p.Core.Flags.Custom[PolestarFieldStacksKey])
-	newStacks := int(p.Core.Flags.Custom[sscRecordKey])
+	newStacks := min(int(p.Core.Flags.Custom[sscRecordKey]+p.Core.Flags.Custom[PolestarFieldExtraStacksKey]), sscMaxStacks)
 	p.Core.Flags.Custom[PolestarFieldStacksKey] = float64(newStacks)
 	p.Core.Flags.Custom[sscRecordKey] = 0
 	p.Core.Log.NewEvent("Updating polestar field buff stacks", glog.LogElementEvent, -1).Write("old_stacks", oldStacks).Write("new_stacks", newStacks)

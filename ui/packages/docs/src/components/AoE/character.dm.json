@@ -1504,6 +1504,115 @@
       "box_y": 1
     }
   ],
+  "anastasya": [
+    {
+      "ability": "attack",
+      "name": "N1 to N5 (bow, each arrow)",
+      "shape": "Box",
+      "center": "PrimaryTarget",
+      "offset_y": -0.5,
+      "box_x": 0.1,
+      "box_y": 1
+    },
+    {
+      "ability": "attack",
+      "name": "Blessed Spear (each instance)",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 0.5,
+      "radius": 3
+    },
+    {
+      "ability": "aim",
+      "name": "Aim",
+      "shape": "Box",
+      "center": "PrimaryTarget",
+      "offset_y": -0.5,
+      "box_x": 0.1,
+      "box_y": 1
+    },
+    {
+      "ability": "low_plunge",
+      "name": "Collision",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 1,
+      "radius": 1
+    },
+    {
+      "ability": "low_plunge",
+      "name": "Low Plunge",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 1,
+      "radius": 3
+    },
+    {
+      "ability": "high_plunge",
+      "name": "Collision",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 1,
+      "radius": 1
+    },
+    {
+      "ability": "high_plunge",
+      "name": "High Plunge",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 1,
+      "radius": 5
+    },
+    {
+      "ability": "skill",
+      "name": "Polestar's Divine Judgment",
+      "shape": "Circle",
+      "center": "Player",
+      "radius": 5
+    },
+    {
+      "ability": "skill",
+      "name": "Palestar Crown",
+      "shape": "Circle",
+      "center": "Player",
+      "radius": 4
+    },
+    {
+      "ability": "skill",
+      "name": "Palestar Edict - Doom",
+      "shape": "Circle",
+      "center": "PrimaryTarget",
+      "radius": 7
+    },
+    {
+      "ability": "skill",
+      "name": "Palestar Edict - Doom (C6)",
+      "shape": "Circle",
+      "center": "PrimaryTarget",
+      "radius": 5
+    },
+    {
+      "ability": "skill",
+      "name": "Palestar Edict - Triumph",
+      "shape": "Circle",
+      "center": "PrimaryTarget",
+      "radius": 6
+    },
+    {
+      "ability": "burst",
+      "name": "To the New World",
+      "shape": "Circle",
+      "center": "PrimaryTarget",
+      "radius": 8
+    },
+    {
+      "ability": "burst",
+      "name": "The Evernight Yields to Dawn",
+      "shape": "Circle",
+      "center": "PrimaryTarget",
+      "radius": 8
+    }
+  ],
   "aratakiitto": [
     {
       "ability": "attack",

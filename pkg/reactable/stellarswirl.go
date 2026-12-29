@@ -18,6 +18,10 @@ const (
 	sswOwnerKey              = "stellar-swirl-owner"
 	RadianceSwirlKey         = "radiance-stellar-swirl"
 	RadianceSwirlBonusDurKey = "radiance-stellar-swirl-bonus-dur"
+	// StellarVortexLevel2Key, when set, raises a newly created vortex to Level 2, at most once every
+	// 1s (Anastasya A4)
+	StellarVortexLevel2Key = StellarSwirlKey + "-level2"
+	sswLevel2ICDKey        = StellarSwirlKey + "-level2-icd"
 )
 
 func (r *Reactable) queueStellarSwirl(charIndex int, mod info.ReactionModKey) {
@@ -66,6 +70,7 @@ func (r *Reactable) queueStellarSwirl(charIndex int, mod info.ReactionModKey) {
 	vortex := r.nearbySSwVortex()
 	if vortex == nil {
 		vortex = r.newStellarVortex()
+		r.raiseNewVortex()
 	}
 
 	if r.sswStacks() >= sswMaxStacks {
@@ -158,4 +163,14 @@ func (r *Reactable) setSSwOwner(char int) {
 
 func (r *Reactable) sswOwner() int {
 	return int(r.core.Flags.Custom[sswOwnerKey])
+}
+
+// raiseNewVortex raises a newly created vortex to Level 2 (its third stack), at most once every 1s.
+func (r *Reactable) raiseNewVortex() {
+	if r.core.Flags.Custom[StellarVortexLevel2Key] == 0 || r.core.Status.Duration(sswLevel2ICDKey) > 0 {
+		return
+	}
+	r.core.Status.Add(sswLevel2ICDKey, 60)
+	r.addSSwStack()
+	r.addSSwStack()
 }

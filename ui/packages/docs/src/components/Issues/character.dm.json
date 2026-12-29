@@ -5,6 +5,23 @@
   "albedo": [
     "Burst ticks missing precise frame count"
   ],
+  "anastasya": [
+    "Frames: counted on public 60 fps footage of the release build (2 to 15 samples per action, no count sheet yet) for the Skill, both Bursts, the Blessed Spear string, Palestar Edict - Doom and the Palestar Crown's instance gap. Footage: public videos by IWinToLose Gaming (https://youtu.be/t47l3_c1lpo), MMOJACKX57 (https://youtu.be/nsw7RzuPxwA) and Shadow GG (https://youtu.be/4zk-PAYZ_dg). Borrowed: bow Normal Attacks and Aimed Shot (Fischl), Palestar Edict - Triumph's recovery and the plunges (Dehya; no bow plunge from a lift is counted in gcsim). Estimated: the tap Skill's swap cancel (same as its Burst cancel), the first Crown attack (2s after the throw; footage suggests it comes later) and multi-arrow bow stages firing together.",
+    "The Seal rules are not in the talent text; they come from her ability config. Her own Seal (To the New World) is a gauge of 100 that fills at 5 per second from the moment she leaves the field, plus 2 per party Stellar Glimmer hit (once per 0.1s, at most 10 per 2s). The others' Seal (The Evernight Yields to Dawn) is a gauge of 120 that fills at 5 per second plus 10/20/20/30/30 per Blessed Spear stage started. Palestar Edict - Triumph needs her gauge full before To the New World ends and can be used until 5s after it ends; Palestar Edict - Doom needs the others' gauge full before The Evernight Yields to Dawn ends.",
+    "Not confirmed: when the Seal gauges start (here at the swap frame and at the Burst's press), and when the 2s window of gauge gains from hits opens (here at its first gain).",
+    "While the other party members are Sealed, swapping to one of them waits until the Seal ends. Once Palestar Edict - Doom is available, use it by pressing her Skill (selecting a Sealed member in game uses it too).",
+    "Each Palestar Edict - Doom stage releases one Sealed member in game; here their Accolades stay shared with Anastasya until The Evernight Yields to Dawn ends, then for 8s.",
+    "A4's +10% Stellar Swirl base reaction multiplier is applied as base DMG bonus, to the reaction and to direct Stellar Swirl hits.",
+    "A4's Polestar Field line: her ability config adds 1 stack to every buff the Field grants, and grants the buff instantly only when a new Field is created (not on every Stellar-Conduct inside an existing Field). That creation grant is 1 stack in her config; here it is the stacks the Field has recorded plus 1.",
+    "Not confirmed how her Stellar base DMG bonus (0.7% per 100 ATK, up to 14%) stacks with the same bonus from other characters (Odette, Sandrone, the Cryo Traveler); here they add.",
+    "Not confirmed whether C2's Honor line applies to C6's Doom hit; it does not here.",
+    "Not confirmed how C6's Love and Honor effects overlap: here each runs for its own 30s, so after using both Skill forms her own Stellar Glimmer DMG has both the 10% and the 20% Elevation.",
+    "C1's 300% share of her Accolades is counted only while she is Sealed; during the 8s after her Seal ends her share counts 100%. Not confirmed whether the 300% lasts through that tail.",
+    "C2's Honor line (130%) is checked when each Normal Attack, The Evernight Yields to Dawn and Doom hit is created, so a hit created just before it ends keeps it. The 130% scales the talent multiplier; flat DMG added to the hit is not scaled.",
+    "While she holds the Blessing of Honor her plunges deal Cryo DMG. The talent text does not say this; it is read from her attack configs, which have a Cryo plunge beside the plain one.",
+    "Hitlag of the Blessed Spear, Palestar Edict - Doom and the Aimed Shot (the weak-point hitlag of the Fischl shot it is borrowed from) is not implemented.",
+    "Not implemented: the out-of-combat passive."
+  ],
   "chasca": [
     "Cannot jump while in Nightsoul Blessing"
   ],

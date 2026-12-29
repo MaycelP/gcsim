@@ -39,6 +39,44 @@
       "desc": "Current number of coil stacks."
     }
   ],
+  "anastasya": [
+    {
+      "field": ".anastasya.blessing",
+      "desc": "Her current Blessing, 0 for Love and 1 for Honor."
+    },
+    {
+      "field": ".anastasya.crown",
+      "desc": "Whether the Palestar Crown is active."
+    },
+    {
+      "field": ".anastasya.doom",
+      "desc": "Whether a stage of Palestar Edict - Doom can be used now (press her Skill)."
+    },
+    {
+      "field": ".anastasya.doom-stage",
+      "desc": "The next Palestar Edict - Doom stage, 0 to 2 (3 when all are used)."
+    },
+    {
+      "field": ".anastasya.evernight",
+      "desc": "Whether The Evernight Yields to Dawn is active."
+    },
+    {
+      "field": ".anastasya.new-world",
+      "desc": "Whether To the New World is active."
+    },
+    {
+      "field": ".anastasya.others-sealed",
+      "desc": "Whether the other party members are Sealed (their gauge is not full yet)."
+    },
+    {
+      "field": ".anastasya.sealed",
+      "desc": "Whether Anastasya is Sealed."
+    },
+    {
+      "field": ".anastasya.triumph",
+      "desc": "Whether Palestar Edict - Triumph is available (switch her in)."
+    }
+  ],
   "aratakiitto": [
     {
       "field": ".itto.slash-type.final",

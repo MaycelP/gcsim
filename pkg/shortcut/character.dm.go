@@ -21,6 +21,7 @@ var CharNameToKey = map[string]keys.Char{
 	"aloy":                    keys.Aloy,
 	"alyosha":                 keys.Alyosha,
 	"amber":                   keys.Amber,
+	"anastasya":               keys.Anastasya,
 	"aratakiitto":             keys.AratakiItto,
 	"aratakitheoneandoniitto": keys.AratakiItto,
 	"itto":                    keys.AratakiItto,

@@ -87,6 +87,11 @@ func (h *Handler) ReadyCheck(t action.Action, k keys.Char, param map[string]int)
 			h.Events.Emit(event.OnActionFailed, h.active, t, param, action.SwapCD)
 			return ErrActionNotReady
 		}
+		if h.SwapBlocked != nil && h.SwapBlocked(k) {
+			// reported as swap_cd, as Chasca's and Ifa's ActionReady do for a blocked swap
+			h.Events.Emit(event.OnActionFailed, h.active, t, param, action.SwapCD)
+			return ErrActionNotReady
+		}
 	}
 
 	return nil

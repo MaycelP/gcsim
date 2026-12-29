@@ -52,6 +52,9 @@ type Handler struct {
 	// swap
 	SwapCD  int
 	SwapICD int
+	// SwapBlocked, if set, reports whether the character k cannot be swapped in right now
+	// (for example while Sealed by Anastasya). A blocked swap is not ready and waits.
+	SwapBlocked func(k keys.Char) bool
 
 	// dash: dash fails iff lockout && on CD
 	DashCDExpirationFrame int
