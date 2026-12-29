@@ -157,6 +157,24 @@
       "desc": "Whether Furina is in the Ousia Arke."
     }
   ],
+  "kachina": [
+    {
+      "field": ".kachina.field",
+      "desc": "Frames of the Turbo Drill Field left, 0 when there is none."
+    },
+    {
+      "field": ".kachina.nightsoul.points",
+      "desc": "Kachina's Nightsoul points (0-60)."
+    },
+    {
+      "field": ".kachina.nightsoul.state",
+      "desc": "1 while Kachina is in Nightsoul's Blessing."
+    },
+    {
+      "field": ".kachina.twirly",
+      "desc": "0 no Turbo Twirly, 1 an independent Turbo Twirly is out, 2 Kachina is riding it."
+    }
+  ],
   "kinich": [
     {
       "field": ".kinich.blind_spot",

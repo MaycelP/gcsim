@@ -1,0 +1,192 @@
+use: pipeline
+kind: character
+name: kachina
+
+# The file layout and the talent rows follow gcsim PR #2697 ("feat: add
+# Kachina", danieldlc01, unmerged).
+
+talents:
+  - attack:
+      - attack(1-Hit DMG)
+      - - attack(2-Hit DMG)
+        - attack(2-Hit DMG|1)
+      - attack(3-Hit DMG)
+      - attack(4-Hit DMG)
+  - charge: attack(Charged Attack DMG)
+  - chargeStam: attack(Charged Attack Stamina Cost)
+  - collision: attack(Plunge DMG)
+  - lowPlunge: attack(Low/High Plunge DMG)
+  - highPlunge: attack(Low/High Plunge DMG|1)
+
+  - mounted: skill(Turbo Twirly Mounted DMG)
+  - independent: skill(Turbo Twirly Independent DMG)
+  - nightsoulMax: skill(Nightsoul Point Limit)
+  - skillCD: skill(CD)
+
+  - burst: burst(Skill DMG)
+  - fieldDur: burst(Field Duration)
+  - burstCD: burst(CD)
+  - burstEnergy: burst(Energy Cost)
+
+  - a1Geo: a1#0
+  - a1Dur: a1#1
+  - a4Flat: a4#0
+  - c1Energy: c1#0
+  - c1CD: c1#1
+  - c2Points: c2#0
+  - c4Def:
+      - c4#0
+      - c4#1
+      - c4#2
+      - c4#3
+  - c6Mult: c6#0
+  - c6CD: c6#1
+
+docs:
+  fields:
+    .kachina.nightsoul.state: 1 while Kachina is in Nightsoul's Blessing.
+    .kachina.nightsoul.points: Kachina's Nightsoul points (0-60).
+    .kachina.twirly: 0 no Turbo Twirly, 1 an independent Turbo Twirly is out, 2 Kachina is riding it.
+    .kachina.field: Frames of the Turbo Drill Field left, 0 when there is none.
+  frames:
+    - count: https://docs.google.com/spreadsheets/d/1JHBn0s2bgj5gFqjeY8CyZaBSUs59dWWm669Gnz6Hyd8
+      count_credit: pi45, caramielle
+      video: https://youtu.be/OuCjdLQ3Jos
+      video_credit: caramielle
+  issues:
+    - "Estimated frames: the mounted slam hitmark (12 f inside its 34 f action) and the mount (56 f): only their sum, mount press to first mounted slam impact (68 f), was counted; hold E (riding at 51 f, the cooldown and +60 points at 23 f); the plunges (Hu Tao's frames)."
+    - "The sheet has the first mounted slam 38-39 f after entering Twirly, about 89 f from the hold E press; this module gives 63 f (51 + 12). The module may be too early, or the sheet may include player delay."
+    - "Cancels that were not counted: Normal Attack to Skill, Burst, dash, jump or swap (the hit's hitmark, gcsim's usual default); Charged Attack to dash or jump (the count says any time; the hitmark); tap E to Charged Attack (56 f, as E to N1); dismount to E, Q or Charged Attack (31 f, as dismount to N1); mounted slam to dismount, Q, swap or jump (34 f, the slam cycle); Q to Charged Attack (55 f, as Q to N1); every follow-up of hold E and of the mount (their estimated lengths). Dismount to dash (138 f) and to jump (136 f) are kept as counted but are unexplained."
+    - "Recounted on the frame count's video, replacing the sheet where it has a value: the mounted slam cycle (sheet 35 f, recount 34 f with no enemy hit) and tap E to mount (sheet 51 f, recount 25 f, an upper bound); mount press to first mounted slam impact (68 f) is not on the sheet; the burst re-summon to its first slam (median 131 f) was recounted too, as a check on the first-slam value below."
+    - "Independent Turbo Twirly slams every 118 f (counted; the game data's think time would give 120 f). A new Turbo Twirly slams first 132 f after it is created; this was recounted on the same video for the burst re-summon (median 131 f) but not after a dismount or a swap-out while riding."
+    - "Tap E creates Turbo Twirly 11 f after the press (derived: the counted first slam at 143 f minus the 132 f above). It lands on the primary target if that is within 39 m (the throw flies 13 m/s for 3 s), else 2 m ahead of Kachina. Both are inferences."
+    - "Riding drains 9.23 Nightsoul points per second, idle or moving, but not during mounted slams. The value is from the game data; its unit is an assumption, consistent with public footage (about 9 points per second). The drain is also assumed not to run during the mount (56 f) and hold E (51 f) actions, and to keep running during the burst cast and during a jump while riding (the game data turns it off only in attack states, and whether the burst cast or the jump counts as one is not established). While riding, the burst cast costs about 8 points (7.4 to 8.3 by its earliest follow-ups, swap at 50 f and Skill or jump at 53 f) and a jump (29 f) about 4.5."
+    - "While riding, Charged Attack and dash are unavailable and the jump costs no Stamina (inferences: the riding jump is Turbo Twirly's)."
+    - "Mount, dismount and the mounted slam emit the Elemental Skill and Normal Attack events like any other press of those buttons. Whether the game counts them as using an Elemental Skill (or the mounted slam as a Normal Attack) for weapon and artifact effects is unknown."
+    - "The independent Turbo Twirly counts as a Geo Construct outside the 3-construct limit. The game text calls it a Geo Construct; the limit exemption is assumed. The game makes a new Turbo Twirly on tap E, on every dismount, on a swap-out while riding and on the burst re-summon, so each of these counts as creating a Geo Construct (for example for Chiori's A4). It has no fixed duration (it lasts until the points run out), so .construct.duration.kachina reads a very large number while it is out."
+    - "C1 absorption of Crystallize shards picks them up within 10 m of Kachina when she starts riding, mounts, dismounts, swaps out while riding or the burst strikes, and again 0.7 s later. The radius and the list of triggers beyond mount and dismount are assumptions."
+    - "C4 gives its DEF bonus for 1 s and reapplies it every 0.5 s to the active character in the field (as the game data's 1 s buff), so after a swap the previous character keeps it for up to 1 s."
+    - "The C6 hit is treated as deployable: Kachina takes no hitlag from it (an inference)."
+    - "Phlogiston, Nightsoul Transmission, riding movement and climbing, and the Turbo Drill Field's Movement SPD bonus while riding are not implemented."
+
+abilities:
+  - name: attack
+    note: While Kachina rides Turbo Twirly, Normal Attack is the mounted slam (Geo Skill DMG, 10 Nightsoul points, 34 f).
+    hitbox:
+      - name: N1
+        shape: Circle
+        center: Player
+        offset: [0, 0.5]
+        fan_angle: 270
+        radius: 2
+        hitlag: {time: 0.06, scale: 0.01, defense_halt: true}
+
+      - name: N2-1
+        shape: Box
+        center: Player
+        offset: [0, -0.3]
+        box: [1.8, 2.5]
+        hitlag: {time: 0.06, scale: 0.01, defense_halt: true}
+
+      - name: N2-2
+        shape: Circle
+        center: Player
+        offset: [0, 0.5]
+        fan_angle: 270
+        radius: 2
+        hitlag: {time: 0.06, scale: 0.01, defense_halt: true}
+
+      - name: N3
+        shape: Circle
+        center: Player
+        offset: [0, 0.4]
+        radius: 2.3
+
+      - name: N4
+        shape: Box
+        center: Player
+        box: [1.8, 4]
+        hitlag: {time: 0.01, scale: 0.01, defense_halt: true}
+
+      - name: Mounted Slam
+        note: Radius 5.2 while Kachina is within 10 m of the Turbo Drill Field's centre.
+        shape: Circle
+        center: Player
+        offset: [0, 0.35]
+        radius: 4
+        hitlag: {time: 0.02, scale: 0.01}
+
+  - name: charge
+    note: Not available while Kachina rides Turbo Twirly.
+    hitbox:
+      - name: CA
+        shape: Circle
+        center: Player
+        offset: [0, 1]
+        radius: 0.8
+
+  - name: plunge
+    hitbox:
+      - name: Plunge
+        shape: Circle
+        center: Player
+        offset: [0, 1]
+        radius: 1
+
+      - name: Low_Plunge
+        shape: Circle
+        center: Player
+        offset: [0, 1]
+        radius: 3
+
+      - name: High_Plunge
+        shape: Circle
+        center: Player
+        offset: [0, 1]
+        radius: 5
+
+  - name: low_plunge
+    note: Previous action must be a jump buffed via Xianyun's burst for example.
+    params:
+      collision: 0 for no collision dmg (default), 1 for collision dmg.
+
+  - name: high_plunge
+    note: Previous action must be a jump buffed via Xianyun's burst for example.
+    params:
+      collision: 0 for no collision dmg (default), 1 for collision dmg.
+
+  - name: skill
+    note: Tap throws Turbo Twirly onto the primary target (within 39 m, else 2 m ahead; an inference); it slams every 118 f for 10 Nightsoul points each. Hold rides it. With a Turbo Twirly out, the skill mounts it; while riding, the skill dismounts (-2 points) and leaves it slamming at Kachina's position. Mount and dismount have no cooldown.
+    params:
+      hold: 0 (default) tap, 1 hold (ride at once). Only when no Turbo Twirly is out.
+    hitbox:
+      - name: Independent Slam
+        note: At Turbo Twirly's position; radius 5.2 while it is within 10 m of the Turbo Drill Field's centre.
+        shape: Circle
+        center: GlobalValue
+        radius: 4
+        hitlag: {deployable: true}
+
+  - name: dash
+    note: Not available while Kachina rides Turbo Twirly.
+
+  - name: jump
+    note: Costs no Stamina while Kachina rides Turbo Twirly.
+
+  - name: burst
+    hitbox:
+      - name: Q
+        shape: Circle
+        center: Player
+        offset: [0, 2.5]
+        radius: 6
+        hitlag: {time: 0.02, scale: 0.05}
+
+  - name: cons
+    hitbox:
+      - name: C6
+        note: Treated as deployable (no hitlag on Kachina), an inference.
+        shape: Circle
+        center: Player
+        radius: 6
+        hitlag: {time: 0.02, scale: 0.01, deployable: true}

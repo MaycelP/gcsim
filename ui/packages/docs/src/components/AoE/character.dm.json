@@ -6380,6 +6380,116 @@
       "center": "GlobalValue"
     }
   ],
+  "kachina": [
+    {
+      "ability": "attack",
+      "name": "N1",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 0.5,
+      "fan_angle": 270,
+      "radius": 2
+    },
+    {
+      "ability": "attack",
+      "name": "N2-1",
+      "shape": "Box",
+      "center": "Player",
+      "offset_y": -0.3,
+      "box_x": 1.8,
+      "box_y": 2.5
+    },
+    {
+      "ability": "attack",
+      "name": "N2-2",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 0.5,
+      "fan_angle": 270,
+      "radius": 2
+    },
+    {
+      "ability": "attack",
+      "name": "N3",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 0.4,
+      "radius": 2.3
+    },
+    {
+      "ability": "attack",
+      "name": "N4",
+      "shape": "Box",
+      "center": "Player",
+      "box_x": 1.8,
+      "box_y": 4
+    },
+    {
+      "ability": "attack",
+      "name": "Mounted Slam",
+      "note": "Radius 5.2 while Kachina is within 10 m of the Turbo Drill Field's centre.",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 0.35,
+      "radius": 4
+    },
+    {
+      "ability": "charge",
+      "name": "CA",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 1,
+      "radius": 0.8
+    },
+    {
+      "ability": "plunge",
+      "name": "Plunge",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 1,
+      "radius": 1
+    },
+    {
+      "ability": "plunge",
+      "name": "Low_Plunge",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 1,
+      "radius": 3
+    },
+    {
+      "ability": "plunge",
+      "name": "High_Plunge",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 1,
+      "radius": 5
+    },
+    {
+      "ability": "skill",
+      "name": "Independent Slam",
+      "note": "At Turbo Twirly's position; radius 5.2 while it is within 10 m of the Turbo Drill Field's centre.",
+      "shape": "Circle",
+      "center": "GlobalValue",
+      "radius": 4
+    },
+    {
+      "ability": "burst",
+      "name": "Q",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 2.5,
+      "radius": 6
+    },
+    {
+      "ability": "cons",
+      "name": "C6",
+      "note": "Treated as deployable (no hitlag on Kachina), an inference.",
+      "shape": "Circle",
+      "center": "Player",
+      "radius": 6
+    }
+  ],
   "kaedeharakazuha": [
     {
       "ability": "attack",

@@ -913,6 +913,23 @@
       "desc": "Time between enter/leave hits. Default 600 / enter (frames)."
     }
   ],
+  "kachina": [
+    {
+      "ability": "low_plunge",
+      "param": "collision",
+      "desc": "0 for no collision dmg (default), 1 for collision dmg."
+    },
+    {
+      "ability": "high_plunge",
+      "param": "collision",
+      "desc": "0 for no collision dmg (default), 1 for collision dmg."
+    },
+    {
+      "ability": "skill",
+      "param": "hold",
+      "desc": "0 (default) tap, 1 hold (ride at once). Only when no Turbo Twirly is out."
+    }
+  ],
   "kaedeharakazuha": [
     {
       "ability": "low_plunge",

@@ -2579,6 +2579,59 @@
       "invalid": false
     }
   ],
+  "kachina": [
+    {
+      "ability": "attack",
+      "note": "While Kachina rides Turbo Twirly, Normal Attack is the mounted slam (Geo Skill DMG, 10 Nightsoul points, 34 f).",
+      "invalid": false
+    },
+    {
+      "ability": "aim",
+      "invalid": true
+    },
+    {
+      "ability": "charge",
+      "note": "Not available while Kachina rides Turbo Twirly.",
+      "invalid": false
+    },
+    {
+      "ability": "low_plunge",
+      "note": "Previous action must be a jump buffed via Xianyun's burst for example.",
+      "invalid": false
+    },
+    {
+      "ability": "high_plunge",
+      "note": "Previous action must be a jump buffed via Xianyun's burst for example.",
+      "invalid": false
+    },
+    {
+      "ability": "skill",
+      "note": "Tap throws Turbo Twirly onto the primary target (within 39 m, else 2 m ahead; an inference); it slams every 118 f for 10 Nightsoul points each. Hold rides it. With a Turbo Twirly out, the skill mounts it; while riding, the skill dismounts (-2 points) and leaves it slamming at Kachina's position. Mount and dismount have no cooldown.",
+      "invalid": false
+    },
+    {
+      "ability": "burst",
+      "invalid": false
+    },
+    {
+      "ability": "dash",
+      "note": "Not available while Kachina rides Turbo Twirly.",
+      "invalid": false
+    },
+    {
+      "ability": "jump",
+      "note": "Costs no Stamina while Kachina rides Turbo Twirly.",
+      "invalid": false
+    },
+    {
+      "ability": "walk",
+      "invalid": false
+    },
+    {
+      "ability": "swap",
+      "invalid": false
+    }
+  ],
   "kaedeharakazuha": [
     {
       "ability": "attack",

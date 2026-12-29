@@ -2199,6 +2199,72 @@
       "deployable": false
     }
   ],
+  "kachina": [
+    {
+      "ability": "attack",
+      "name": "N1",
+      "time": 0.06,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
+    },
+    {
+      "ability": "attack",
+      "name": "N2-1",
+      "time": 0.06,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
+    },
+    {
+      "ability": "attack",
+      "name": "N2-2",
+      "time": 0.06,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
+    },
+    {
+      "ability": "attack",
+      "name": "N4",
+      "time": 0.01,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
+    },
+    {
+      "ability": "attack",
+      "name": "Mounted Slam",
+      "time": 0.02,
+      "scale": 0.01,
+      "defense_halt": false,
+      "deployable": false
+    },
+    {
+      "ability": "skill",
+      "name": "Independent Slam",
+      "time": 0,
+      "scale": 0,
+      "defense_halt": false,
+      "deployable": true
+    },
+    {
+      "ability": "burst",
+      "name": "Q",
+      "time": 0.02,
+      "scale": 0.05,
+      "defense_halt": false,
+      "deployable": false
+    },
+    {
+      "ability": "cons",
+      "name": "C6",
+      "time": 0.02,
+      "scale": 0.01,
+      "defense_halt": false,
+      "deployable": true
+    }
+  ],
   "kaedeharakazuha": [
     {
       "ability": "attack",
