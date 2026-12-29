@@ -14,6 +14,9 @@ var burstFrames []int
 const (
 	burstHitmark        = 75                 // Initial Hit
 	fatalBlossomHitmark = 145 - burstHitmark // Fatal Blossom, accounting for task queuing
+
+	burstAbilInitial = "Rite of Progeniture: Tectonic Tide"
+	burstAbilBlossom = "Rite of Progeniture: Tectonic Tide (Blossom)"
 )
 
 func init() {
@@ -26,7 +29,7 @@ func init() {
 func (c *char) Burst(p map[string]int) (action.Info, error) {
 	ai := info.AttackInfo{
 		ActorIndex: c.Index(),
-		Abil:       "Rite of Progeniture: Tectonic Tide",
+		Abil:       burstAbilInitial,
 		AttackTag:  attacks.AttackTagElementalBurst,
 		ICDTag:     attacks.ICDTagElementalBurst,
 		ICDGroup:   attacks.ICDGroupDefault,
@@ -43,6 +46,14 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 	if hasC2 {
 		c2Count = c.c2stacks
 		c.c2stacks = 0
+	}
+	// hexerei C6: destroying Silver Isotomas counts as clearing 4 stacks
+	if c.c6HexereiOnBurst() {
+		hasC2 = true
+		c2Count = 4
+		c.c2stacks = 0
+	}
+	if hasC2 {
 		ai.FlatDmg = c.TotalDef(false) * float64(c2Count) * 0.3
 	}
 
@@ -65,7 +76,7 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 		if !c.skillActive {
 			return
 		}
-		ai.Abil = "Rite of Progeniture: Tectonic Tide (Blossom)"
+		ai.Abil = burstAbilBlossom
 		ai.PoiseDMG = 30
 		ai.Mult = burstPerBloom[c.TalentLvlBurst()]
 

@@ -43,6 +43,11 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 		Durability: 25,
 		Mult:       skill[c.TalentLvlSkill()],
 	}
+	// hexerei C1: added before the Solar Isotoma's snapshot, so its Transient Blossoms
+	// keep the +50% DEF after the 20s. The timing within the cast is an estimate.
+	c.c1Hexerei()
+	c.silverOnSkill()
+
 	// TODO: damage frame
 	c.bloomSnapshot = c.Snapshot(&ai)
 
@@ -70,6 +75,8 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 		c.skillActive = true
 		// Reset ICD after construct is created
 		c.DeleteStatus(skillICDKey)
+		// hexerei: party DMG bonus after creating a Solar Isotoma
+		c.solarBuff()
 		// add C4 and C6 checks
 		if c.Base.Cons >= 4 {
 			c.Core.Tasks.Add(c.c4(c.Core.F), 18) // start checking in 0.3s
@@ -107,7 +114,7 @@ func (c *char) skillHook() {
 		trg := args[0].(info.Target)
 		atk := args[1].(*info.AttackEvent)
 		dmg := args[2].(float64)
-		if !c.skillActive {
+		if !c.skillActive && len(c.silvers) == 0 {
 			return
 		}
 		if c.StatusIsActive(skillICDKey) {
@@ -117,15 +124,26 @@ func (c *char) skillHook() {
 		if atk.Info.Abil == skillAbilInitial {
 			return
 		}
+		// Only the Hexerei C2 Fatal Blossoms are excluded; the burst's own hits still
+		// trigger Transient Blossoms, although the game text says they do not.
+		if atk.Info.Abil == c2HexBlossomAbil {
+			return
+		}
 		if dmg == 0 {
 			return
 		}
+		// Solar Isotoma, or a Silver Isotoma while there is no Solar one
+		area, ok := c.blossomArea()
+		if !ok {
+			return
+		}
 		// don't proc if target hit is outside of the skill area
-		if !trg.IsWithinArea(c.skillArea) {
+		if !trg.IsWithinArea(area) {
 			return
 		}
 
 		// this ICD is most likely tied to the construct, so it's not hitlag extendable
+		// shared with Silver Isotomas
 		c.AddStatus(skillICDKey, 120, false) // proc every 2s
 
 		c.Core.QueueAttackWithSnap(
@@ -137,7 +155,8 @@ func (c *char) skillHook() {
 		)
 
 		// c1: skill tick regen 1.2 energy
-		if c.Base.Cons >= 1 {
+		// Solar Isotoma only: Silver Isotoma blossoms give no Energy
+		if c.Base.Cons >= 1 && c.skillActive {
 			c.AddEnergy("albedo-c1", 1.2)
 			c.Core.Log.NewEvent("c1 restoring energy", glog.LogCharacterEvent, c.Index())
 		}
@@ -152,6 +171,8 @@ func (c *char) skillHook() {
 			if c.c2stacks > 4 {
 				c.c2stacks = 4
 			}
+			// hexerei C2: 4 stacks while off-field bloom on their own
+			c.c2HexereiOffField()
 		}
 	}, "albedo-skill")
 }

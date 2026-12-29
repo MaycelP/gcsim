@@ -3,6 +3,8 @@ package albedo
 import (
 	"github.com/genshinsim/gcsim/pkg/core/attacks"
 	"github.com/genshinsim/gcsim/pkg/core/attributes"
+	"github.com/genshinsim/gcsim/pkg/core/event"
+	"github.com/genshinsim/gcsim/pkg/core/glog"
 	"github.com/genshinsim/gcsim/pkg/core/info"
 	"github.com/genshinsim/gcsim/pkg/core/player/character"
 	"github.com/genshinsim/gcsim/pkg/enemy"
@@ -36,6 +38,42 @@ func (c *char) a1() {
 			return m
 		},
 	})
+}
+
+// Calcite Might (upgraded by Hexerei):
+// Additionally, if there is a Silver Isotoma on the field that was created by
+// Albedo, the DMG dealt will also be increased by 240% of Albedo's DEF.
+//
+// "The DMG dealt" is that of the Transient Blossoms only, not the skill's cast hit.
+func (c *char) a1HexereiInit() {
+	if c.Base.Ascension < 1 || !c.IsHexerei {
+		return
+	}
+	c.Core.Events.Subscribe(event.OnEnemyHit, func(args ...any) {
+		atk, ok := args[1].(*info.AttackEvent)
+		if !ok {
+			return
+		}
+		if atk.Info.ActorIndex != c.Index() {
+			return
+		}
+		if atk.Info.AttackTag != attacks.AttackTagElementalArt {
+			return
+		}
+		if atk.Info.Abil != skillAbilTick {
+			return
+		}
+		if len(c.liveSilvers()) == 0 {
+			return
+		}
+		amt := 2.4 * c.TotalDef(false)
+		if c.Core.Flags.LogDebug {
+			c.Core.Log.NewEvent("albedo a1 hexerei adding flat dmg", glog.LogPreDamageMod, c.Index()).
+				Write("before", atk.Info.FlatDmg).
+				Write("addition", amt)
+		}
+		atk.Info.FlatDmg += amt
+	}, "albedo-a1-hexerei")
 }
 
 // Using Rite of Progeniture: Tectonic Tide increases the Elemental Mastery of nearby party members by 125 for 10s.

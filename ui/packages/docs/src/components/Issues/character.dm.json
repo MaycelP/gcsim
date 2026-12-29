@@ -3,7 +3,30 @@
     "Hold skill is not implemented."
   ],
   "albedo": [
-    "Burst ticks missing precise frame count"
+    "Burst ticks missing precise frame count",
+    "The Hexerei upgrade (Witch's Eve Rite, upgraded A1, C1, C2, C4, C6) is only on with the character param hexerei=1 (default 0). Silver Isotomas and the Secret Rite DMG bonuses also need a second Hexerei character in the party.",
+    "Hexerei details taken from the ability data are a reading of obfuscated files, not a certainty.",
+    "The 20s window for generating Silver Isotomas opens on the first frame of the skill (estimate). Neither the window nor a Silver Isotoma's 10s duration is extended by hitlag.",
+    "A third Silver Isotoma is assumed to replace the oldest one.",
+    "With two Silver Isotomas and no Solar Isotoma, the oldest one is assumed to generate the Transient Blossoms. It takes over at once when the Solar Isotoma is gone; the game checks periodically and may be slightly later.",
+    "A Silver Isotoma's Transient Blossom field is assumed to be a 10m circle, the same as the Solar Isotoma field.",
+    "Silver Isotoma Transient Blossoms use the talent level and stats snapshot of Albedo's latest Solar Isotoma, including its Hexerei C1 DEF bonus.",
+    "Silver Isotomas are not Geo constructs in the sim. Only expiry, replacement, Hexerei C4 and Hexerei C6 remove them.",
+    "Silver Isotomas do not check whether Albedo is downed.",
+    "The Secret Rite DMG bonuses use Albedo's DEF when the attack lands (the game refreshes them every second) and are extended by each party member's own hitlag (estimate).",
+    "The Secret Rite DMG bonuses, the A4 buff from Hexerei C2 and the Silver Isotoma removal of Hexerei C6 ignore distance (40m range in the ability data).",
+    "Hexerei A1 (+240% DEF while a Silver Isotoma exists) applies to Transient Blossom DMG only and uses Albedo's DEF when the hit lands. A Transient Blossom that creates a Silver Isotoma while none exists is assumed not to get the bonus from it.",
+    "C1 only restores Energy for Solar Isotoma Transient Blossoms, not for Silver Isotoma ones (the ability data has an Energy step on the Solar Isotoma's only).",
+    "Hexerei C1 (+50% DEF for 20s) is assumed to start on skill use, before the new Solar Isotoma's snapshot, so the 50% DEF stays in that snapshot for as long as its Transient Blossoms use it.",
+    "Hexerei C2 triggers when the 4th Fatal Reckoning stack is gained off-field or when Albedo leaves the field (the game checks every 0.1s). The Fatal Blossoms land 0.50s, 0.63s and 0.76s after the trigger; this assumes that the first one spawns 0.13s after the trigger.",
+    "Hexerei C2 Fatal Blossoms each pick a different random opponent within 10m of the active character (estimate). Without one they land at a random point 0.5 to 3m from the active character (estimate).",
+    "Hexerei C2 Fatal Blossom positions are fixed at the trigger. They use Albedo's stats when they land, not the Solar Isotoma's snapshot (estimate).",
+    "Hexerei C4 does not let characters plunge from the boosted jump; it only destroys the Silver Isotoma and grants the plunge DMG bonus.",
+    "Hexerei C4 destroys the oldest Silver Isotoma within 10m when the jump starts, and the 3s start then (estimate). A plunge hit counts as ground impact if it applies an elemental gauge.",
+    "Hexerei C1, C4 and C6 durations are extended by hitlag (estimate).",
+    "Hexerei C6 (+250% DEF for 20s) applies to Fatal Blossom DMG only, including the Hexerei C2 Fatal Blossoms and those of a later burst. It uses Albedo's DEF when the hit lands.",
+    "C6 does not check for Moondrifts in the Solar Isotoma field.",
+    "Tectonic Tide DMG and the burst's own Fatal Blossom DMG can still generate Transient Blossoms (the game text says they cannot). Only the Hexerei C2 Fatal Blossoms are excluded."
   ],
   "chasca": [
     "Cannot jump while in Nightsoul Blessing"

@@ -21,6 +21,10 @@
     {
       "field": ".albedo.elevator",
       "desc": "Evaluates to 1 if skill is currently active"
+    },
+    {
+      "field": ".albedo.silver",
+      "desc": "Number of Silver Isotomas on the field (Hexerei)"
     }
   ],
   "alhaitham": [

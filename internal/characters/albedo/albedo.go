@@ -18,9 +18,12 @@ type char struct {
 	skillSnapshot   info.Snapshot
 	// c2 tracking
 	c2stacks int
+	// hexerei: Silver Isotomas on the field, oldest first
+	silvers   []*silverIsotoma
+	silverSrc int
 }
 
-func NewChar(s *core.Core, w *character.CharWrapper, _ info.CharacterProfile) error {
+func NewChar(s *core.Core, w *character.CharWrapper, p info.CharacterProfile) error {
 	c := char{}
 	c.Character = tmpl.NewWithWrapper(s, w)
 
@@ -28,6 +31,9 @@ func NewChar(s *core.Core, w *character.CharWrapper, _ info.CharacterProfile) er
 	c.NormalHitNum = normalHitNum
 	c.SkillCon = 3
 	c.BurstCon = 5
+
+	// Witch's Homework quest upgrade, opt-in with hexerei=1
+	c.IsHexerei = p.Params["hexerei"] > 0
 
 	w.Character = &c
 
@@ -37,6 +43,12 @@ func NewChar(s *core.Core, w *character.CharWrapper, _ info.CharacterProfile) er
 func (c *char) Init() error {
 	c.skillHook()
 	c.a1()
+	// before silverInit, so a hit that creates a Silver Isotoma is not boosted by it (estimate)
+	c.a1HexereiInit()
+	c.silverInit()
+	c.c2HexereiInit()
+	c.c4HexereiInit()
+	c.c6HexereiInit()
 	return nil
 }
 
@@ -46,6 +58,8 @@ func (c *char) Condition(fields []string) (any, error) {
 		return c.skillActive, nil
 	case "c2stacks":
 		return c.c2stacks, nil
+	case "silver":
+		return len(c.liveSilvers()), nil
 	default:
 		return c.Character.Condition(fields)
 	}

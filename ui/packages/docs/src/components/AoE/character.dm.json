@@ -925,9 +925,25 @@
       "radius": 3.4
     },
     {
+      "ability": "skill",
+      "name": "E-SilverIsotoma",
+      "note": "Hexerei. Spawns 2 to 4m from the opponent hit by the skill. With no Solar Isotoma on the field, opponents in this area trigger Transient Blossoms. Hexerei C4 jumps within 10m destroy it.",
+      "shape": "Circle",
+      "center": "GlobalValue",
+      "radius": 10
+    },
+    {
       "ability": "burst",
       "name": "Q-FatalBlossom",
       "note": "Each blossom targets a separate enemy within the E detection area if possible, otherwise it randomly spawns in the E detection area.",
+      "shape": "Circle",
+      "center": "GlobalValue",
+      "radius": 3
+    },
+    {
+      "ability": "burst",
+      "name": "C2-Hexerei-FatalBlossom",
+      "note": "Hexerei C2 off-field blossoms. Each targets a separate opponent within 10m of the active character if possible, otherwise spawns 0.5 to 3m from the active character.",
       "shape": "Circle",
       "center": "GlobalValue",
       "radius": 3
