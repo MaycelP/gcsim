@@ -24,6 +24,8 @@ talents:
   - vivid: burst(Vivid Shot DMG)
 
 docs:
+  issues:
+    - C1 is not implemented. It only pulls opponents together, and enemy movement is not simulated.
   frames:
     - count: https://docs.google.com/spreadsheets/d/1g1SvcQ1Ih48_P1t4sanzti42DWEhCTIv-ui-DTxWmF4/edit?usp=sharing
       count_credit: solo#8829

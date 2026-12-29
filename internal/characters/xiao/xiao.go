@@ -22,7 +22,6 @@ type char struct {
 }
 
 // Initializes character
-// TODO: C4 is not implemented - don't really care about def
 func NewChar(s *core.Core, w *character.CharWrapper, _ info.CharacterProfile) error {
 	c := char{}
 	c.Character = tmpl.NewWithWrapper(s, w)

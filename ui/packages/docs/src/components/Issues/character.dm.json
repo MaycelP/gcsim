@@ -14,16 +14,34 @@
   "jahoda": [
     "Smoke Bomb skill is not implemented, since it only trigger when no enemies are nearby."
   ],
+  "jean": [
+    "C6 only matters when the sim damages the player, through the `hurt` option or reaction self-damage (Burning, Bloom, Hyperbloom, Burgeon). Enemy attacks are not simulated. None of the assumptions below have been tested in game.",
+    "C6 reuses the burst's existing area (radius 6, fixed at the cast position) and timing (the field appears 40 frames after the burst is used and lasts 600 frames). The timing is an estimate.",
+    "C6 assumes that swapping out, and the field expiring, both count as leaving the field. The 10s then runs even while the character is off-field. Moving out of the field is noticed up to 1s late.",
+    "C6 assumes that '3 attacks or 10s' ends at whichever limit comes first, that each character has their own count, and that it starts again in full each time they leave the field. Hits taken inside the field are not counted, and hitlag on the character extends the 10s.",
+    "C6 assumes that every hit on the active character after leaving the field is one of the 3 attacks, including reaction self-damage and hits fully absorbed by a shield.",
+    "C6 assumes that Dehya's Redmane's Blood ticks also count as attacks, based on an unverified report about her C2. The ticks themselves are not reduced.",
+    "C6 assumes that the reduction applies before shields absorb the hit, and that several incoming DMG reductions would add together up to 100%."
+  ],
   "kinich": [
     "The actual Kinich's circular movement is not simulated, so Loop Shots/Scalespiker Cannon will damage the Primary target, which does not depend on attack angle."
   ],
   "lauma": [
     "Spirit envoy state jump is not implemented."
   ],
+  "lynette": [
+    "C1 is not implemented. It only pulls opponents together, and enemy movement is not simulated."
+  ],
   "mualani": [
     "Doing Mualani E-> Shark Bite -> Swap will trigger 2 or 3 yelan/xq waves. In game it only does 1. Do Mualani E -> Shark Bite -> Walk -> Swap to workaround this issue."
   ],
+  "varesa": [
+    "Hold skill (Sudden Onrush) is not implemented. Its frames and Nightsoul point drain are not known. In game, holding puts Varesa in Nightsoul's Blessing before Fiery Passion (relevant to Nightsoul effects such as Obsidian Codex), and at C6 it restores her Nightsoul points to the maximum, so results for rotations that use it in game can differ from the game."
+  ],
   "xianyun": [
     "Not all characters can plunge after a Adeptal Assistance boosted jump"
+  ],
+  "xiao": [
+    "C4 checks HP continuously. In game it is a check every 0.3s."
   ]
 }

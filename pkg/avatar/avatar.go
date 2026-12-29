@@ -40,6 +40,13 @@ func (p *Player) HandleAttack(atk *info.AttackEvent) float64 {
 
 	dmg, crit = p.calc(atk)
 
+	// "Incoming DMG is decreased by x%" effects.
+	// Assumed, untested: they add, cap at 100% and apply before shields.
+	dr := p.Core.Player.ByIndex(activeChar).DamageReduction(activeChar)
+	if dr > 0 {
+		dmg *= 1 - min(dr, 1)
+	}
+
 	dmgLeft := p.Core.Player.Shields.OnDamage(activeChar, activeChar, dmg, atk.Info.Element)
 	if dmgLeft > 0 {
 		dmgLeft = p.Core.Player.Drain(info.DrainInfo{
@@ -52,6 +59,7 @@ func (p *Player) HandleAttack(atk *info.AttackEvent) float64 {
 	evt.Write("target", p.Key()).
 		Write("attack-tag", atk.Info.AttackTag).
 		Write("ele", atk.Info.Element.String()).
+		Write("damage_reduction", dr).
 		Write("damage_pre_shield", &dmg).
 		Write("damage", &dmgLeft).
 		Write("crit", &crit).

@@ -97,6 +97,16 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 		}, burstStart-1)
 	}
 	c.burstArea = combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 6)
+
+	// C6: track entering and leaving the field.
+	// Estimate: the field appears burstStart (40f) after the cast and lasts 600f.
+	if c.Base.Cons >= 6 {
+		c.c6FieldStart = c.Core.F + burstStart
+		c.c6FieldEnd = c.Core.F + 600 + burstStart
+		c.Core.Tasks.Add(c.c6Update, burstStart)
+		c.Core.Tasks.Add(c.c6Update, 600+burstStart)
+	}
+
 	// duration is ~10.6s, first tick starts at frame 100, + 60 each
 	for i := 100; i <= 600+burstStart; i += 60 {
 		c.Core.Tasks.Add(func() {
@@ -123,6 +133,8 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 			if c.Base.Cons >= 4 {
 				c.c4()
 			}
+			// C6
+			c.c6Update()
 		}, i)
 	}
 	c.ConsumeEnergy(41)

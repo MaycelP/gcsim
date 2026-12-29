@@ -11,6 +11,12 @@ type char struct {
 	*tmpl.Character
 	burstArea info.AttackPattern
 	c2buff    []float64
+
+	// c6
+	c6FieldStart     int
+	c6FieldEnd       int
+	c6InFieldChar    int
+	c6LingerHitCount []int
 }
 
 func NewChar(s *core.Core, w *character.CharWrapper, _ info.CharacterProfile) error {

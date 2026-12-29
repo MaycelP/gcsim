@@ -32,6 +32,11 @@ talents:
   - kablam: burst(Volcano Kablam DMG)
 
 docs:
+  issues:
+    - Hold skill (Sudden Onrush) is not implemented. Its frames and Nightsoul point drain are not known.
+      In game, holding puts Varesa in Nightsoul's Blessing before Fiery Passion (relevant to Nightsoul
+      effects such as Obsidian Codex), and at C6 it restores her Nightsoul points to the maximum, so
+      results for rotations that use it in game can differ from the game.
   frames:
     - count: https://docs.google.com/spreadsheets/d/1YoeMaH7WsfKJJLBGiKhaV4-oz18qj3g--CawoXePGWk/edit?usp=sharing
       count_credit: caramielle.
