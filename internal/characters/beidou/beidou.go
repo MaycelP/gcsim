@@ -15,10 +15,11 @@ func init() {
 
 type char struct {
 	*tmpl.Character
-	burstAtk *info.AttackEvent
+	revelation bool
+	burstAtk   *info.AttackEvent
 }
 
-func NewChar(s *core.Core, w *character.CharWrapper, _ info.CharacterProfile) error {
+func NewChar(s *core.Core, w *character.CharWrapper, p info.CharacterProfile) error {
 	c := char{}
 	c.Character = tmpl.NewWithWrapper(s, w)
 
@@ -26,6 +27,9 @@ func NewChar(s *core.Core, w *character.CharWrapper, _ info.CharacterProfile) er
 	c.NormalHitNum = normalHitNum
 	c.SkillCon = 3
 	c.BurstCon = 5
+
+	// revelation is off by default
+	c.revelation = p.Params["revelation"] > 0
 
 	w.Character = &c
 
@@ -37,6 +41,7 @@ func (c *char) Init() error {
 	if c.Base.Cons >= 4 {
 		c.c4Init()
 	}
+	c.c6Init()
 	return nil
 }
 

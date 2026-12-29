@@ -379,6 +379,11 @@
       "ability": "skill",
       "param": "counter",
       "desc": "Number of counter hits. Default 0. 2 for perfect counter. Does not affect frames."
+    },
+    {
+      "ability": "skill",
+      "param": "hold",
+      "desc": "0 for Tap (default), value between 1 and 180 for Hold (values outside 0-180 are clamped; the 3s maximum is an estimate, see issues). The number is the frames held before the swing is unleashed."
     }
   ],
   "bennett": [

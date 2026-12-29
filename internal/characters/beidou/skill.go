@@ -19,7 +19,11 @@ var (
 )
 
 const (
-	skillHitmark   = 23
+	skillHitmark = 23
+	skillCDStart = 4
+	// Estimate: the longest Hold is 3s. With Polaris it decides the stacks of a full hold.
+	// TODO: verify the maximum hold duration in game
+	skillMaxHold   = 180
 	particleICDKey = "beidou-particle-icd"
 )
 
@@ -34,9 +38,25 @@ func init() {
 func (c *char) Skill(p map[string]int) (action.Info, error) {
 	// 0 for base dmg, 1 for 1x bonus, 2 for max bonus
 	counter := p["counter"]
+
+	// Holding delays the swing by the time held, clamped to 0..180.
+	// TODO: count frames for Hold; release -> hit/cancels/cd start are assumed to be Tap's
+	hold := min(max(p["hold"], 0), skillMaxHold)
+	hitmark := hold + skillHitmark
+
+	// Polaris stacks count like hits taken. The DMG Bonus (with AoE, particles, hitlag, poise and A4)
+	// caps at 2; the CD/Energy boost counts every stack (estimate, see makeRevelationCB).
+	hitsTaken := min(counter, 2)
+	stacks := hitsTaken + c.revelationStacks(hold)
+	counter = min(stacks, 2)
+
 	if counter >= 2 {
-		counter = 2
-		c.a4()
+		if hold > 0 {
+			// assumed to start at the release, not at the hit, like Tap
+			c.Core.Tasks.Add(c.a4, hold)
+		} else {
+			c.a4()
+		}
 	}
 
 	ai := info.AttackInfo{
@@ -60,9 +80,10 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 	c.Core.QueueAttack(
 		ai,
 		combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, skillRadius[counter]),
-		skillHitmark,
-		skillHitmark,
+		hitmark,
+		hitmark,
 		c.makeParticleCB(counter),
+		c.makeRevelationCB(hold, stacks),
 	)
 
 	// add shield
@@ -74,15 +95,15 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 		Name:       "Tidecaller (Shield)",
 		HP:         shieldPer[c.TalentLvlSkill()]*c.MaxHP() + shieldBase[c.TalentLvlSkill()],
 		Ele:        attributes.Electro,
-		Expires:    c.Core.F + skillHitmark, // last until hitmark
+		Expires:    c.Core.F + hitmark, // last until hitmark
 	})
 
-	c.SetCDWithDelay(action.ActionSkill, 450, 4)
+	c.SetCDWithDelay(action.ActionSkill, 450, hold+skillCDStart)
 
 	return action.Info{
-		Frames:          frames.NewAbilFunc(skillFrames),
-		AnimationLength: skillFrames[action.InvalidAction],
-		CanQueueAfter:   skillFrames[action.ActionDash], // earliest cancel
+		Frames:          frames.NewAbilFuncWithOffset(skillFrames, hold),
+		AnimationLength: skillFrames[action.InvalidAction] + hold,
+		CanQueueAfter:   skillFrames[action.ActionDash] + hold, // earliest cancel
 		State:           action.SkillState,
 	}, nil
 }

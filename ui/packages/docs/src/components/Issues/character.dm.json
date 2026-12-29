@@ -5,6 +5,21 @@
   "albedo": [
     "Burst ticks missing precise frame count"
   ],
+  "beidou": [
+    "Polaris and the upgraded C6 (quest upgrade) are off by default, unlike other Revelation characters, so configs without the param keep their results. Enable them with the character param revelation=1.",
+    "Polaris needs skill[hold=...]: 1 stack per 0.8s held, assumed to be counted from the first frame of the hold.",
+    "The longest Tidecaller hold is an estimate: 3s (180 frames, so 3 Polaris stacks), from the KQM library page. The game text and skill data give no duration.",
+    "Hold Tidecaller has no frame count. Hit, CD start and cancels are assumed to equal Tap, delayed by the time held.",
+    "On a hold, the Tidecaller shield is assumed to last from the first frame until the hit, and A4 to start at the release, not at the hit.",
+    "Hits taken are not detected during a hold. They only come from the counter param. The Electro that Hold applies to Beidou herself is not implemented.",
+    "A Polaris stack is assumed to count as a hit taken for the DMG Bonus, which keeps its cap of 2. AoE, particles, hitlag, poise and A4 follow the same count.",
+    "The Polaris CD/Energy boost is assumed to have no stack cap: up to 3 stacks from the hold plus 2 hits taken, so at most 40 Energy and 20s of CD. The other reading is a cap of 2 stacks (16 Energy, 8s).",
+    "Hits taken are assumed to count toward the Polaris CD/Energy boost on any hold, even one shorter than 0.8s. A Tap never gives the boost.",
+    "A hold with 0 stacks is assumed not to start the 15s cooldown of the Polaris boost. That cooldown is assumed to be extended by Beidou's hitlag.",
+    "The upgraded C6 Cryo RES shred is assumed to use the 5m area and 1.5s duration of the Electro RES shred, so both can outlast Stormbreaker by about 1.5s.",
+    "The upgraded C6 EM bonus is assumed to start with the first C6 tick (0.5s after the cast), like the shreds. The KQM library page says the initial cast does not benefit from C6.",
+    "Radiance: Stellar-Conduct is assumed to be checked live: at each C6 tick for the Cryo RES shred and at any moment for the EM bonus."
+  ],
   "chasca": [
     "Cannot jump while in Nightsoul Blessing"
   ],

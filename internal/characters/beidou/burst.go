@@ -10,7 +10,6 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/glog"
 	"github.com/genshinsim/gcsim/pkg/core/info"
 	"github.com/genshinsim/gcsim/pkg/core/player/shield"
-	"github.com/genshinsim/gcsim/pkg/modifier"
 )
 
 var burstFrames []int
@@ -86,21 +85,7 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 		})
 	}
 
-	// apply after hitmark
-	if c.Base.Cons >= 6 {
-		for i := 30; i <= dur; i += 30 {
-			c.Core.Tasks.Add(func() {
-				enemies := c.Core.Combat.EnemiesWithinArea(combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 5), nil)
-				for _, v := range enemies {
-					v.AddResistMod(info.ResistMod{
-						Base:  modifier.NewBaseWithHitlag("beidouc6", 90),
-						Ele:   attributes.Electro,
-						Value: -0.15,
-					})
-				}
-			}, i)
-		}
-	}
+	c.c6OnBurst(dur)
 
 	c.ConsumeEnergy(6)
 	c.SetCD(action.ActionBurst, 1200)
