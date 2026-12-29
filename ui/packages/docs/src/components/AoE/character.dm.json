@@ -8192,6 +8192,218 @@
       "radius": 1
     }
   ],
+  "lohen": [
+    {
+      "ability": "attack",
+      "name": "N1",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 0.5,
+      "fan_angle": 135,
+      "radius": 2.8
+    },
+    {
+      "ability": "attack",
+      "name": "N1 (Masterstroke)",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 0.5,
+      "fan_angle": 135,
+      "radius": 3.2
+    },
+    {
+      "ability": "attack",
+      "name": "N2",
+      "shape": "Box",
+      "center": "Player",
+      "offset_y": -0.2,
+      "box_x": 2.2,
+      "box_y": 3.5
+    },
+    {
+      "ability": "attack",
+      "name": "N3-1",
+      "shape": "Box",
+      "center": "Player",
+      "box_x": 2.7,
+      "box_y": 2.8
+    },
+    {
+      "ability": "attack",
+      "name": "N3-1 (Masterstroke)",
+      "shape": "Box",
+      "center": "Player",
+      "box_x": 2.7,
+      "box_y": 3.1
+    },
+    {
+      "ability": "attack",
+      "name": "N3-2",
+      "shape": "Box",
+      "center": "Player",
+      "box_x": 2.5,
+      "box_y": 3.1
+    },
+    {
+      "ability": "attack",
+      "name": "N3-3",
+      "shape": "Box",
+      "center": "Player",
+      "box_x": 2.2,
+      "box_y": 2.7
+    },
+    {
+      "ability": "attack",
+      "name": "N4",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 0.5,
+      "fan_angle": 150,
+      "radius": 2.8
+    },
+    {
+      "ability": "attack",
+      "name": "N4 (Masterstroke)",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 0.5,
+      "fan_angle": 150,
+      "radius": 3.3
+    },
+    {
+      "ability": "attack",
+      "name": "N5-1",
+      "shape": "Box",
+      "center": "Player",
+      "offset_y": -0.4,
+      "box_x": 2.2,
+      "box_y": 3.8
+    },
+    {
+      "ability": "attack",
+      "name": "N5-1 (Masterstroke)",
+      "shape": "Box",
+      "center": "Player",
+      "offset_y": -0.4,
+      "box_x": 2.2,
+      "box_y": 4.1
+    },
+    {
+      "ability": "attack",
+      "name": "N5-2",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 1.2,
+      "radius": 2.8
+    },
+    {
+      "ability": "attack",
+      "name": "N5-2 (Masterstroke)",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 1.2,
+      "radius": 3
+    },
+    {
+      "ability": "charge",
+      "name": "CA-1",
+      "shape": "Box",
+      "center": "Player",
+      "box_x": 3.5,
+      "box_y": 4.8
+    },
+    {
+      "ability": "charge",
+      "name": "CA-2",
+      "shape": "Box",
+      "center": "Player",
+      "box_x": 3.5,
+      "box_y": 4.8
+    },
+    {
+      "ability": "plunge",
+      "name": "Plunge",
+      "shape": "Circle",
+      "center": "Player",
+      "radius": 1
+    },
+    {
+      "ability": "plunge",
+      "name": "Low_Plunge",
+      "shape": "Circle",
+      "center": "Player",
+      "radius": 3
+    },
+    {
+      "ability": "plunge",
+      "name": "High_Plunge",
+      "shape": "Circle",
+      "center": "Player",
+      "radius": 5
+    },
+    {
+      "ability": "skill",
+      "name": "Etched Into Bone and Soul 1",
+      "shape": "Circle",
+      "center": "PrimaryTarget",
+      "radius": 2
+    },
+    {
+      "ability": "skill",
+      "name": "Etched Into Bone and Soul 2",
+      "shape": "Circle",
+      "center": "PrimaryTarget",
+      "radius": 2
+    },
+    {
+      "ability": "skill",
+      "name": "Etched Into Bone and Soul 3",
+      "shape": "Circle",
+      "center": "PrimaryTarget",
+      "radius": 2
+    },
+    {
+      "ability": "skill",
+      "name": "Etched Into Bone and Soul 4",
+      "shape": "Circle",
+      "center": "PrimaryTarget",
+      "radius": 2.5
+    },
+    {
+      "ability": "burst",
+      "name": "Manifest Judgment 1",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 2,
+      "radius": 5
+    },
+    {
+      "ability": "burst",
+      "name": "Manifest Judgment 2-5",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 5,
+      "radius": 5
+    },
+    {
+      "ability": "burst",
+      "name": "Manifest Judgment 6",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 5,
+      "radius": 6.5
+    },
+    {
+      "ability": "cons",
+      "name": "C2 Evilsbane Blade",
+      "note": "Follows the next Normal or Charged Attack hit in Masterstroke.",
+      "shape": "Box",
+      "center": "Player",
+      "offset_y": 1.3,
+      "box_x": 5.5,
+      "box_y": 5.5
+    }
+  ],
   "lumineanemo": [
     {
       "ability": "attack",

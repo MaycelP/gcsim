@@ -163,6 +163,28 @@
       "desc": "The direction of the Blind Spot relatively to Kinich. -1 - in clock-wise direction; 1 - in counter clock-wise direction; 0 - does not exist at the moment."
     }
   ],
+  "lohen": [
+    {
+      "field": ".lohen.etched",
+      "desc": "Etched Into Bone and Soul uses in the current (or last) Masterstroke."
+    },
+    {
+      "field": ".lohen.highspirits",
+      "desc": "1 while High Spirits (A3, Skill level +1) is up, else 0."
+    },
+    {
+      "field": ".lohen.joy",
+      "desc": "Joy (0-100); at 100 the Skill becomes Etched Into Bone and Soul."
+    },
+    {
+      "field": ".lohen.mode",
+      "desc": "Frames of Masterstroke left, 0 when he is not in the mode."
+    },
+    {
+      "field": ".lohen.will",
+      "desc": "Will to Win (0-100, 0-300 at C1)."
+    }
+  ],
   "luminecryo": [
     {
       "field": ".luminecryo.frostglow",

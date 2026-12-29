@@ -3355,6 +3355,57 @@
       "invalid": false
     }
   ],
+  "lohen": [
+    {
+      "ability": "attack",
+      "note": "Outside Masterstroke the hits are Physical; in Masterstroke they are Cryo, use the Skill's rows and some shapes are larger.",
+      "invalid": false
+    },
+    {
+      "ability": "aim",
+      "invalid": true
+    },
+    {
+      "ability": "charge",
+      "note": "Costs 25 Stamina, 10 in Masterstroke.",
+      "invalid": false
+    },
+    {
+      "ability": "low_plunge",
+      "note": "Previous action must be a jump buffed via Xianyun's burst for example.",
+      "invalid": false
+    },
+    {
+      "ability": "high_plunge",
+      "note": "Previous action must be a jump buffed via Xianyun's burst for example.",
+      "invalid": false
+    },
+    {
+      "ability": "skill",
+      "note": "Outside Masterstroke, Unforeseen Strike (no damage) enters Masterstroke for 13 s. Inside it the same button is Etched Into Bone and Soul, ready at 100 Joy (no cooldown; 3 uses per Masterstroke, 5 at C6).",
+      "invalid": false
+    },
+    {
+      "ability": "burst",
+      "invalid": false
+    },
+    {
+      "ability": "dash",
+      "invalid": false
+    },
+    {
+      "ability": "jump",
+      "invalid": false
+    },
+    {
+      "ability": "walk",
+      "invalid": false
+    },
+    {
+      "ability": "swap",
+      "invalid": false
+    }
+  ],
   "lumineanemo": [
     {
       "ability": "attack",

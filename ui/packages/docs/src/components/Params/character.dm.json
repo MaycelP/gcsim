@@ -1168,6 +1168,23 @@
       "desc": "0 for Tap (default), 1 for Hold."
     }
   ],
+  "lohen": [
+    {
+      "ability": "-",
+      "param": "hexerei",
+      "desc": "1 (default) Lohen has completed his Witch's Homework quest and counts as a Hexerei character; 0 he has not. Set via '+params=[hexerei=...]' in Lohen's 'char' line."
+    },
+    {
+      "ability": "low_plunge",
+      "param": "collision",
+      "desc": "0 for no collision dmg (default), 1 for collision dmg."
+    },
+    {
+      "ability": "high_plunge",
+      "param": "collision",
+      "desc": "0 for no collision dmg (default), 1 for collision dmg."
+    }
+  ],
   "lumineanemo": [
     {
       "ability": "-",

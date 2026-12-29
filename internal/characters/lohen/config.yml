@@ -1,0 +1,297 @@
+use: pipeline
+kind: character
+name: lohen
+
+# ICD (from the attack attenuation data and the ability files):
+#   - every Normal / Charged Attack hit, in and out of Masterstroke, uses the
+#     tag NormalAttack in the group Lohen_ElementalArt (durability
+#     [1,0,1,0,1,0,1,0,1,0,1,0], reset 5 s): ICDTagNormalAttack with
+#     ICDGroupLohenElementalArt;
+#   - Etched Into Bone and Soul uses its own tag (Elemental_Art_Raid) in the
+#     default group: ICDTagLohenEtched;
+#   - the burst uses ICDTagElementalBurst; plunges and the C2 hit have no ICD.
+override:
+  icd_group:
+    LohenElementalArt:
+      name: Lohen_ElementalArt
+
+combat:
+  icd_tags:
+    - LohenEtched
+  icd_groups:
+    - LohenElementalArt
+
+talents:
+  # Normal Attack: Physical, used outside Masterstroke.
+  - attack:
+      - attack(1-Hit DMG)
+      - attack(2-Hit DMG)
+      - - attack(3-Hit DMG)
+        - attack(3-Hit DMG)
+        - attack(3-Hit DMG)
+      - attack(4-Hit DMG)
+      - - attack(5-Hit DMG) # {}+{}
+        - attack(5-Hit DMG|1)
+  - charge:
+      - attack(Charged Attack DMG)
+      - attack(Charged Attack DMG)
+  - collision: attack(Plunge DMG)
+  - lowPlunge: attack(Low/High Plunge DMG) # {}/{}
+  - highPlunge: attack(Low/High Plunge DMG|1) # {}/{}
+
+  # Elemental Skill: the Cryo Normal / Charged / Plunging Attack rows used in
+  # Masterstroke, Etched Into Bone and Soul and the Will to Win ratio.
+  - modeAttack:
+      - skill(1-Hit DMG)
+      - skill(2-Hit DMG)
+      - - skill(3-Hit DMG)
+        - skill(3-Hit DMG)
+        - skill(3-Hit DMG)
+      - skill(4-Hit DMG)
+      - - skill(5-Hit DMG) # {}+{}
+        - skill(5-Hit DMG|1)
+  - modeCharge:
+      - skill(Charged Attack DMG)
+      - skill(Charged Attack DMG)
+  - modeCollision: skill(Plunge DMG)
+  - modeLowPlunge: skill(Low/High Plunge DMG) # {}/{}
+  - modeHighPlunge: skill(Low/High Plunge DMG|1) # {}/{}
+  - modeDuration: skill(Masterstroke)
+  - etched: skill(Etched Into Bone and Soul DMG)
+  - willRatio: skill(DMG Increase From Will to Win)
+  - skillCD: skill(CD)
+
+  - burst: burst(Skill DMG)
+  - burstWillRatio: burst(DMG Increase From Will to Win)
+  - burstCD: burst(CD)
+
+  # The A3 passive (When the Mood Strikes) is not offered by the pipeline:
+  # its values (9 s, +6 s, 18 s) are constants in asc.go.
+  - a1Ratio: a1#0 # 30 x Base ATK threshold for the extra Will to Win
+  - a1Will: a1#1 # +60 Will to Win
+  - a4Other: a4#0 # ATK +15% for the reacting party member
+  - a4Self: a4#1 # ATK +15% for Lohen
+  - a4Dur: a4#2 # 8 s
+  - c1Eff: c1#0 # Will to Win gain x (1 + 4)
+  - c1Max: c1#1 # Will to Win max x (1 + 2)
+  - c2Mult: c2#0 # Evilsbane Blade, 500% ATK
+  - c2EM: c2#1 # EM +200 for the other party members
+  - c2Dur: c2#2 # 8 s
+  - c2CD: c2#3 # 4 s
+  - c4Energy: c4#0 # 15 Energy
+  - c4Dur: c4#1 # 15 s
+  - c6CD: c6#0 # 7 s
+  - c6CritDmg: c6#1 # CRIT DMG +175%
+
+docs:
+  # docs.frames is omitted: no frame count sheet exists for Lohen yet (see the
+  # first issue).
+  fields:
+    .lohen.mode: Frames of Masterstroke left, 0 when he is not in the mode.
+    .lohen.joy: Joy (0-100); at 100 the Skill becomes Etched Into Bone and Soul.
+    .lohen.will: Will to Win (0-100, 0-300 at C1).
+    .lohen.etched: Etched Into Bone and Soul uses in the current (or last) Masterstroke.
+    .lohen.highspirits: 1 while High Spirits (A3, Skill level +1) is up, else 0.
+  issues:
+    - "Frames are estimates. Normal Attack hit times are based on Flins: N1, N2, N4 and N5 as Flins' N1, N2 and N4 hits; N3's three hits (12 / 16 / 20) are our own, placed around Flins' single N3 hit. Normal Attack cancels are Flins' except N1 -> Charged Attack 18 (fitted to the counted N1C cycle), N3 -> N4 / Charged Attack 26 / 28 (Flins' + 3 for the later 3rd hit), N4 -> Charged Attack 42 (Flins has none) and the Skill / burst / dash / jump / swap cancels of N3 and N4, which are the frame of their last hit (20 for both; Flins has 16 for N3 and 29 for N4); these are our own. Plunges are Rosaria's. The Skill (Unforeseen Strike) takes dash 17, jump 18, swap 17 and -> Skill 22 from Flins' Skill; -> N1 / Charged Attack / burst 22 and its length 30 are our own. The burst (swap at 100, other actions at 102) and the Charged Attack hit times (14 / 22) are estimated. Only the N1C cycle inside Masterstroke was counted, on public footage by Yeskapt (https://youtu.be/LPvIa4eNhw4, 59.94 fps, 14 cycles, 46-51 frames, median 47). The footage already contains the game's hitlag, so Charged Attack -> next action is 24 frames after N1 -> Charged Attack 18: with gcsim's default settings (hitlag and defense halt on, which adds about 5 frames after the Charged Attack's 2nd hit) the N1C cycle plays 47 frames, and 42 with hitlag off."
+    - "The Etched Into Bone and Soul hit state is estimated at 60 frames, fitted to the published strings E 15-17[N1C] (no Etched) and E 2[N1C] E/Q 4[N1C] E 5[N1C] E (11 N1C). After the second string the module has about 160 frames of Masterstroke left (about 80 of them from the hitlag extension, see the hitlag issue), which suggests that the Etched is longer. Two samples on the same footage agree: they put Etched -> next action at about 68 and 97 frames (the module gives 43 frames plus about 10 frames of hitlag from Etched hits 2 and 4, 53 with gcsim's default hitlag and defense halt settings), so it may be longer. The four hits follow the ability data's fractions of that state (0.086 / 0.2095 / 0.4074 / 0.5316)."
+    - "The first burst hit is timed from the burst gadget's 0.1 s clock assuming the first tick at spawn (up to 6 frames off)."
+    - "Will to Win counts every landed hit that carries another party member's index (their summons and gadgets too), including their direct Lunar / Stellar hits. Reaction damage (transformative reactions, Lunar / Stellar reaction instances) is not counted: whether it feeds Will to Win is unknown."
+    - "A3 (When the Mood Strikes) compares the talent levels as displayed (constellation +3 included on both sides); whether the game compares the base levels is unknown. The difference is only 9 s vs 15 s of High Spirits."
+    - "Joy and Will to Win are spent when Etched Into Bone and Soul starts, as the ability data does, not after it hits as the description says."
+    - "C2 (Evilsbane Blade) and C6's Joy refill after a burst trigger at the end of the burst state, as the ability data does; that state's length (100 frames) is an estimate."
+    - "The ability data sets defense halt only on N2 and on N5's 2nd hit. It is assumed on his other hits with hitlag too (N3's 3rd hit, N5's 1st hit, the Charged Attack's 2nd hit, Etched hits 2 and 4); the game's default where the field is absent is unknown. Etched hit 2 has no hitlag scale in the data; 0.01 is assumed, as on his other hits."
+    - "Masterstroke and Lohen's own timers (Joy and particle gates, High Spirits and its cooldown, C2, C4, C6) are extended by his hitlag, as gcsim does for character statuses; the ability data gives their lengths but not this. The Will to Win gates sit on each teammate in the data and are not extended. The effect is not small: with defense halt on (the default), each Charged Attack's 2nd hit and Etched hits 2 and 4 freeze Lohen for about 5 frames (3.6 of them from the assumed defense halt), so a Masterstroke with 15 N1C, 3 Etched and a burst lasts about 100 frames (1.7 s) longer than on the global clock. The counted N1C cycle gives 18 N1C in E 15-17[N1C] with this extension and 16 without it, so the published count may mean that the game does not extend Masterstroke."
+    - "In the ability data the Will to Win and A4 monitor on teammates lives 1.5 s and is refreshed every 0.5 s while Masterstroke lasts, so a teammate's Cryo reaction up to about 1-1.5 s after Masterstroke ends (a swap included) may still give A4's ATK bonus. This is not modelled: A4 needs a live Masterstroke."
+    - "C6's CRIT DMG +175% is decided when the Etched or the burst is pressed in Masterstroke and kept for all of its hits. The burst gadget copies it when it spawns (ability data); for the Etched, whether the end of Masterstroke during its hits removes it is unknown."
+    - "C4 with full Energy at Masterstroke entry: the description says that unleashing the burst within 15 s restores 15 Energy. The module checks the 15 s window when the burst gadget spawns (88 frames after the press, from the estimated 100-frame burst state, following the ability data), so a burst pressed in about the last 1.5 s of the window gives nothing. The result depends on the estimated burst length."
+    - "With C4 and C6, a burst in Masterstroke maxes Will to Win and, when C6 is off cooldown, does not consume it, so the next Etched Into Bone and Soul also gets the maximum (x2.2). This follows the order in the burst's ability data (C4 first, then the C6 check) but has not been checked in game."
+    - "Nicole's burst gives an on-field Lohen an extra Cryo projection in the game. It is not modelled yet (the code is commented out in Nicole's burst)."
+    - "The Xingqiu / Yelan N0 start delays are not measured for Lohen; the defaults are used."
+
+abilities:
+  - name: default
+    params:
+      hexerei: 1 (default) Lohen has completed his Witch's Homework quest and counts as a Hexerei character; 0 he has not. Set via '+params=[hexerei=...]' in Lohen's 'char' line.
+
+  - name: attack
+    note: Outside Masterstroke the hits are Physical; in Masterstroke they are Cryo, use the Skill's rows and some shapes are larger.
+    hitbox:
+      - name: N1
+        shape: Circle
+        center: Player
+        offset: [0, 0.5]
+        radius: 2.8
+        fan_angle: 135
+
+      - name: N1 (Masterstroke)
+        shape: Circle
+        center: Player
+        offset: [0, 0.5]
+        radius: 3.2
+        fan_angle: 135
+
+      - name: N2
+        shape: Box
+        center: Player
+        offset: [0, -0.2]
+        box: [2.2, 3.5]
+        hitlag: {time: 0.02, scale: 0.01, defense_halt: true}
+
+      - name: N3-1
+        shape: Box
+        center: Player
+        box: [2.7, 2.8]
+
+      - name: N3-1 (Masterstroke)
+        shape: Box
+        center: Player
+        box: [2.7, 3.1]
+
+      - name: N3-2
+        shape: Box
+        center: Player
+        box: [2.5, 3.1]
+
+      - name: N3-3
+        shape: Box
+        center: Player
+        box: [2.2, 2.7]
+        hitlag: {time: 0.02, scale: 0.01, defense_halt: true}
+
+      - name: N4
+        shape: Circle
+        center: Player
+        offset: [0, 0.5]
+        radius: 2.8
+        fan_angle: 150
+
+      - name: N4 (Masterstroke)
+        shape: Circle
+        center: Player
+        offset: [0, 0.5]
+        radius: 3.3
+        fan_angle: 150
+
+      - name: N5-1
+        shape: Box
+        center: Player
+        offset: [0, -0.4]
+        box: [2.2, 3.8]
+        hitlag: {time: 0.02, scale: 0.01, defense_halt: true}
+
+      - name: N5-1 (Masterstroke)
+        shape: Box
+        center: Player
+        offset: [0, -0.4]
+        box: [2.2, 4.1]
+        hitlag: {time: 0.02, scale: 0.01, defense_halt: true}
+
+      - name: N5-2
+        shape: Circle
+        center: Player
+        offset: [0, 1.2]
+        radius: 2.8
+        hitlag: {time: 0.03, scale: 0.01, defense_halt: true}
+
+      - name: N5-2 (Masterstroke)
+        shape: Circle
+        center: Player
+        offset: [0, 1.2]
+        radius: 3
+        hitlag: {time: 0.03, scale: 0.01, defense_halt: true}
+
+  - name: charge
+    note: Costs 25 Stamina, 10 in Masterstroke.
+    hitbox:
+      - name: CA-1
+        shape: Box
+        center: Player
+        box: [3.5, 4.8]
+
+      - name: CA-2
+        shape: Box
+        center: Player
+        box: [3.5, 4.8]
+        hitlag: {time: 0.02, scale: 0.01, defense_halt: true}
+
+  - name: skill
+    note: Outside Masterstroke, Unforeseen Strike (no damage) enters Masterstroke for 13 s. Inside it the same button is Etched Into Bone and Soul, ready at 100 Joy (no cooldown; 3 uses per Masterstroke, 5 at C6).
+    hitbox:
+      - name: Etched Into Bone and Soul 1
+        shape: Circle
+        center: PrimaryTarget
+        radius: 2
+
+      - name: Etched Into Bone and Soul 2
+        shape: Circle
+        center: PrimaryTarget
+        radius: 2
+        hitlag: {time: 0.01, scale: 0.01, defense_halt: true}
+
+      - name: Etched Into Bone and Soul 3
+        shape: Circle
+        center: PrimaryTarget
+        radius: 2
+
+      - name: Etched Into Bone and Soul 4
+        shape: Circle
+        center: PrimaryTarget
+        radius: 2.5
+        hitlag: {time: 0.02, scale: 0.01, defense_halt: true}
+
+  - name: burst
+    hitbox:
+      - name: Manifest Judgment 1
+        shape: Circle
+        center: Player
+        offset: [0, 2]
+        radius: 5
+
+      - name: Manifest Judgment 2-5
+        shape: Circle
+        center: Player
+        offset: [0, 5]
+        radius: 5
+
+      - name: Manifest Judgment 6
+        shape: Circle
+        center: Player
+        offset: [0, 5]
+        radius: 6.5
+
+  - name: plunge
+    hitbox:
+      - name: Plunge
+        shape: Circle
+        center: Player
+        radius: 1
+
+      - name: Low_Plunge
+        shape: Circle
+        center: Player
+        radius: 3
+
+      - name: High_Plunge
+        shape: Circle
+        center: Player
+        radius: 5
+
+  - name: low_plunge
+    note: Previous action must be a jump buffed via Xianyun's burst for example.
+    params:
+      collision: 0 for no collision dmg (default), 1 for collision dmg.
+
+  - name: high_plunge
+    note: Previous action must be a jump buffed via Xianyun's burst for example.
+    params:
+      collision: 0 for no collision dmg (default), 1 for collision dmg.
+
+  - name: cons
+    hitbox:
+      - name: C2 Evilsbane Blade
+        note: Follows the next Normal or Charged Attack hit in Masterstroke.
+        shape: Box
+        center: Player
+        offset: [0, 1.3]
+        box: [5.5, 5.5]

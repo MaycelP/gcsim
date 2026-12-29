@@ -2857,6 +2857,80 @@
       "deployable": false
     }
   ],
+  "lohen": [
+    {
+      "ability": "attack",
+      "name": "N2",
+      "time": 0.02,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
+    },
+    {
+      "ability": "attack",
+      "name": "N3-3",
+      "time": 0.02,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
+    },
+    {
+      "ability": "attack",
+      "name": "N5-1",
+      "time": 0.02,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
+    },
+    {
+      "ability": "attack",
+      "name": "N5-1 (Masterstroke)",
+      "time": 0.02,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
+    },
+    {
+      "ability": "attack",
+      "name": "N5-2",
+      "time": 0.03,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
+    },
+    {
+      "ability": "attack",
+      "name": "N5-2 (Masterstroke)",
+      "time": 0.03,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
+    },
+    {
+      "ability": "charge",
+      "name": "CA-2",
+      "time": 0.02,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
+    },
+    {
+      "ability": "skill",
+      "name": "Etched Into Bone and Soul 2",
+      "time": 0.01,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
+    },
+    {
+      "ability": "skill",
+      "name": "Etched Into Bone and Soul 4",
+      "time": 0.02,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
+    }
+  ],
   "lumineanemo": [
     {
       "ability": "attack",

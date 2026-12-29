@@ -56,6 +56,7 @@ const (
 	ICDTagLanyanRingAttack
 	ICDTagLanyanRingAttackMix
 	ICDTagLisaElectro
+	ICDTagLohenEtched
 	ICDTagLyneyEndBoom
 	ICDTagLyneyEndBoomEnhanced
 	ICDTagMavuikaFlamestrider
