@@ -1,0 +1,15 @@
+use: pipeline
+kind: weapon
+name: torrentsofspring
+
+shortcuts:
+  - torrents
+
+docs:
+  issues:
+    - "Once the effect has been enhanced (a Stellar-Conduct reaction triggered by the equipping character, or a hit of theirs that deals Stellar-Conduct reaction DMG, while Attendant's Measure is active), the enhancement is kept for the rest of the sim, so every later Attendant's Measure starts enhanced. The 7.3.0 ability data gives the enhanced mark no duration and no action removes it; this is inferred from that absence, not stated in the text. It only matters if the equipping character goes 15s without an Electro hit."
+    - "The active party member's Stellar-Conduct bonus ends with Attendant's Measure (15s), as the text says. The ability data shows no remover for it either, so this is an open question."
+    - "Hits by the equipping character that deal Stellar-Conduct reaction DMG enhance the effect whatever their element; the text does not name one."
+    - "With two equipping characters, each one's Attendant's Measure gives its own Stellar-Conduct bonus to the active party member and the bonuses add. The text does not say that multiple instances cannot stack; this has not been checked in game."
+    - "Estimate: a single hit that is the equipping character's first Electro hit (no Attendant's Measure yet) and also triggers Stellar-Conduct or deals Stellar-Conduct reaction DMG grants Attendant's Measure but does not enhance it, because the reaction is handled before the Measure is granted. A later hit or trigger enhances it."
+    - "Attendant's Measure is a buff on the equipping character and is extended by their hitlag, like other timed buffs in gcsim."

@@ -1,5 +1,27 @@
 {
+  "blazinglionfang": [
+    "Both timers count one unbroken stay: switching out removes the on-field timer and starts the off-field one, and the reverse. Two off-field stays of 3s each do not give Revitalizing Spark.",
+    "The sim is always in combat, so switching in with Revitalizing Spark always deals the DMG when it is off cooldown.",
+    "The hit's 1 frame delay after the switch is an estimate.",
+    "Switching in without Revitalizing Spark deals no DMG. The text lists the DMG after the colon that introduces Revitalizing Spark's effects, and the 7.3.0 ability data only deals it while the Spark is held.",
+    "Revitalizing Spark is removed after exactly 10s on-field, where the text says \"more than 10s\": the 7.3.0 ability data removes it at the 10s tick of its on-field timer.",
+    "The 10s on-field timer is extended by the equipping character's hitlag. The 5s off-field timer is not, since an off-field character has no hitlag.",
+    "Estimate: a wielder who starts the sim off-field starts without Revitalizing Spark and gains it 5s into the sim. In game they could already hold it from time spent off-field before the fight."
+  ],
+  "silverdawn": [
+    "White Crown's Bequest is a buff on the equipping character and is extended by their hitlag, like other timed buffs in gcsim.",
+    "Using an Elemental Skill or Elemental Burst again while White Crown's Bequest is active replaces it with a fresh one: 6s, and 8 new extensions.",
+    "\"Deals Stellar Glimmer reaction DMG\" counts hits of the equipping character with a Stellar-Conduct or Stellar Swirl attack tag. A Stellar Swirl hit is credited to the character who triggered it (a detonation to the Stellar Vortex's owner), so contributing to another character's Stellar Swirl does not extend the effect or regenerate Energy."
+  ],
   "talkingstick": [
     "The passive is not implemented."
+  ],
+  "torrentsofspring": [
+    "Once the effect has been enhanced (a Stellar-Conduct reaction triggered by the equipping character, or a hit of theirs that deals Stellar-Conduct reaction DMG, while Attendant's Measure is active), the enhancement is kept for the rest of the sim, so every later Attendant's Measure starts enhanced. The 7.3.0 ability data gives the enhanced mark no duration and no action removes it; this is inferred from that absence, not stated in the text. It only matters if the equipping character goes 15s without an Electro hit.",
+    "The active party member's Stellar-Conduct bonus ends with Attendant's Measure (15s), as the text says. The ability data shows no remover for it either, so this is an open question.",
+    "Hits by the equipping character that deal Stellar-Conduct reaction DMG enhance the effect whatever their element; the text does not name one.",
+    "With two equipping characters, each one's Attendant's Measure gives its own Stellar-Conduct bonus to the active party member and the bonuses add. The text does not say that multiple instances cannot stack; this has not been checked in game.",
+    "Estimate: a single hit that is the equipping character's first Electro hit (no Attendant's Measure yet) and also triggers Stellar-Conduct or deals Stellar-Conduct reaction DMG grants Attendant's Measure but does not enhance it, because the reaction is handled before the Measure is granted. A later hit or trigger enhances it.",
+    "Attendant's Measure is a buff on the equipping character and is extended by their hitlag, like other timed buffs in gcsim."
   ]
 }

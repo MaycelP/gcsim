@@ -28,6 +28,16 @@
       "radius": 3
     }
   ],
+  "blazinglionfang": [
+    {
+      "ability": "-",
+      "name": "Song of Our Covenant",
+      "note": "Radius from the 7.3.0 ability data.",
+      "shape": "Circle",
+      "center": "Player",
+      "radius": 3
+    }
+  ],
   "crescentpike": [
     {
       "ability": "-",

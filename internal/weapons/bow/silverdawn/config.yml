@@ -1,0 +1,9 @@
+use: pipeline
+kind: weapon
+name: silverdawn
+
+docs:
+  issues:
+    - "White Crown's Bequest is a buff on the equipping character and is extended by their hitlag, like other timed buffs in gcsim."
+    - "Using an Elemental Skill or Elemental Burst again while White Crown's Bequest is active replaces it with a fresh one: 6s, and 8 new extensions."
+    - "\"Deals Stellar Glimmer reaction DMG\" counts hits of the equipping character with a Stellar-Conduct or Stellar Swirl attack tag. A Stellar Swirl hit is credited to the character who triggered it (a detonation to the Stellar Vortex's owner), so contributing to another character's Stellar Swirl does not extend the effect or regenerate Energy."

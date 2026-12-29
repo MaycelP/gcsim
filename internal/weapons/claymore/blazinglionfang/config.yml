@@ -1,0 +1,25 @@
+use: pipeline
+kind: weapon
+name: blazinglionfang
+
+shortcuts:
+  - lionfang
+
+docs:
+  issues:
+    - "Both timers count one unbroken stay: switching out removes the on-field timer and starts the off-field one, and the reverse. Two off-field stays of 3s each do not give Revitalizing Spark."
+    - "The sim is always in combat, so switching in with Revitalizing Spark always deals the DMG when it is off cooldown."
+    - "The hit's 1 frame delay after the switch is an estimate."
+    - "Switching in without Revitalizing Spark deals no DMG. The text lists the DMG after the colon that introduces Revitalizing Spark's effects, and the 7.3.0 ability data only deals it while the Spark is held."
+    - "Revitalizing Spark is removed after exactly 10s on-field, where the text says \"more than 10s\": the 7.3.0 ability data removes it at the 10s tick of its on-field timer."
+    - "The 10s on-field timer is extended by the equipping character's hitlag. The 5s off-field timer is not, since an off-field character has no hitlag."
+    - "Estimate: a wielder who starts the sim off-field starts without Revitalizing Spark and gains it 5s into the sim. In game they could already hold it from time spent off-field before the fight."
+
+abilities:
+  - name: default
+    hitbox:
+      - name: Song of Our Covenant
+        note: Radius from the 7.3.0 ability data.
+        shape: Circle
+        center: Player
+        radius: 3

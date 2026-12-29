@@ -1,0 +1,14 @@
+use: pipeline
+kind: artifact
+name: epochaladvent
+
+shortcuts:
+  - epochal
+
+docs:
+  issues:
+    - "Estimate: each Normal Attack action gives 1 Starspark, not each hit. The 7.3.0 ability data counts each entry into the Normal Attack state."
+    - "The Starspark loss timer runs only while the equipping character is on-field: it starts when they gain their first Starspark on-field or switch in holding one, and is removed when they switch out. A second Starspark does not restart it. This follows the 7.3.0 ability data."
+    - "Undying Radiance also holds while the equipping character is off-field, as long as they hold a Starspark. The set text does not say this; it follows the 7.3.0 ability data, where the bonus depends only on the Starspark count."
+    - "The 3s Starspark loss timer is extended by the equipping character's hitlag."
+    - "In gcsim the first Stellar Swirl hit is Anemo DMG and only the Stellar Swirl Detonation is Cryo DMG. Since the 4pc raises the CRIT Rate of Cryo DMG, the equipping character's contribution gets its +40% CRIT Rate on Stellar Swirl Detonations only, not on the first Stellar Swirl hit."

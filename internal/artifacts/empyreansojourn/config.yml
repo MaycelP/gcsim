@@ -1,0 +1,11 @@
+use: pipeline
+kind: artifact
+name: empyreansojourn
+
+shortcuts:
+  - empyrean
+
+docs:
+  issues:
+    - "The released 7.3.0 4pc text ends with an unfinished sentence that promises a later effect. Only the stated effect is implemented: Elemental Skill and Elemental Burst DMG +25%. The 4pc row has two more values (0.3 and 10; the ability data names them AtkRatio and Dura) that no 7.3.0 text or action reads, so nothing is implemented for them. Expect a change when a later game version completes the text."
+    - "Hits converted to Stellar-Conduct or Stellar Swirl DMG are not Elemental Skill or Elemental Burst DMG and get no bonus."
