@@ -1,0 +1,7 @@
+use: pipeline
+kind: artifact
+name: luckydog
+
+docs:
+  issues:
+    - 4pc has no effect because Mora pickups are not modelled.

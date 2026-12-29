@@ -1,0 +1,7 @@
+use: pipeline
+kind: artifact
+name: tinymiracle
+
+docs:
+  issues:
+    - 2pc and 4pc have no effect because the RES of characters is not modelled.

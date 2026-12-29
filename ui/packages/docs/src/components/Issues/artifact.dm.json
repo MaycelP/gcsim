@@ -1,5 +1,26 @@
 {
+  "adventurer": [
+    "4pc has no effect because chests are not modelled."
+  ],
   "defenderswill": [
     "4pc is not implemented yet"
+  ],
+  "luckydog": [
+    "4pc has no effect because Mora pickups are not modelled."
+  ],
+  "prayersfordestiny": [
+    "1pc has no effect because elements applied to characters are not modelled."
+  ],
+  "prayersforillumination": [
+    "1pc has no effect because elements applied to characters are not modelled."
+  ],
+  "prayersforwisdom": [
+    "1pc has no effect because elements applied to characters are not modelled."
+  ],
+  "prayerstospringtime": [
+    "1pc has no effect because elements applied to characters are not modelled."
+  ],
+  "tinymiracle": [
+    "2pc and 4pc have no effect because the RES of characters is not modelled."
   ]
 }

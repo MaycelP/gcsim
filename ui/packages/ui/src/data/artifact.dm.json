@@ -5,6 +5,11 @@
       "text_map_id": 3721836931,
       "key": "adaycarvedfromrisingwinds"
     },
+    "adventurer": {
+      "id": 10010,
+      "text_map_id": 2191797475,
+      "key": "adventurer"
+    },
     "archaicpetra": {
       "id": 15014,
       "text_map_id": 2040573235,
@@ -140,6 +145,11 @@
       "text_map_id": 3761476939,
       "key": "longnightsoath"
     },
+    "luckydog": {
+      "id": 10011,
+      "text_map_id": 1103732163,
+      "key": "luckydog"
+    },
     "maidenbeloved": {
       "id": 14004,
       "text_map_id": 83115355,
@@ -189,6 +199,26 @@
       "id": 15018,
       "text_map_id": 862591315,
       "key": "paleflame"
+    },
+    "prayersfordestiny": {
+      "id": 15010,
+      "text_map_id": 3999792395,
+      "key": "prayersfordestiny"
+    },
+    "prayersforillumination": {
+      "id": 15009,
+      "text_map_id": 2060048587,
+      "key": "prayersforillumination"
+    },
+    "prayersforwisdom": {
+      "id": 15011,
+      "text_map_id": 212557219,
+      "key": "prayersforwisdom"
+    },
+    "prayerstospringtime": {
+      "id": 15013,
+      "text_map_id": 262428003,
+      "key": "prayerstospringtime"
     },
     "resolutionofsojourner": {
       "id": 10001,
@@ -249,6 +279,16 @@
       "id": 14002,
       "text_map_id": 1873341771,
       "key": "thundersoother"
+    },
+    "tinymiracle": {
+      "id": 10004,
+      "text_map_id": 1383639099,
+      "key": "tinymiracle"
+    },
+    "travelingdoctor": {
+      "id": 10013,
+      "text_map_id": 3782508715,
+      "key": "travelingdoctor"
     },
     "unfinishedreverie": {
       "id": 15036,

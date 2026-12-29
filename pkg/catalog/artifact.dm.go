@@ -20,6 +20,18 @@ var ArtifactMap = map[keys.Set]*model.ArtifactData{
 			Circlet: "UI_RelicIcon_15044_3",
 		},
 	},
+	keys.Adventurer: {
+		SetId:     10010,
+		TextMapId: 2191797475,
+		Key:       "adventurer",
+		ImageNames: &model.ArtifactImageData{
+			Flower:  "UI_RelicIcon_10010_4",
+			Plume:   "UI_RelicIcon_10010_2",
+			Sands:   "UI_RelicIcon_10010_5",
+			Goblet:  "UI_RelicIcon_10010_1",
+			Circlet: "UI_RelicIcon_10010_3",
+		},
+	},
 	keys.ArchaicPetra: {
 		SetId:     15014,
 		TextMapId: 2040573235,
@@ -344,6 +356,18 @@ var ArtifactMap = map[keys.Set]*model.ArtifactData{
 			Circlet: "UI_RelicIcon_15039_3",
 		},
 	},
+	keys.LuckyDog: {
+		SetId:     10011,
+		TextMapId: 1103732163,
+		Key:       "luckydog",
+		ImageNames: &model.ArtifactImageData{
+			Flower:  "UI_RelicIcon_10011_4",
+			Plume:   "UI_RelicIcon_10011_2",
+			Sands:   "UI_RelicIcon_10011_5",
+			Goblet:  "UI_RelicIcon_10011_1",
+			Circlet: "UI_RelicIcon_10011_3",
+		},
+	},
 	keys.MaidenBeloved: {
 		SetId:     14004,
 		TextMapId: 83115355,
@@ -462,6 +486,38 @@ var ArtifactMap = map[keys.Set]*model.ArtifactData{
 			Sands:   "UI_RelicIcon_15018_5",
 			Goblet:  "UI_RelicIcon_15018_1",
 			Circlet: "UI_RelicIcon_15018_3",
+		},
+	},
+	keys.PrayersForDestiny: {
+		SetId:     15010,
+		TextMapId: 3999792395,
+		Key:       "prayersfordestiny",
+		ImageNames: &model.ArtifactImageData{
+			Circlet: "UI_RelicIcon_15010_3",
+		},
+	},
+	keys.PrayersForIllumination: {
+		SetId:     15009,
+		TextMapId: 2060048587,
+		Key:       "prayersforillumination",
+		ImageNames: &model.ArtifactImageData{
+			Circlet: "UI_RelicIcon_15009_3",
+		},
+	},
+	keys.PrayersForWisdom: {
+		SetId:     15011,
+		TextMapId: 212557219,
+		Key:       "prayersforwisdom",
+		ImageNames: &model.ArtifactImageData{
+			Circlet: "UI_RelicIcon_15011_3",
+		},
+	},
+	keys.PrayersToSpringtime: {
+		SetId:     15013,
+		TextMapId: 262428003,
+		Key:       "prayerstospringtime",
+		ImageNames: &model.ArtifactImageData{
+			Circlet: "UI_RelicIcon_15013_3",
 		},
 	},
 	keys.ResolutionOfSojourner: {
@@ -606,6 +662,30 @@ var ArtifactMap = map[keys.Set]*model.ArtifactData{
 			Sands:   "UI_RelicIcon_14002_5",
 			Goblet:  "UI_RelicIcon_14002_1",
 			Circlet: "UI_RelicIcon_14002_3",
+		},
+	},
+	keys.TinyMiracle: {
+		SetId:     10004,
+		TextMapId: 1383639099,
+		Key:       "tinymiracle",
+		ImageNames: &model.ArtifactImageData{
+			Flower:  "UI_RelicIcon_10004_4",
+			Plume:   "UI_RelicIcon_10004_2",
+			Sands:   "UI_RelicIcon_10004_5",
+			Goblet:  "UI_RelicIcon_10004_1",
+			Circlet: "UI_RelicIcon_10004_3",
+		},
+	},
+	keys.TravelingDoctor: {
+		SetId:     10013,
+		TextMapId: 3782508715,
+		Key:       "travelingdoctor",
+		ImageNames: &model.ArtifactImageData{
+			Flower:  "UI_RelicIcon_10013_4",
+			Plume:   "UI_RelicIcon_10013_2",
+			Sands:   "UI_RelicIcon_10013_5",
+			Goblet:  "UI_RelicIcon_10013_1",
+			Circlet: "UI_RelicIcon_10013_3",
 		},
 	},
 	keys.UnfinishedReverie: {

@@ -1,0 +1,7 @@
+use: pipeline
+kind: artifact
+name: prayersforwisdom
+
+docs:
+  issues:
+    - 1pc has no effect because elements applied to characters are not modelled.

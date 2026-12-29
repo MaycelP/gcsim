@@ -44,6 +44,7 @@ func _comptime_Set() {
 const (
 	NoSet                              Set = iota //
 	ADayCarvedFromRisingWinds                     // adaycarvedfromrisingwinds
+	Adventurer                                    // adventurer
 	ArchaicPetra                                  // archaicpetra
 	AubadeOfMorningstarAndMoon                    // aubadeofmorningstarandmoon
 	Berserker                                     // berserker
@@ -71,6 +72,7 @@ const (
 	Instructor                                    // instructor
 	Lavawalker                                    // lavawalker
 	LongNightsOath                                // longnightsoath
+	LuckyDog                                      // luckydog
 	MaidenBeloved                                 // maidenbeloved
 	MarechausseeHunter                            // marechausseehunter
 	MartialArtist                                 // martialartist
@@ -81,6 +83,10 @@ const (
 	ObsidianCodex                                 // obsidiancodex
 	OceanHuedClam                                 // oceanhuedclam
 	PaleFlame                                     // paleflame
+	PrayersForDestiny                             // prayersfordestiny
+	PrayersForIllumination                        // prayersforillumination
+	PrayersForWisdom                              // prayersforwisdom
+	PrayersToSpringtime                           // prayerstospringtime
 	ResolutionOfSojourner                         // resolutionofsojourner
 	RetracingBolide                               // retracingbolide
 	ScarletProof                                  // scarletproof
@@ -93,6 +99,8 @@ const (
 	TheExile                                      // theexile
 	ThunderingFury                                // thunderingfury
 	Thundersoother                                // thundersoother
+	TinyMiracle                                   // tinymiracle
+	TravelingDoctor                               // travelingdoctor
 	UnfinishedReverie                             // unfinishedreverie
 	VermillionHereafter                           // vermillionhereafter
 	ViridescentVenerer                            // viridescentvenerer
@@ -104,6 +112,7 @@ const (
 var _SetNames = [...]string{
 	"",
 	"adaycarvedfromrisingwinds",
+	"adventurer",
 	"archaicpetra",
 	"aubadeofmorningstarandmoon",
 	"berserker",
@@ -131,6 +140,7 @@ var _SetNames = [...]string{
 	"instructor",
 	"lavawalker",
 	"longnightsoath",
+	"luckydog",
 	"maidenbeloved",
 	"marechausseehunter",
 	"martialartist",
@@ -141,6 +151,10 @@ var _SetNames = [...]string{
 	"obsidiancodex",
 	"oceanhuedclam",
 	"paleflame",
+	"prayersfordestiny",
+	"prayersforillumination",
+	"prayersforwisdom",
+	"prayerstospringtime",
 	"resolutionofsojourner",
 	"retracingbolide",
 	"scarletproof",
@@ -153,6 +167,8 @@ var _SetNames = [...]string{
 	"theexile",
 	"thunderingfury",
 	"thundersoother",
+	"tinymiracle",
+	"travelingdoctor",
 	"unfinishedreverie",
 	"vermillionhereafter",
 	"viridescentvenerer",
@@ -164,6 +180,7 @@ var _SetNames = [...]string{
 var _SetValues = [...]Set{
 	NoSet,
 	ADayCarvedFromRisingWinds,
+	Adventurer,
 	ArchaicPetra,
 	AubadeOfMorningstarAndMoon,
 	Berserker,
@@ -191,6 +208,7 @@ var _SetValues = [...]Set{
 	Instructor,
 	Lavawalker,
 	LongNightsOath,
+	LuckyDog,
 	MaidenBeloved,
 	MarechausseeHunter,
 	MartialArtist,
@@ -201,6 +219,10 @@ var _SetValues = [...]Set{
 	ObsidianCodex,
 	OceanHuedClam,
 	PaleFlame,
+	PrayersForDestiny,
+	PrayersForIllumination,
+	PrayersForWisdom,
+	PrayersToSpringtime,
 	ResolutionOfSojourner,
 	RetracingBolide,
 	ScarletProof,
@@ -213,6 +235,8 @@ var _SetValues = [...]Set{
 	TheExile,
 	ThunderingFury,
 	Thundersoother,
+	TinyMiracle,
+	TravelingDoctor,
 	UnfinishedReverie,
 	VermillionHereafter,
 	ViridescentVenerer,

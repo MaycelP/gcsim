@@ -1,0 +1,7 @@
+use: pipeline
+kind: artifact
+name: adventurer
+
+docs:
+  issues:
+    - 4pc has no effect because chests are not modelled.
