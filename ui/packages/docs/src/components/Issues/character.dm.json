@@ -17,6 +17,24 @@
   "kinich": [
     "The actual Kinich's circular movement is not simulated, so Loop Shots/Scalespiker Cannon will damage the Primary target, which does not depend on attack angle."
   ],
+  "klee": [
+    "Hexerei: the extra Boom-Boom Strike of a Normal Attack during Sparks 'n' Splash is released at that Normal Attack's hitmark and then travels like a Charged Attack (estimate; the time is not documented). It also happens if the Normal Attack is cancelled, because the game creates it when the Normal Attack starts.",
+    "Hexerei: the Spark of an extra Boom-Boom Strike is spent, and its Boom Badge factor read, when the Normal Attack starts. In game both happen a little later, when the summoned clover fires (estimate).",
+    "Hexerei: extra Boom-Boom Strikes, on the third Normal Attack too, only happen during Sparks 'n' Splash. The game text does not repeat this condition for the third attack; it is read from the ability data.",
+    "Hexerei: extra Boom-Boom Strikes count as Charged Attack DMG: their CRIT Hits can trigger A4, and they grant no Boom Badge and roll for neither an Explosive Spark nor C1 (from the ability data).",
+    "Hexerei: the regular Normal Attack frames are used. In game the upgraded kit plays separate (Enhanced) Normal Attack animations, whose frames are not counted.",
+    "Hexerei: each Explosive Spark gain restarts one 30s timer shared by all Sparks, and a repeat hit of the same type refreshes that Boom Badge's 20s timer (estimate read from the ability data; not in the game text).",
+    "Hexerei: the Spark granted by using the Skill or Burst neither checks nor starts the 5s cooldown of the 50% chance (from the ability data; not in the game text).",
+    "Hexerei: C1 sparks grant the Elemental Burst Boom Badge and the C4 explosion grants none (from the ability data; not in the game text).",
+    "Hexerei: Normal Attacks made before the Sparks 'n' Splash cast are not kept; the kept sequence starts at the cast (estimate; neither the game text nor the ability data settles this).",
+    "Hexerei: the Normal Attack sequence also resets when Sparks 'n' Splash ends, even with fewer than 2 Hexerei characters in the party (from the ability data; not in the game text).",
+    "Hexerei: the C1 ATK bonus starts when gcsim rolls C1: at the start of the Charged Attack and Burst, at a Normal Attack's release (hitmark or cancel), and 33 frames into the Skill. The game rolls C1 part-way into each animation (estimate). The C1 hit that starts the bonus does not benefit from it (assumption).",
+    "Hexerei: the 50% (Boom-Boom Strike) and 100% (C4) DMG increases are added to DMG Bonus, while Boom Badges multiply the talent multiplier (read from the ability data).",
+    "Hexerei: the Explosive Spark, Boom Badge, C1 ATK and C6 Pyro DMG Bonus timers are extended by hitlag on their holder (assumption).",
+    "C2 lowers DEF by 23.3%, the value in the ability data; the game text says 23%.",
+    "Sparks 'n' Splash is treated as active for 746 frames from the cast; in the ability data it is flagged active for 12s from the start of the burst. With the Hexerei upgrade, the kept Normal Attack sequence, the extra Boom-Boom Strikes and the C4 explosion at the end of the burst follow the 746 frames.",
+    "Jumpy Dumpty mines do not roll for an Explosive Spark; only the bounces do. In game every Elemental Skill hit can grant one."
+  ],
   "lauma": [
     "Spirit envoy state jump is not implemented."
   ],

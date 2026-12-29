@@ -163,6 +163,16 @@
       "desc": "The direction of the Blind Spot relatively to Kinich. -1 - in clock-wise direction; 1 - in counter clock-wise direction; 0 - does not exist at the moment."
     }
   ],
+  "klee": [
+    {
+      "field": ".klee.boom-badges",
+      "desc": "Number of active Boom Badges (Hexerei Secret Rite)."
+    },
+    {
+      "field": ".klee.sparks",
+      "desc": "Number of Explosive Sparks Klee holds (at most 1, or 3 with the Hexerei upgrade)."
+    }
+  ],
   "luminecryo": [
     {
       "field": ".luminecryo.frostglow",

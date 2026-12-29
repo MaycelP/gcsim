@@ -1051,6 +1051,11 @@
   ],
   "klee": [
     {
+      "ability": "-",
+      "param": "hexerei",
+      "desc": "1 to enable the Witch's Eve Rite upgrade (upgraded Pounding Surprise, C1, C2, C4 and C6; Klee counts as a Hexerei character). Default 0 (disabled). Set via '+params=[hexerei=1]' in Klee's 'char' line."
+    },
+    {
       "ability": "attack",
       "param": "travel",
       "desc": "Projectile travel time. Default 10 frames."

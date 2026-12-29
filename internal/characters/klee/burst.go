@@ -17,7 +17,11 @@ var (
 	waveHitmarks = []int{186, 294, 401, 503, 610, 718}
 )
 
-const burstStart = 146
+const (
+	burstStart    = 146
+	burstDuration = 600 + burstStart
+	burstKey      = "kleeq"
+)
 
 func init() {
 	burstFrames = frames.InitAbilSlice(139) // Q -> N1/CA/E
@@ -43,7 +47,16 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 		IsDeployable:       true,
 	}
 	// lasts 10 seconds, starts after 2.2 seconds maybe?
-	c.Core.Status.Add("kleeq", 600+burstStart)
+	c.Core.Status.Add(burstKey, burstDuration)
+	src := c.Core.F
+	c.burstSrc = src
+	c.Core.Tasks.Add(func() { c.onBurstEnd(src) }, burstDuration)
+	// The kept Normal Attack sequence starts at the cast (estimate). Reset here because the
+	// ResetNormalCounter override blocks the reset that follows the cast.
+	c.Character.ResetNormalCounter()
+
+	// upgraded Pounding Surprise: the Spark is granted as the burst starts
+	c.a1OnSkillOrBurstUse()
 
 	// every 1.8 second +on added shoots between 3 to 5, ignore the queue thing.. space it out .2 between each wave i guess
 
@@ -56,7 +69,7 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 	for _, start := range waveHitmarks {
 		c.Core.Tasks.Add(func() {
 			// no more if burst has ended early
-			if c.Core.Status.Duration("kleeq") <= 0 {
+			if c.Core.Status.Duration(burstKey) <= 0 {
 				return
 			}
 			// wave 1 = 1
@@ -81,7 +94,7 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 		for i := burstStart + 180; i < burstStart+600; i += 180 {
 			c.Core.Tasks.Add(func() {
 				// no more if burst has ended early
-				if c.Core.Status.Duration("kleeq") <= 0 {
+				if c.Core.Status.Duration(burstKey) <= 0 {
 					return
 				}
 
@@ -96,16 +109,17 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 
 		// add 10% pyro for 25s
 		m := make([]float64, attributes.EndStatType)
-		m[attributes.PyroP] = .1
+		m[attributes.PyroP] = c6PyroPartyBuff
 		for _, x := range c.Core.Player.Chars() {
 			x.AddStatMod(character.StatMod{
-				Base:         modifier.NewBaseWithHitlag("klee-c6", 1500),
+				Base:         modifier.NewBaseWithHitlag("klee-c6", c6PyroDuration),
 				AffectedStat: attributes.PyroP,
 				Amount: func() []float64 {
 					return m
 				},
 			})
 		}
+		c.c6Hexerei()
 	}
 
 	c.c1(waveHitmarks[0])
@@ -121,31 +135,39 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 	}, nil
 }
 
+// onBurstEnd handles Sparks 'n' Splash running out while Klee stayed on the field.
+func (c *char) onBurstEnd(src int) {
+	if c.burstSrc != src {
+		// ended early by leaving the field, or replaced by a newer burst
+		return
+	}
+	c.burstSrc = -1
+	if !c.IsHexerei {
+		return
+	}
+	// Estimate: the sequence resets when the burst ends, with or without Secret Rite.
+	c.Character.ResetNormalCounter()
+	// C4 (upgraded): the explosion also triggers when Sparks 'n' Splash ends
+	if c.Base.Cons >= 4 && c.Core.Player.Active() == c.Index() {
+		c.c4Explosion(true)
+	}
+}
+
 // clear klee burst when she leaves the field and handle c4
 func (c *char) onExitField() {
 	c.Core.Events.Subscribe(event.OnCharacterSwap, func(_ ...any) {
 		// check if burst is active
-		if c.Core.Status.Duration("kleeq") <= 0 {
+		if c.Core.Status.Duration(burstKey) <= 0 {
 			return
 		}
-		c.Core.Status.Delete("kleeq")
+		c.Core.Status.Delete(burstKey)
+		c.burstSrc = -1
+		// The kept sequence resets with the burst; the override blocked the swap's own reset.
+		c.Character.ResetNormalCounter()
 
 		if c.Base.Cons >= 4 {
 			// blow up
-			ai := info.AttackInfo{
-				ActorIndex:         c.Index(),
-				Abil:               "Sparkly Explosion (C4)",
-				AttackTag:          attacks.AttackTagNone,
-				ICDTag:             attacks.ICDTagNone,
-				ICDGroup:           attacks.ICDGroupDefault,
-				StrikeType:         attacks.StrikeTypeDefault,
-				Element:            attributes.Pyro,
-				Durability:         50,
-				Mult:               5.55,
-				CanBeDefenseHalted: true,
-				IsDeployable:       true,
-			}
-			c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 5), 0, 0)
+			c.c4Explosion(false)
 		}
 	}, "klee-exit")
 }

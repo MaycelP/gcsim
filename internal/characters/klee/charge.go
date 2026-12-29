@@ -27,15 +27,10 @@ func init() {
 	chargeFrames[action.ActionSwap] = 104
 }
 
-func (c *char) ChargeAttack(p map[string]int) (action.Info, error) {
-	travel, ok := p["travel"]
-	if !ok {
-		travel = 10
-	}
-
-	ai := info.AttackInfo{
+func (c *char) chargeAttackInfo(abil string) info.AttackInfo {
+	return info.AttackInfo{
 		ActorIndex: c.Index(),
-		Abil:       "Charge",
+		Abil:       abil,
 		AttackTag:  attacks.AttackTagExtra,
 		ICDTag:     attacks.ICDTagNone,
 		ICDGroup:   attacks.ICDGroupDefault,
@@ -45,6 +40,15 @@ func (c *char) ChargeAttack(p map[string]int) (action.Info, error) {
 		Durability: 25,
 		Mult:       charge[c.TalentLvlAttack()],
 	}
+}
+
+func (c *char) ChargeAttack(p map[string]int) (action.Info, error) {
+	travel, ok := p["travel"]
+	if !ok {
+		travel = 10
+	}
+
+	ai := c.chargeAttackInfo("Charge")
 
 	windup := 0
 	switch c.Core.Player.CurrentState() {
@@ -57,11 +61,14 @@ func (c *char) ChargeAttack(p map[string]int) (action.Info, error) {
 	}
 
 	c.Core.Tasks.Add(func() {
-		// apply and clear spark
+		// with an Explosive Spark this is a Boom-Boom Strike
 		snap := c.Snapshot(&ai)
-		if c.StatusIsActive(a1SparkKey) {
-			snap.Stats[attributes.DmgP] += .50
-			c.DeleteStatus(a1SparkKey)
+		if c.sparkCount() > 0 {
+			snap.Stats[attributes.DmgP] += a1SparkDmgBonus
+			if m := c.boomBoomMult(); m != 1 {
+				ai.Mult *= m
+			}
+			c.consumeSpark()
 		}
 
 		c.Core.QueueAttackWithSnap(

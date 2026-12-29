@@ -131,6 +131,8 @@ func (c *char) Attack(p map[string]int) (action.Info, error) {
 		adjustedHitmarks = attackHitmarksWithLag
 	}
 
+	c.trySecretRiteStrike(c.NormalCounter, adjustedHitmarks[c.NormalCounter], travel)
+
 	canQueueAfter := math.MaxInt
 	for _, f := range adjustedFrames[c.NormalCounter] {
 		if f < canQueueAfter {

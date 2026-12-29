@@ -120,6 +120,9 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 		CanQueueAfter:   canQueueAfter,
 		State:           action.SkillState,
 	}
+
+	// upgraded Pounding Surprise: the Spark is granted as the skill starts
+	c.a1OnSkillOrBurstUse()
 	cooldownDelay := 33
 	actionInfo.QueueAction(func() {
 		if release == 0 {
@@ -134,6 +137,7 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 				bounceHitmarks[i]-cooldownDelay,
 				c.makeA1CB(),
 				particleCB,
+				c.makeC2BounceCB(),
 			)
 		}
 		for i := range mineAttacks {

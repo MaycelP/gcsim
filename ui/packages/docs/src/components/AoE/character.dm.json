@@ -7513,6 +7513,14 @@
       "radius": 1.5
     },
     {
+      "ability": "attack",
+      "name": "Boom-Boom-Strike-SecretRite",
+      "note": "Extra Boom-Boom Strike from Normal Attacks during Sparks 'n' Splash (Hexerei). Same attack as the Charged Attack.",
+      "shape": "Circle",
+      "center": "PrimaryTarget",
+      "radius": 3
+    },
+    {
       "ability": "charge",
       "name": "CA",
       "shape": "Circle",
