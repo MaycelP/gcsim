@@ -58,6 +58,30 @@
       "radius": 2.2
     },
     {
+      "ability": "charge",
+      "name": "CA-Enhanced-1",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 1,
+      "radius": 3.2
+    },
+    {
+      "ability": "charge",
+      "name": "CA-Enhanced-2",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 1,
+      "radius": 3.2
+    },
+    {
+      "ability": "charge",
+      "name": "Blade-Wind",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 1,
+      "radius": 3.2
+    },
+    {
       "ability": "skill",
       "name": "E-Tap-InitialStorm",
       "shape": "Circle",
@@ -322,6 +346,29 @@
       "radius": 2.2
     },
     {
+      "ability": "charge",
+      "name": "CA-Enhanced-1",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 1,
+      "radius": 3.2
+    },
+    {
+      "ability": "charge",
+      "name": "CA-Enhanced-2",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 1,
+      "radius": 3.2
+    },
+    {
+      "ability": "charge",
+      "name": "Vinecore",
+      "shape": "Circle",
+      "center": "Player",
+      "radius": 3
+    },
+    {
       "ability": "skill",
       "name": "E-Skill",
       "shape": "Circle",
@@ -413,6 +460,29 @@
       "radius": 2.2
     },
     {
+      "ability": "charge",
+      "name": "CA-Enhanced-1",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 1,
+      "radius": 3.2
+    },
+    {
+      "ability": "charge",
+      "name": "CA-Enhanced-2",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 1,
+      "radius": 3.2
+    },
+    {
+      "ability": "charge",
+      "name": "Detonate-Strike",
+      "shape": "Circle",
+      "center": "Target",
+      "radius": 2.5
+    },
+    {
       "ability": "skill",
       "name": "E-Skill",
       "shape": "Box",
@@ -500,6 +570,22 @@
       "shape": "Circle",
       "center": "Player",
       "radius": 2.2
+    },
+    {
+      "ability": "charge",
+      "name": "CA-Enhanced-1",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 1,
+      "radius": 3.2
+    },
+    {
+      "ability": "charge",
+      "name": "CA-Enhanced-2",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 1,
+      "radius": 3.2
     },
     {
       "ability": "skill",
@@ -592,6 +678,22 @@
       "radius": 2.2
     },
     {
+      "ability": "charge",
+      "name": "CA-Enhanced-1",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 1,
+      "radius": 3.2
+    },
+    {
+      "ability": "charge",
+      "name": "CA-Enhanced-2",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 1,
+      "radius": 3.2
+    },
+    {
       "ability": "skill",
       "name": "E-TorrentSurge",
       "shape": "Box",
@@ -682,6 +784,22 @@
       "shape": "Circle",
       "center": "Player",
       "radius": 2.2
+    },
+    {
+      "ability": "charge",
+      "name": "CA-Enhanced-1",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 1,
+      "radius": 3.2
+    },
+    {
+      "ability": "charge",
+      "name": "CA-Enhanced-2",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 1,
+      "radius": 3.2
     },
     {
       "ability": "plunge",
@@ -8248,6 +8366,30 @@
       "radius": 2.2
     },
     {
+      "ability": "charge",
+      "name": "CA-Enhanced-1",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 1,
+      "radius": 3.2
+    },
+    {
+      "ability": "charge",
+      "name": "CA-Enhanced-2",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 1,
+      "radius": 3.2
+    },
+    {
+      "ability": "charge",
+      "name": "Blade-Wind",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 1,
+      "radius": 3.2
+    },
+    {
       "ability": "skill",
       "name": "E-Tap-InitialStorm",
       "shape": "Circle",
@@ -8530,6 +8672,29 @@
       "radius": 2.2
     },
     {
+      "ability": "charge",
+      "name": "CA-Enhanced-1",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 1,
+      "radius": 3.2
+    },
+    {
+      "ability": "charge",
+      "name": "CA-Enhanced-2",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 1,
+      "radius": 3.2
+    },
+    {
+      "ability": "charge",
+      "name": "Vinecore",
+      "shape": "Circle",
+      "center": "Player",
+      "radius": 3
+    },
+    {
       "ability": "skill",
       "name": "E-Skill",
       "shape": "Circle",
@@ -8618,6 +8783,29 @@
       "radius": 2.2
     },
     {
+      "ability": "charge",
+      "name": "CA-Enhanced-1",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 1,
+      "radius": 3.2
+    },
+    {
+      "ability": "charge",
+      "name": "CA-Enhanced-2",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 1,
+      "radius": 3.2
+    },
+    {
+      "ability": "charge",
+      "name": "Detonate-Strike",
+      "shape": "Circle",
+      "center": "Target",
+      "radius": 2.5
+    },
+    {
       "ability": "skill",
       "name": "E-Skill",
       "shape": "Box",
@@ -8702,6 +8890,22 @@
       "shape": "Circle",
       "center": "Player",
       "radius": 2.2
+    },
+    {
+      "ability": "charge",
+      "name": "CA-Enhanced-1",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 1,
+      "radius": 3.2
+    },
+    {
+      "ability": "charge",
+      "name": "CA-Enhanced-2",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 1,
+      "radius": 3.2
     },
     {
       "ability": "skill",
@@ -8791,6 +8995,22 @@
       "radius": 2.2
     },
     {
+      "ability": "charge",
+      "name": "CA-Enhanced-1",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 1,
+      "radius": 3.2
+    },
+    {
+      "ability": "charge",
+      "name": "CA-Enhanced-2",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 1,
+      "radius": 3.2
+    },
+    {
       "ability": "skill",
       "name": "E-TorrentSurge",
       "shape": "Box",
@@ -8878,6 +9098,22 @@
       "shape": "Circle",
       "center": "Player",
       "radius": 2.2
+    },
+    {
+      "ability": "charge",
+      "name": "CA-Enhanced-1",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 1,
+      "radius": 3.2
+    },
+    {
+      "ability": "charge",
+      "name": "CA-Enhanced-2",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 1,
+      "radius": 3.2
     },
     {
       "ability": "plunge",

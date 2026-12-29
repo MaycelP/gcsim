@@ -1,4 +1,57 @@
 {
+  "aetheranemo": [
+    "Charged Attack: Whirlwind (Foreign Windwrath) is enabled with true_moon_story_buff. It uses the normal Charged Attack's frames, hitmarks and 1U gauge, and the hitbox, hitlag and ICD tag gcsim uses for Cryo's Charged Attack: Freezing Ice. None of these has been measured for Anemo.",
+    "Whirlwind's 15s cooldown is checked when the Charged Attack starts but runs from the first hitmark. This is assumed from Lumine's Freezing Ice.",
+    "Blade of the Dawn Breeze stacks do not expire. Range is not checked: party members (the Traveler included) can grant them at any distance, also while the Traveler is off-field.",
+    "The 15s cooldown is extended by the Traveler's hitlag, and as with other gcsim statuses still active on the expiry frame.",
+    "The talent text does not say what counts as a Pyro, Hydro, Cryo or Electro attack. Any DMG of these elements that a party member deals to an opponent is assumed to grant a stack, including transformative reaction DMG (Swirl, Overloaded, Burning, ...).",
+    "The Blade Winds are not documented. They are assumed to hit together with the last Charged Attack hit, with the same hitbox, 1U each, no ICD and no hitlag, and to snapshot when they land.",
+    "Whirlwind, during which no stacks are gained, is assumed to last until the last Charged Attack hit."
+  ],
+  "aetherdendro": [
+    "Charged Attack: Verdessence (Foreign Verdalume) is enabled with true_moon_story_buff. It uses the normal Charged Attack's frames, hitmarks and 1U gauge, and the hitbox, hitlag and ICD tag gcsim uses for Cryo's Charged Attack: Freezing Ice. None of these has been measured for Dendro.",
+    "Verdessence's 15s cooldown is checked when the Charged Attack starts but runs from the first hitmark. This is assumed from Lumine's Freezing Ice.",
+    "Blade of Verdant Viridis stacks do not expire. Range is not checked: Dendro Cores grant them at any distance, also while the Traveler is off-field.",
+    "The 15s cooldown and the 4s stack cooldowns are extended by the Traveler's hitlag, and as with other gcsim statuses still active on the expiry frame. The Vinecores' 4s and 8s are not extended by hitlag.",
+    "The Vinecores are assumed to be created at the first Charged Attack hitmark on the Traveler's position. Their explosions are not documented: a circle of radius 3, 1U, with no ICD and no hitlag, snapshotting when each lands, is assumed.",
+    "Columbina's Moonridge Dew is assumed not to grant Blade of Verdant Viridis. The game describes it as a special Verdant Dew resource, but the talent names only Verdant Dew.",
+    "Seeds of Deceit, which the talent text also names, do not grant Blade of Verdant Viridis: they are not implemented."
+  ],
+  "aetherelectro": [
+    "Charged Attack: Detonate (Foreign Thundertrail) is enabled with true_moon_story_buff. It uses the normal Charged Attack's frames, hitmarks and 1U gauge, and the hitbox, hitlag and ICD tag gcsim uses for Cryo's Charged Attack: Freezing Ice. None of these has been measured for Electro.",
+    "Detonate's 15s cooldown is checked when the Charged Attack starts but runs from the first hitmark. This is assumed from Lumine's Freezing Ice.",
+    "Blade of Resounding Thunder stacks do not expire. Range is not checked: party members (the Traveler included) can grant them at any distance, also while the Traveler is off-field.",
+    "The 15s cooldown is extended by the Traveler's hitlag, and as with other gcsim statuses still active on the expiry frame. The delays of the lightning strike and of its amulet's pickup are not extended by hitlag.",
+    "The talent text does not say whether each Detonate hit triggers a lightning strike. One strike and one Abundance Amulet per Detonate are assumed, 3s after its first hit on an opponent.",
+    "The lightning strike is not documented. It is assumed to be a circle of radius 2.5 on the first opponent Detonate hit, 1U, with no ICD and no hitlag, and to snapshot when it lands.",
+    "The Detonate amulet is assumed to be picked up by the active character 107f after the strike. This is the default delay of Lightning Blade's amulets, which is counted from the skill press there.",
+    "The Detonate amulet's effect is not documented. It is assumed to restore the Energy of one Lightning Blade amulet at the current talent level (including C5) and to grant the same +20% Energy Recharge for 6s. A1, A4 and C4 name Lightning Blade's amulets, so they do not apply.",
+    "Casting Lightning Blade is assumed not to remove the Detonate amulet, although its text says it resets 'any Abundance Amulets that were generated'.",
+    "The Energy Recharge increases of a Detonate amulet and a Lightning Blade amulet are assumed not to add up: each lasts its own 6s and the higher one applies."
+  ],
+  "aethergeo": [
+    "Charged Attack: Rockfell (Foreign Adamantine) is enabled with true_moon_story_buff. It uses the normal Charged Attack's frames, hitmarks and 1U gauge, and the hitbox, hitlag and ICD tag gcsim uses for Cryo's Charged Attack: Freezing Ice. None of these has been measured for Geo.",
+    "Rockfell's 15s cooldown is checked when the Charged Attack starts but runs from the first hitmark. This is assumed from Lumine's Freezing Ice.",
+    "Blade of Archaic Petra stacks do not expire. Range is not checked: party members (the Traveler included) can grant them at any distance, also while the Traveler is off-field.",
+    "The 15s cooldown and the 1s stack cooldown are extended by the Traveler's hitlag, and as with other gcsim statuses still active on the expiry frame. Rockfell's 15s of shield strength are not extended by hitlag.",
+    "Every construct counts as a Geo Construct for Blade of Archaic Petra, including the Moondrifts created by Lunar-Crystallize. The game text does not settle whether Moondrifts are Geo Constructs; a community guide reports that they are."
+  ],
+  "aetherhydro": [
+    "Charged Attack: Tidebound (Foreign Aqualis) is enabled with true_moon_story_buff. It uses the normal Charged Attack's frames, hitmarks and 1U gauge, and the hitbox, hitlag and ICD tag gcsim uses for Cryo's Charged Attack: Freezing Ice. None of these has been measured for Hydro.",
+    "Tidebound's 15s cooldown is checked when the Charged Attack starts but runs from the first hitmark. This is assumed from Lumine's Freezing Ice.",
+    "Blade of Many Waters stacks do not expire. Range is not checked: party members (the Traveler included) can grant them at any distance, also while the Traveler is off-field.",
+    "The 15s cooldown and the 4s stack cooldown are extended by the Traveler's hitlag, and as with other gcsim statuses still active on the expiry frame.",
+    "Blade of Many Waters is gained when a single heal or HP loss changes a party member's current HP by at least 5% of their Max HP; smaller changes are not added up.",
+    "Tidebound's HP check and HP cost happen when the Charged Attack starts.",
+    "Tidebound's own 10% Max HP cost and 25% Max HP heal are assumed to count as HP changes for Foreign Aqualis: each can grant 1 new stack if the 4s cooldown is free.",
+    "Tidebound's heal is assumed to scale with the Traveler's Healing Bonus."
+  ],
+  "aetherpyro": [
+    "Charged Attack: Inferno (Foreign Starfire) is enabled with true_moon_story_buff. It uses the normal Charged Attack's frames, hitmarks and 1U gauge, and the hitbox, hitlag and ICD tag gcsim uses for Cryo's Charged Attack: Freezing Ice. None of these has been measured for Pyro.",
+    "Inferno's 15s cooldown is checked when the Charged Attack starts but runs from the first hitmark. This is assumed from Lumine's Freezing Ice.",
+    "Blade of the Sacred Flame stacks do not expire. Range is not checked: party members (the Traveler included) can grant them at any distance, also while the Traveler is off-field.",
+    "The 15s cooldown is extended by the Traveler's hitlag, and as with other gcsim statuses still active on the expiry frame."
+  ],
   "aino": [
     "Hold skill is not implemented."
   ],
@@ -19,6 +72,59 @@
   ],
   "lauma": [
     "Spirit envoy state jump is not implemented."
+  ],
+  "lumineanemo": [
+    "Charged Attack: Whirlwind (Foreign Windwrath) is enabled with true_moon_story_buff. It uses the normal Charged Attack's frames, hitmarks and 1U gauge, and the hitbox, hitlag and ICD tag gcsim uses for Cryo's Charged Attack: Freezing Ice. None of these has been measured for Anemo.",
+    "Whirlwind's 15s cooldown is checked when the Charged Attack starts but runs from the first hitmark. This is assumed from Lumine's Freezing Ice.",
+    "Blade of the Dawn Breeze stacks do not expire. Range is not checked: party members (the Traveler included) can grant them at any distance, also while the Traveler is off-field.",
+    "The 15s cooldown is extended by the Traveler's hitlag, and as with other gcsim statuses still active on the expiry frame.",
+    "The talent text does not say what counts as a Pyro, Hydro, Cryo or Electro attack. Any DMG of these elements that a party member deals to an opponent is assumed to grant a stack, including transformative reaction DMG (Swirl, Overloaded, Burning, ...).",
+    "The Blade Winds are not documented. They are assumed to hit together with the last Charged Attack hit, with the same hitbox, 1U each, no ICD and no hitlag, and to snapshot when they land.",
+    "Whirlwind, during which no stacks are gained, is assumed to last until the last Charged Attack hit."
+  ],
+  "luminedendro": [
+    "Charged Attack: Verdessence (Foreign Verdalume) is enabled with true_moon_story_buff. It uses the normal Charged Attack's frames, hitmarks and 1U gauge, and the hitbox, hitlag and ICD tag gcsim uses for Cryo's Charged Attack: Freezing Ice. None of these has been measured for Dendro.",
+    "Verdessence's 15s cooldown is checked when the Charged Attack starts but runs from the first hitmark. This is assumed from Lumine's Freezing Ice.",
+    "Blade of Verdant Viridis stacks do not expire. Range is not checked: Dendro Cores grant them at any distance, also while the Traveler is off-field.",
+    "The 15s cooldown and the 4s stack cooldowns are extended by the Traveler's hitlag, and as with other gcsim statuses still active on the expiry frame. The Vinecores' 4s and 8s are not extended by hitlag.",
+    "The Vinecores are assumed to be created at the first Charged Attack hitmark on the Traveler's position. Their explosions are not documented: a circle of radius 3, 1U, with no ICD and no hitlag, snapshotting when each lands, is assumed.",
+    "Columbina's Moonridge Dew is assumed not to grant Blade of Verdant Viridis. The game describes it as a special Verdant Dew resource, but the talent names only Verdant Dew.",
+    "Seeds of Deceit, which the talent text also names, do not grant Blade of Verdant Viridis: they are not implemented."
+  ],
+  "lumineelectro": [
+    "Charged Attack: Detonate (Foreign Thundertrail) is enabled with true_moon_story_buff. It uses the normal Charged Attack's frames, hitmarks and 1U gauge, and the hitbox, hitlag and ICD tag gcsim uses for Cryo's Charged Attack: Freezing Ice. None of these has been measured for Electro.",
+    "Detonate's 15s cooldown is checked when the Charged Attack starts but runs from the first hitmark. This is assumed from Lumine's Freezing Ice.",
+    "Blade of Resounding Thunder stacks do not expire. Range is not checked: party members (the Traveler included) can grant them at any distance, also while the Traveler is off-field.",
+    "The 15s cooldown is extended by the Traveler's hitlag, and as with other gcsim statuses still active on the expiry frame. The delays of the lightning strike and of its amulet's pickup are not extended by hitlag.",
+    "The talent text does not say whether each Detonate hit triggers a lightning strike. One strike and one Abundance Amulet per Detonate are assumed, 3s after its first hit on an opponent.",
+    "The lightning strike is not documented. It is assumed to be a circle of radius 2.5 on the first opponent Detonate hit, 1U, with no ICD and no hitlag, and to snapshot when it lands.",
+    "The Detonate amulet is assumed to be picked up by the active character 107f after the strike. This is the default delay of Lightning Blade's amulets, which is counted from the skill press there.",
+    "The Detonate amulet's effect is not documented. It is assumed to restore the Energy of one Lightning Blade amulet at the current talent level (including C5) and to grant the same +20% Energy Recharge for 6s. A1, A4 and C4 name Lightning Blade's amulets, so they do not apply.",
+    "Casting Lightning Blade is assumed not to remove the Detonate amulet, although its text says it resets 'any Abundance Amulets that were generated'.",
+    "The Energy Recharge increases of a Detonate amulet and a Lightning Blade amulet are assumed not to add up: each lasts its own 6s and the higher one applies."
+  ],
+  "luminegeo": [
+    "Charged Attack: Rockfell (Foreign Adamantine) is enabled with true_moon_story_buff. It uses the normal Charged Attack's frames, hitmarks and 1U gauge, and the hitbox, hitlag and ICD tag gcsim uses for Cryo's Charged Attack: Freezing Ice. None of these has been measured for Geo.",
+    "Rockfell's 15s cooldown is checked when the Charged Attack starts but runs from the first hitmark. This is assumed from Lumine's Freezing Ice.",
+    "Blade of Archaic Petra stacks do not expire. Range is not checked: party members (the Traveler included) can grant them at any distance, also while the Traveler is off-field.",
+    "The 15s cooldown and the 1s stack cooldown are extended by the Traveler's hitlag, and as with other gcsim statuses still active on the expiry frame. Rockfell's 15s of shield strength are not extended by hitlag.",
+    "Every construct counts as a Geo Construct for Blade of Archaic Petra, including the Moondrifts created by Lunar-Crystallize. The game text does not settle whether Moondrifts are Geo Constructs; a community guide reports that they are."
+  ],
+  "luminehydro": [
+    "Charged Attack: Tidebound (Foreign Aqualis) is enabled with true_moon_story_buff. It uses the normal Charged Attack's frames, hitmarks and 1U gauge, and the hitbox, hitlag and ICD tag gcsim uses for Cryo's Charged Attack: Freezing Ice. None of these has been measured for Hydro.",
+    "Tidebound's 15s cooldown is checked when the Charged Attack starts but runs from the first hitmark. This is assumed from Lumine's Freezing Ice.",
+    "Blade of Many Waters stacks do not expire. Range is not checked: party members (the Traveler included) can grant them at any distance, also while the Traveler is off-field.",
+    "The 15s cooldown and the 4s stack cooldown are extended by the Traveler's hitlag, and as with other gcsim statuses still active on the expiry frame.",
+    "Blade of Many Waters is gained when a single heal or HP loss changes a party member's current HP by at least 5% of their Max HP; smaller changes are not added up.",
+    "Tidebound's HP check and HP cost happen when the Charged Attack starts.",
+    "Tidebound's own 10% Max HP cost and 25% Max HP heal are assumed to count as HP changes for Foreign Aqualis: each can grant 1 new stack if the 4s cooldown is free.",
+    "Tidebound's heal is assumed to scale with the Traveler's Healing Bonus."
+  ],
+  "luminepyro": [
+    "Charged Attack: Inferno (Foreign Starfire) is enabled with true_moon_story_buff. It uses the normal Charged Attack's frames, hitmarks and 1U gauge, and the hitbox, hitlag and ICD tag gcsim uses for Cryo's Charged Attack: Freezing Ice. None of these has been measured for Pyro.",
+    "Inferno's 15s cooldown is checked when the Charged Attack starts but runs from the first hitmark. This is assumed from Lumine's Freezing Ice.",
+    "Blade of the Sacred Flame stacks do not expire. Range is not checked: party members (the Traveler included) can grant them at any distance, also while the Traveler is off-field.",
+    "The 15s cooldown is extended by the Traveler's hitlag, and as with other gcsim statuses still active on the expiry frame."
   ],
   "mualani": [
     "Doing Mualani E-> Shark Bite -> Swap will trigger 2 or 3 yelan/xq waves. In game it only does 1. Do Mualani E -> Shark Bite -> Walk -> Swap to workaround this issue."

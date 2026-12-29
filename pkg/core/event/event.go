@@ -67,6 +67,7 @@ const (
 	OnNightsoulBurst    // target, AttackEvent
 	OnNightsoulGenerate // char, amount
 	OnNightsoulConsume  // char, amount
+	OnVerdantDew        // nil; the party gained 1 Verdant Dew
 	OnMovement          // float64; distance moved
 	// ability use
 	OnActionFailed // ActiveCharIndex, action.Action, param, action.ActionFailure

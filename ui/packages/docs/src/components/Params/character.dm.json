@@ -13,7 +13,7 @@
     {
       "ability": "-",
       "param": "true_moon_story_buff",
-      "desc": "0 for no buffs, 1 (default) for +10% CR, +20% DEF, +20% ER, +60 EM, +20% HP, +20% ATK, +20% CD. Set via '+params=[true_moon_story_buff=...]' in the char's line."
+      "desc": "0 for no buffs, 1 (default) for +10% CR, +20% DEF, +20% ER, +60 EM, +20% HP, +20% ATK, +20% CD and special CA. Set via '+params=[true_moon_story_buff=...]' in the char's line."
     },
     {
       "ability": "skill",
@@ -67,7 +67,7 @@
     {
       "ability": "-",
       "param": "true_moon_story_buff",
-      "desc": "0 for no buffs, 1 (default) for +10% CR, +20% DEF, +20% ER, +60 EM, +20% HP, +20% ATK, +20% CD. Set via '+params=[true_moon_story_buff=...]' in the char's line."
+      "desc": "0 for no buffs, 1 (default) for +10% CR, +20% DEF, +20% ER, +60 EM, +20% HP, +20% ATK, +20% CD and special CA. Set via '+params=[true_moon_story_buff=...]' in the char's line."
     }
   ],
   "aetherelectro": [
@@ -84,7 +84,7 @@
     {
       "ability": "-",
       "param": "true_moon_story_buff",
-      "desc": "0 for no buffs, 1 (default) for +10% CR, +20% DEF, +20% ER, +60 EM, +20% HP, +20% ATK, +20% CD. Set via '+params=[true_moon_story_buff=...]' in the char's line."
+      "desc": "0 for no buffs, 1 (default) for +10% CR, +20% DEF, +20% ER, +60 EM, +20% HP, +20% ATK, +20% CD and special CA. Set via '+params=[true_moon_story_buff=...]' in the char's line."
     },
     {
       "ability": "skill",
@@ -116,7 +116,7 @@
     {
       "ability": "-",
       "param": "true_moon_story_buff",
-      "desc": "0 for no buffs, 1 (default) for +10% CR, +20% DEF, +20% ER, +60 EM, +20% HP, +20% ATK, +20% CD. Set via '+params=[true_moon_story_buff=...]' in the char's line."
+      "desc": "0 for no buffs, 1 (default) for +10% CR, +20% DEF, +20% ER, +60 EM, +20% HP, +20% ATK, +20% CD and special CA. Set via '+params=[true_moon_story_buff=...]' in the char's line."
     },
     {
       "ability": "skill",
@@ -153,7 +153,7 @@
     {
       "ability": "-",
       "param": "true_moon_story_buff",
-      "desc": "0 for no buffs, 1 (default) for +10% CR, +20% DEF, +20% ER, +60 EM, +20% HP, +20% ATK, +20% CD. Set via '+params=[true_moon_story_buff=...]' in the char's line."
+      "desc": "0 for no buffs, 1 (default) for +10% CR, +20% DEF, +20% ER, +60 EM, +20% HP, +20% ATK, +20% CD and special CA. Set via '+params=[true_moon_story_buff=...]' in the char's line."
     },
     {
       "ability": "skill",
@@ -190,7 +190,7 @@
     {
       "ability": "-",
       "param": "true_moon_story_buff",
-      "desc": "0 for no buffs, 1 (default) for +10% CR, +20% DEF, +20% ER, +60 EM, +20% HP, +20% ATK, +20% CD. Set via '+params=[true_moon_story_buff=...]' in the char's line."
+      "desc": "0 for no buffs, 1 (default) for +10% CR, +20% DEF, +20% ER, +60 EM, +20% HP, +20% ATK, +20% CD and special CA. Set via '+params=[true_moon_story_buff=...]' in the char's line."
     },
     {
       "ability": "low_plunge",
@@ -1182,7 +1182,7 @@
     {
       "ability": "-",
       "param": "true_moon_story_buff",
-      "desc": "0 for no buffs, 1 (default) for +10% CR, +20% DEF, +20% ER, +60 EM, +20% HP, +20% ATK, +20% CD. Set via '+params=[true_moon_story_buff=...]' in the char's line."
+      "desc": "0 for no buffs, 1 (default) for +10% CR, +20% DEF, +20% ER, +60 EM, +20% HP, +20% ATK, +20% CD and special CA. Set via '+params=[true_moon_story_buff=...]' in the char's line."
     },
     {
       "ability": "skill",
@@ -1246,7 +1246,7 @@
     {
       "ability": "-",
       "param": "true_moon_story_buff",
-      "desc": "0 for no buffs, 1 (default) for +10% CR, +20% DEF, +20% ER, +60 EM, +20% HP, +20% ATK, +20% CD. Set via '+params=[true_moon_story_buff=...]' in the char's line."
+      "desc": "0 for no buffs, 1 (default) for +10% CR, +20% DEF, +20% ER, +60 EM, +20% HP, +20% ATK, +20% CD and special CA. Set via '+params=[true_moon_story_buff=...]' in the char's line."
     }
   ],
   "lumineelectro": [
@@ -1263,7 +1263,7 @@
     {
       "ability": "-",
       "param": "true_moon_story_buff",
-      "desc": "0 for no buffs, 1 (default) for +10% CR, +20% DEF, +20% ER, +60 EM, +20% HP, +20% ATK, +20% CD. Set via '+params=[true_moon_story_buff=...]' in the char's line."
+      "desc": "0 for no buffs, 1 (default) for +10% CR, +20% DEF, +20% ER, +60 EM, +20% HP, +20% ATK, +20% CD and special CA. Set via '+params=[true_moon_story_buff=...]' in the char's line."
     },
     {
       "ability": "skill",
@@ -1295,7 +1295,7 @@
     {
       "ability": "-",
       "param": "true_moon_story_buff",
-      "desc": "0 for no buffs, 1 (default) for +10% CR, +20% DEF, +20% ER, +60 EM, +20% HP, +20% ATK, +20% CD. Set via '+params=[true_moon_story_buff=...]' in the char's line."
+      "desc": "0 for no buffs, 1 (default) for +10% CR, +20% DEF, +20% ER, +60 EM, +20% HP, +20% ATK, +20% CD and special CA. Set via '+params=[true_moon_story_buff=...]' in the char's line."
     },
     {
       "ability": "skill",
@@ -1332,7 +1332,7 @@
     {
       "ability": "-",
       "param": "true_moon_story_buff",
-      "desc": "0 for no buffs, 1 (default) for +10% CR, +20% DEF, +20% ER, +60 EM, +20% HP, +20% ATK, +20% CD. Set via '+params=[true_moon_story_buff=...]' in the char's line."
+      "desc": "0 for no buffs, 1 (default) for +10% CR, +20% DEF, +20% ER, +60 EM, +20% HP, +20% ATK, +20% CD and special CA. Set via '+params=[true_moon_story_buff=...]' in the char's line."
     },
     {
       "ability": "skill",
@@ -1369,7 +1369,7 @@
     {
       "ability": "-",
       "param": "true_moon_story_buff",
-      "desc": "0 for no buffs, 1 (default) for +10% CR, +20% DEF, +20% ER, +60 EM, +20% HP, +20% ATK, +20% CD. Set via '+params=[true_moon_story_buff=...]' in the char's line."
+      "desc": "0 for no buffs, 1 (default) for +10% CR, +20% DEF, +20% ER, +60 EM, +20% HP, +20% ATK, +20% CD and special CA. Set via '+params=[true_moon_story_buff=...]' in the char's line."
     },
     {
       "ability": "low_plunge",

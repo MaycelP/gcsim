@@ -3,6 +3,7 @@ package player
 import (
 	"fmt"
 
+	"github.com/genshinsim/gcsim/pkg/core/event"
 	"github.com/genshinsim/gcsim/pkg/core/glog"
 )
 
@@ -50,6 +51,7 @@ func (h *Handler) AddVerdantDew() {
 	h.verdantDew++
 
 	h.Log.NewEvent(fmt.Sprintf("verdant dew gained: %v", h.verdantDew), glog.LogElementEvent, -1).Write("max", MaxVerdantDew)
+	h.Events.Emit(event.OnVerdantDew)
 }
 
 // returns the number of verdant and moonridge dew the player has

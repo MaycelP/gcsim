@@ -7,6 +7,16 @@ override:
   depot: 504
 
 docs:
+  issues:
+    - "Charged Attack: Whirlwind (Foreign Windwrath) is enabled with true_moon_story_buff. It uses the normal Charged Attack's frames, hitmarks and 1U gauge, and the hitbox, hitlag and ICD tag gcsim uses for Cryo's Charged Attack: Freezing Ice. None of these has been measured for Anemo."
+    - "Whirlwind's 15s cooldown is checked when the Charged Attack starts but runs from the first hitmark. This is assumed from Lumine's Freezing Ice."
+    - "Blade of the Dawn Breeze stacks do not expire. Range is not checked: party members (the Traveler included) can grant them at any distance, also while the Traveler is off-field."
+    - "The 15s cooldown is extended by the Traveler's hitlag, and as with other gcsim statuses still active on the expiry frame."
+    - "The talent text does not say what counts as a Pyro, Hydro, Cryo or Electro attack. Any DMG of these elements that a party member deals to an opponent is assumed to grant a stack, including transformative reaction DMG (Swirl, Overloaded, Burning, ...)."
+    - "The Blade Winds are not documented. They are assumed to hit together with the last Charged Attack hit, with the same hitbox, 1U each, no ICD and no hitlag, and to snapshot when they land."
+    - "Whirlwind, during which no stacks are gained, is assumed to last until the last Charged Attack hit."
+  fields:
+    .aetheranemo.blades: Number of Blade of the Dawn Breeze stacks the traveler has
   frames:
     - count: https://docs.google.com/spreadsheets/d/186FpS4ckDENVY4U60xxgevJZj_vdyYWZroIa7P_yDr4/edit?usp=sharing
       count_credit: Kolibri#7675
@@ -22,7 +32,7 @@ abilities:
     params:
       base_atk_buff: 0 for no +3 base atk, 1 (default) for +3 base atk. Set via '+params=[base_atk_buff=...]' in the char's line.
       skirk_story_buff: 0 for no buffs, 1 (default) for +7 base atk, +15 EM, +50 base HP. Set via '+params=[skirk_story_buff=...]' in the char's line.
-      true_moon_story_buff: 0 for no buffs, 1 (default) for +10% CR, +20% DEF, +20% ER, +60 EM, +20% HP, +20% ATK, +20% CD. Set via '+params=[true_moon_story_buff=...]' in the char's line.
+      true_moon_story_buff: 0 for no buffs, 1 (default) for +10% CR, +20% DEF, +20% ER, +60 EM, +20% HP, +20% ATK, +20% CD and special CA. Set via '+params=[true_moon_story_buff=...]' in the char's line.
 
   - name: attack
     hitbox:
@@ -74,6 +84,24 @@ abilities:
         shape: Circle
         center: Player
         radius: 2.2
+
+      - name: CA-Enhanced-1
+        shape: Circle
+        center: Player
+        radius: 3.2
+        offset: [0, 1]
+
+      - name: CA-Enhanced-2
+        shape: Circle
+        center: Player
+        radius: 3.2
+        offset: [0, 1]
+
+      - name: Blade-Wind
+        shape: Circle
+        center: Player
+        radius: 3.2
+        offset: [0, 1]
 
   - name: skill
     params:

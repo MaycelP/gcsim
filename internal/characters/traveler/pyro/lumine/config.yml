@@ -17,6 +17,13 @@ combat:
     - TravelerEnhancedCA
 
 docs:
+  issues:
+    - "Charged Attack: Inferno (Foreign Starfire) is enabled with true_moon_story_buff. It uses the normal Charged Attack's frames, hitmarks and 1U gauge, and the hitbox, hitlag and ICD tag gcsim uses for Cryo's Charged Attack: Freezing Ice. None of these has been measured for Pyro."
+    - "Inferno's 15s cooldown is checked when the Charged Attack starts but runs from the first hitmark. This is assumed from Lumine's Freezing Ice."
+    - "Blade of the Sacred Flame stacks do not expire. Range is not checked: party members (the Traveler included) can grant them at any distance, also while the Traveler is off-field."
+    - "The 15s cooldown is extended by the Traveler's hitlag, and as with other gcsim statuses still active on the expiry frame."
+  fields:
+    .luminepyro.blades: Number of Blade of the Sacred Flame stacks the traveler has
   frames:
     - count: https://docs.google.com/spreadsheets/d/1S7cJszsMoQF6ShCvA7hMjiXMuOCoDRwgW1rseP0uC8k/edit?usp=sharing
       count_credit: Kolibri#7675
@@ -32,7 +39,7 @@ abilities:
     params:
       base_atk_buff: 0 for no +3 base atk, 1 (default) for +3 base atk. Set via '+params=[base_atk_buff=...]' in the char's line.
       skirk_story_buff: 0 for no buffs, 1 (default) for +7 base atk, +15 EM, +50 base HP. Set via '+params=[skirk_story_buff=...]' in the char's line.
-      true_moon_story_buff: 0 for no buffs, 1 (default) for +10% CR, +20% DEF, +20% ER, +60 EM, +20% HP, +20% ATK, +20% CD. Set via '+params=[true_moon_story_buff=...]' in the char's line.
+      true_moon_story_buff: 0 for no buffs, 1 (default) for +10% CR, +20% DEF, +20% ER, +60 EM, +20% HP, +20% ATK, +20% CD and special CA. Set via '+params=[true_moon_story_buff=...]' in the char's line.
 
   - name: attack
     hitbox:
@@ -82,6 +89,18 @@ abilities:
         shape: Circle
         center: Player
         radius: 2.2
+
+      - name: CA-Enhanced-1
+        shape: Circle
+        center: Player
+        radius: 3.2
+        offset: [0, 1]
+
+      - name: CA-Enhanced-2
+        shape: Circle
+        center: Player
+        radius: 3.2
+        offset: [0, 1]
 
   - name: plunge
     hitbox:

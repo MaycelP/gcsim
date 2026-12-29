@@ -46,14 +46,21 @@ func (c *Traveler) ChargeAttack(p map[string]int) (action.Info, error) {
 		Durability: 25,
 	}
 
+	special, specialCB := c.foreignCA()
+
 	for i, mult := range charge[c.gender] {
 		ai.Mult = mult[c.TalentLvlAttack()]
 		ai.Abil = fmt.Sprintf("Charge %v", i)
+		ap := combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 2.2)
+		if special != nil {
+			special(&ai, &ap)
+		}
 		c.Core.QueueAttack(
 			ai,
-			combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 2.2),
+			ap,
 			chargeHitmarks[c.gender][i],
 			chargeHitmarks[c.gender][i],
+			specialCB,
 		)
 	}
 

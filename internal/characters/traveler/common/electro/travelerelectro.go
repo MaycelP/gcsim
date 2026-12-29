@@ -18,6 +18,7 @@ type Traveler struct {
 	burstAtk              *info.AttackEvent
 	burstSrc              int
 	gender                int
+	foreign               *common.ForeignBlades
 }
 
 func NewTraveler(s *core.Core, w *character.CharWrapper, p info.CharacterProfile, gender int) (*Traveler, error) {
@@ -33,11 +34,13 @@ func NewTraveler(s *core.Core, w *character.CharWrapper, p info.CharacterProfile
 	c.NormalHitNum = normalHitNum
 
 	common.TravelerStoryBuffs(w, p)
+	c.foreign = common.NewForeignBlades(c.Character, common.TrueMoonEnabled(p), foreignStackNm, foreignCDKey, foreignMax, foreignMax)
 	return &c, nil
 }
 
 func (c *Traveler) Init() error {
 	c.burstProc()
+	c.foreignInit()
 	return nil
 }
 
@@ -50,5 +53,14 @@ func (c *Traveler) AnimationStartDelay(k info.AnimationDelayKey) int {
 		return 7
 	default:
 		return c.Character.AnimationStartDelay(k)
+	}
+}
+
+func (c *Traveler) Condition(fields []string) (any, error) {
+	switch fields[0] {
+	case "blades":
+		return c.foreign.Stacks(), nil
+	default:
+		return c.Character.Condition(fields)
 	}
 }

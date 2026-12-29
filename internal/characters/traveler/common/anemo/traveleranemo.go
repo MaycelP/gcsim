@@ -19,6 +19,8 @@ type Traveler struct {
 	eICDTag              attacks.ICDTag
 	eAbsorbCheckLocation info.AttackPattern
 	gender               int
+	foreign              *common.ForeignBlades
+	dawnBreeze           []attributes.Element
 }
 
 func NewTraveler(s *core.Core, w *character.CharWrapper, p info.CharacterProfile, gender int) (*Traveler, error) {
@@ -34,6 +36,7 @@ func NewTraveler(s *core.Core, w *character.CharWrapper, p info.CharacterProfile
 	c.NormalHitNum = normalHitNum
 
 	common.TravelerStoryBuffs(w, p)
+	c.foreign = common.NewForeignBlades(c.Character, common.TrueMoonEnabled(p), foreignStackNm, foreignCDKey, foreignMax, foreignNeed)
 	return &c, nil
 }
 
@@ -42,6 +45,7 @@ func (c *Traveler) Init() error {
 	if c.Base.Cons >= 2 {
 		c.c2()
 	}
+	c.foreignInit()
 	return nil
 }
 
@@ -54,5 +58,14 @@ func (c *Traveler) AnimationStartDelay(k info.AnimationDelayKey) int {
 		return 7
 	default:
 		return c.Character.AnimationStartDelay(k)
+	}
+}
+
+func (c *Traveler) Condition(fields []string) (any, error) {
+	switch fields[0] {
+	case "blades":
+		return c.foreign.Stacks(), nil
+	default:
+		return c.Character.Condition(fields)
 	}
 }

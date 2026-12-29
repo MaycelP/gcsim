@@ -16,6 +16,7 @@ type Traveler struct {
 	nightsoulSrc          int
 	gender                int
 	c2ActivationsPerSkill int
+	foreign               *common.ForeignBlades
 }
 
 func NewTraveler(s *core.Core, w *character.CharWrapper, p info.CharacterProfile, gender int) (*Traveler, error) {
@@ -35,6 +36,7 @@ func NewTraveler(s *core.Core, w *character.CharWrapper, p info.CharacterProfile
 	c.nightsoulState = nightsoul.New(s, w)
 	c.nightsoulState.MaxPoints = 80
 	c.c2ActivationsPerSkill = 0
+	c.foreign = common.NewForeignBlades(c.Character, common.TrueMoonEnabled(p), foreignStackNm, foreignCDKey, foreignMax, foreignMax)
 
 	return &c, nil
 }
@@ -45,6 +47,7 @@ func (c *Traveler) Init() error {
 	c.c1Init()
 	c.c2Init()
 	c.c6Init()
+	c.foreignInit()
 	return nil
 }
 
@@ -64,6 +67,8 @@ func (c *Traveler) Condition(fields []string) (any, error) {
 	switch fields[0] {
 	case "nightsoul":
 		return c.nightsoulState.Condition(fields)
+	case "blades":
+		return c.foreign.Stacks(), nil
 	default:
 		return c.Character.Condition(fields)
 	}

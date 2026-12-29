@@ -1,4 +1,10 @@
 {
+  "aetheranemo": [
+    {
+      "field": ".aetheranemo.blades",
+      "desc": "Number of Blade of the Dawn Breeze stacks the traveler has"
+    }
+  ],
   "aethercryo": [
     {
       "field": ".aethercryo.frostglow",
@@ -7,6 +13,36 @@
     {
       "field": ".aethercryo.icepoint",
       "desc": "Number of Icepoint stacks the traveler has"
+    }
+  ],
+  "aetherdendro": [
+    {
+      "field": ".aetherdendro.blades",
+      "desc": "Number of Blade of Verdant Viridis stacks the traveler has"
+    }
+  ],
+  "aetherelectro": [
+    {
+      "field": ".aetherelectro.blades",
+      "desc": "Number of Blade of Resounding Thunder stacks the traveler has"
+    }
+  ],
+  "aethergeo": [
+    {
+      "field": ".aethergeo.blades",
+      "desc": "Number of Blade of Archaic Petra stacks the traveler has"
+    }
+  ],
+  "aetherhydro": [
+    {
+      "field": ".aetherhydro.blades",
+      "desc": "Number of Blade of Many Waters stacks the traveler has"
+    }
+  ],
+  "aetherpyro": [
+    {
+      "field": ".aetherpyro.blades",
+      "desc": "Number of Blade of the Sacred Flame stacks the traveler has"
     }
   ],
   "albedo": [
@@ -163,6 +199,12 @@
       "desc": "The direction of the Blind Spot relatively to Kinich. -1 - in clock-wise direction; 1 - in counter clock-wise direction; 0 - does not exist at the moment."
     }
   ],
+  "lumineanemo": [
+    {
+      "field": ".lumineanemo.blades",
+      "desc": "Number of Blade of the Dawn Breeze stacks the traveler has"
+    }
+  ],
   "luminecryo": [
     {
       "field": ".luminecryo.frostglow",
@@ -171,6 +213,36 @@
     {
       "field": ".luminecryo.icepoint",
       "desc": "Number of Icepoint stacks the traveler has"
+    }
+  ],
+  "luminedendro": [
+    {
+      "field": ".luminedendro.blades",
+      "desc": "Number of Blade of Verdant Viridis stacks the traveler has"
+    }
+  ],
+  "lumineelectro": [
+    {
+      "field": ".lumineelectro.blades",
+      "desc": "Number of Blade of Resounding Thunder stacks the traveler has"
+    }
+  ],
+  "luminegeo": [
+    {
+      "field": ".luminegeo.blades",
+      "desc": "Number of Blade of Archaic Petra stacks the traveler has"
+    }
+  ],
+  "luminehydro": [
+    {
+      "field": ".luminehydro.blades",
+      "desc": "Number of Blade of Many Waters stacks the traveler has"
+    }
+  ],
+  "luminepyro": [
+    {
+      "field": ".luminepyro.blades",
+      "desc": "Number of Blade of the Sacred Flame stacks the traveler has"
     }
   ],
   "lyney": [
