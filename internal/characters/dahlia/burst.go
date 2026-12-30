@@ -76,15 +76,25 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 		// Add "Favonian Favor" status to Dahlia
 		// (team members should technically get it but only he can extend it with hitlag)
 		c.AddStatus(burstFavonianFavor, favonianFavorDuration, true)
+		// Hitlag can delay this past a recast of the Burst, whose shield must stay
+		src := c.Core.F
+		c.favonianFavorSrc = src
 		c.QueueCharTask(func() {
+			if c.favonianFavorSrc != src {
+				return
+			}
 			c.removeShield()
 		}, favonianFavorDuration)
 
 		// Create shield
 		c.genShield()
 
-		// Start calculating Attack Speed buff
-		c.updateSpeedBuff(c.Core.Player.Active())()
+		// Give the Attack Speed buff (A4 / C6) to the active character and start calculating it
+		active := c.Core.Player.ActiveChar()
+		if (c.Base.Ascension >= 4 || c.Base.Cons >= 6) && !active.StatModIsActive(attackSpeedKey) {
+			c.addAttackSpeedbuff(active)
+		}
+		c.updateSpeedBuff(active.Index())()
 	}, burstShieldInitial)
 
 	return action.Info{

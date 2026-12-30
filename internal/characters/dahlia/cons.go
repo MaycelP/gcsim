@@ -80,10 +80,11 @@ func (c *char) c6() {
 
 		// Revive the active char (even Dahlia himself) back to 100% HP if dead
 		char := c.Core.Player.ActiveChar()
+		// The effect is only used up (once every 15 minutes) when it revives someone
 		if char.CurrentHPRatio() <= 0 {
 			char.SetHPByRatio(1)
+			c.AddStatus(c6Icd, 15*60*60, true)
 		}
-		c.AddStatus(c6Icd, 15*60*60, true)
 	}, c6Key)
 }
 

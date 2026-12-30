@@ -63,6 +63,11 @@ func (c *char) tryRegenShield(delay int) {
 		return
 	}
 	c.Core.Tasks.Add(func() {
+		// A stack gained while a new shield was already on its way queues this a second time:
+		// one broken shield only costs one stack
+		if c.hasShield() || c.currentBenisonStacks <= 0 {
+			return
+		}
 		c.currentBenisonStacks--
 		c.genShield()
 		c.c2()
