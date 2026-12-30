@@ -83,6 +83,11 @@ func (s SlashType) String(abil bool) string {
 }
 
 func (s SlashType) Next(stacks int, c6Proc bool) SlashType {
+	// also applies if the stacks expire in between CA1/CA2
+	if stacks == 0 {
+		return SaichiSlash
+	}
+
 	switch s {
 	// loops CA1/CA2 until stacks=1
 	case LeftSlash:

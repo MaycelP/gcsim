@@ -17,13 +17,15 @@ import (
 )
 
 const (
-	strStackKey = "strStack"
+	strStackKey      = "strStack"
+	strStackDuration = 60 * 60
 )
 
 type char struct {
 	*tmpl.Character
 	savedNormalCounter int
 	slashState         SlashType
+	strStackSrc        int
 	a1Stacks           int
 	stacksConsumed     int
 	burstCastF         int
@@ -131,10 +133,32 @@ func (c *char) addStrStack(src string, inc int) {
 	}
 	c.Tags[strStackKey] = v
 
+	// gaining stacks refreshes the duration of all existing stacks, even if already at max stacks
+	if inc > 0 {
+		c.strStackSrc++
+		c.QueueCharTask(c.expireStrStacks(c.strStackSrc), strStackDuration)
+	}
+
 	c.Core.Log.NewEvent(fmt.Sprintf("itto %v SSS stacks from %v", s, src), glog.LogCharacterEvent, c.Index()).
 		Write("old_stacks", old).
 		Write("inc", inc).
 		Write("cur_stacks", v)
+}
+
+// all Superlative Superstrength stacks are lost once their duration runs out
+func (c *char) expireStrStacks(src int) func() {
+	return func() {
+		// duration was refreshed
+		if c.strStackSrc != src {
+			return
+		}
+		if c.Tags[strStackKey] == 0 {
+			return
+		}
+		c.Core.Log.NewEvent("itto SSS stacks expired", glog.LogCharacterEvent, c.Index()).
+			Write("old_stacks", c.Tags[strStackKey])
+		c.Tags[strStackKey] = 0
+	}
 }
 
 func (c *char) Condition(fields []string) (any, error) {
