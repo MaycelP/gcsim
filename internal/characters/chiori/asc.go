@@ -136,6 +136,27 @@ func (c *char) activateA1Window(start, duration int) {
 	}, start)
 }
 
+// The default Tailoring only triggers while Chiori is on the field: swapping her out
+// ends the a1 window with neither Tapestry nor Tailoring.
+func (c *char) a1WindowSwapSetup() {
+	if c.Base.Ascension < 1 {
+		return
+	}
+	c.Core.Events.Subscribe(event.OnCharacterSwap, func(args ...any) {
+		prev := args[0].(int)
+		if prev != c.Index() {
+			return
+		}
+		if !c.StatusIsActive(a1WindowKey) {
+			return
+		}
+		c.Core.Log.NewEvent("a1 window ended by swap", glog.LogCharacterEvent, c.Index())
+		c.DeleteStatus(a1WindowKey)
+		// blocks the default Tailoring at the end of the window
+		c.a1Triggered = true
+	}, "chiori-a1-window-swap")
+}
+
 func (c *char) commonA1Trigger() {
 	c.a1Triggered = true
 	// she can't use skill again if she triggers this
