@@ -46,7 +46,6 @@ func (c *char) Init() error {
 		c.c6Buff[attributes.ElectroP] = 0.12
 		c.c6Buff[attributes.AnemoP] = 0.12
 		c.c6Buff[attributes.GeoP] = 0.12
-		c.c6Buff[attributes.PhyP] = 0.12
 		c.c6Buff[attributes.DendroP] = 0.12
 	}
 

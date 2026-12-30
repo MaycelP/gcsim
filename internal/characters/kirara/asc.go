@@ -5,6 +5,7 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/attributes"
 	"github.com/genshinsim/gcsim/pkg/core/info"
 	"github.com/genshinsim/gcsim/pkg/core/player/character"
+	"github.com/genshinsim/gcsim/pkg/enemy"
 	"github.com/genshinsim/gcsim/pkg/modifier"
 )
 
@@ -18,17 +19,19 @@ const (
 // the Shield of Safe Transport produced by Meow-teor Kick would have. If Kirara is already protected by a Shield of Safe Transport created by
 // Meow-teor Kick, its DMG absorption will stack with these shields and its duration will reset.
 func (c *char) a1StackGain(a info.AttackCB) {
-	if a.Target.Type() != info.TargettableEnemy {
+	// the 0.5s cooldown is per opponent, so it is tracked on the opponent hit
+	e, ok := a.Target.(*enemy.Enemy)
+	if !ok {
 		return
 	}
-	if c.StatusIsActive(a1IcdStatus) {
+	if e.StatusIsActive(a1IcdStatus) {
 		return
 	}
 	if c.a1Stacks >= 3 {
 		return
 	}
 	c.a1Stacks++
-	c.AddStatus(a1IcdStatus, 0.5*60, true)
+	e.AddStatus(a1IcdStatus, 0.5*60, true)
 }
 
 func (c *char) a1() {
