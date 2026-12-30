@@ -19,15 +19,18 @@ type Weapon struct {
 	c            *core.Core
 	icd          int
 	lastBuffGain int
+	ticking      bool // a stack timer is running
 }
 
 func (w *Weapon) SetIndex(idx int) { w.Index = idx }
 func (w *Weapon) Init() error      { return nil }
 func (w *Weapon) incStacks() func() {
 	return func() {
+		w.ticking = false
 		if w.stacks < 6 {
 			w.stacks++
 			if w.stacks != 6 {
+				w.ticking = true
 				w.char.QueueCharTask(w.incStacks(), w.icd) // check again in 1s if stacks are not max
 			}
 		}
@@ -96,7 +99,11 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 		// asummes that stacks are not reset on refreshing calamity buff
 		w.lastBuffGain = c.F
 		char.QueueCharTask(w.checkBuffExpiry(c.F), buffDuration)
-		char.QueueCharTask(w.incStacks(), w.icd)
+		// using the Skill again while stacks build must not start a second timer
+		if !w.ticking {
+			w.ticking = true
+			char.QueueCharTask(w.incStacks(), w.icd)
+		}
 
 		char.AddStatMod(character.StatMod{
 			Base:         modifier.NewBaseWithHitlag(buffKey, buffDuration),
