@@ -28,7 +28,7 @@ var mainStat = map[attributes.Stat]float64{
 	attributes.AnemoP:   0.466,
 	attributes.GeoP:     0.466,
 	attributes.DendroP:  0.466,
-	attributes.PhyP:     0.466,
+	attributes.PhyP:     0.583,
 	attributes.EM:       186.5,
 	attributes.ER:       0.518,
 	attributes.CD:       0.622,
@@ -48,16 +48,17 @@ func init() {
 	subDist[attributes.CR] = 3
 	subDist[attributes.CD] = 3
 
-	subUpgrade[attributes.HP] = [4]float64{209, 239, 269, 299}
-	subUpgrade[attributes.DEF] = [4]float64{16, 19, 21, 23}
-	subUpgrade[attributes.ATK] = [4]float64{14, 16, 18, 19}
-	subUpgrade[attributes.HPP] = [4]float64{0.041, 0.047, 0.053, 0.058}
-	subUpgrade[attributes.DEFP] = [4]float64{0.051, 0.058, 0.066, 0.073}
-	subUpgrade[attributes.ATKP] = [4]float64{0.041, 0.047, 0.053, 0.058}
-	subUpgrade[attributes.EM] = [4]float64{16, 19, 21, 23}
-	subUpgrade[attributes.ER] = [4]float64{0.045, 0.052, 0.058, 0.065}
-	subUpgrade[attributes.CR] = [4]float64{0.027, 0.031, 0.035, 0.039}
-	subUpgrade[attributes.CD] = [4]float64{0.054, 0.062, 0.07, 0.078}
+	// 5 star roll tiers
+	subUpgrade[attributes.HP] = [4]float64{209.13, 239, 268.88, 298.75}
+	subUpgrade[attributes.DEF] = [4]float64{16.2, 18.52, 20.83, 23.15}
+	subUpgrade[attributes.ATK] = [4]float64{13.62, 15.56, 17.51, 19.45}
+	subUpgrade[attributes.HPP] = [4]float64{0.0408, 0.0466, 0.0525, 0.0583}
+	subUpgrade[attributes.DEFP] = [4]float64{0.051, 0.0583, 0.0656, 0.0729}
+	subUpgrade[attributes.ATKP] = [4]float64{0.0408, 0.0466, 0.0525, 0.0583}
+	subUpgrade[attributes.EM] = [4]float64{16.32, 18.65, 20.98, 23.31}
+	subUpgrade[attributes.ER] = [4]float64{0.0453, 0.0518, 0.0583, 0.0648}
+	subUpgrade[attributes.CR] = [4]float64{0.0272, 0.0311, 0.035, 0.0389}
+	subUpgrade[attributes.CD] = [4]float64{0.0544, 0.0622, 0.0699, 0.0777}
 }
 
 func generateRandSubs(r *info.RandomSubstats, rng *rand.Rand) ([]float64, error) {
