@@ -7,7 +7,7 @@ import (
 )
 
 func (h *Handler) Enemy(i int) info.Target {
-	if i < 0 || i > len(h.enemies) {
+	if i < 0 || i >= len(h.enemies) {
 		return nil
 	}
 	return h.enemies[i]
