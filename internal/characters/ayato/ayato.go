@@ -16,6 +16,7 @@ type char struct {
 	stacksMax         int
 	shunsuikenCounter int
 	c6Ready           bool
+	skillSrc          int
 }
 
 const (

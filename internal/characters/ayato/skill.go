@@ -17,7 +17,10 @@ func init() {
 	skillFrames = frames.InitAbilSlice(21)
 }
 
-const skillBuffKey = "soukaikanka"
+const (
+	skillBuffKey  = "soukaikanka"
+	namisenICDKey = "ayato-namisen-icd"
+)
 
 func (c *char) Skill(p map[string]int) (action.Info, error) {
 	delay := max(p["illusion_delay"], 35)
@@ -46,6 +49,10 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 
 	// start skill buff on cast
 	c.AddStatus(skillBuffKey, 6*60, true)
+	// Namisen is dispelled when Takimeguri Kanka ends
+	src := c.Core.F
+	c.skillSrc = src
+	c.QueueCharTask(func() { c.dispelNamisen(src) }, 6*60)
 	// figure out atk buff
 	if c.Base.Cons >= 6 {
 		c.c6Ready = true
@@ -76,12 +83,36 @@ func (c *char) particleCB(a info.AttackCB) {
 	c.Core.QueueParticle(c.Base.Key.String(), count, attributes.Hydro, c.ParticleDelay) // TODO: this used to be 80 for particle delay
 }
 
+// After a Shunsuiken attack hits an opponent, it will grant Ayato the Namisen effect.
+// 1 stack can be gained through Shunsuiken every 0.1s.
 func (c *char) skillStacks(ac info.AttackCB) {
+	if ac.Target.Type() != info.TargettableEnemy {
+		return
+	}
+	if c.StatusIsActive(namisenICDKey) {
+		return
+	}
+	c.AddStatus(namisenICDKey, 0.1*60, true)
 	if c.stacks < c.stacksMax {
 		c.stacks++
 		c.Core.Log.NewEvent("gained namisen stack", glog.LogCharacterEvent, c.Index()).
 			Write("stacks", c.stacks)
 	}
+}
+
+// dispelNamisen clears Namisen once the Takimeguri Kanka started at src runs out
+// on field. onExitField handles leaving the field.
+func (c *char) dispelNamisen(src int) {
+	if c.skillSrc != src {
+		return
+	}
+	// the state can be extended by hitlag; check again later if it is still up
+	if c.StatusIsActive(skillBuffKey) {
+		c.QueueCharTask(func() { c.dispelNamisen(src) }, max(c.StatusDuration(skillBuffKey), 1))
+		return
+	}
+	c.stacks = 0
+	c.Core.Log.NewEvent("namisen dispelled", glog.LogCharacterEvent, c.Index())
 }
 
 func (c *char) onExitField() {
@@ -93,6 +124,7 @@ func (c *char) onExitField() {
 		}
 		// clear skill status on field exit
 		c.stacks = 0
+		c.skillSrc = -1
 		c.DeleteStatus(skillBuffKey)
 		// queue up a4
 		c.Core.Tasks.Add(c.a4, 60)
