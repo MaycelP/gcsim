@@ -35,6 +35,9 @@ func NewChar(s *core.Core, w *character.CharWrapper, p info.CharacterProfile) er
 	c.BurstCon = 3
 	c.SkillCon = 5
 
+	// no c6 ticker is running at the start
+	c.c6Src = -1
+
 	hex, ok := p.Params["hexerei"]
 	if !ok {
 		// default hexerei is enabled
