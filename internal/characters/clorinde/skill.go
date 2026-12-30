@@ -8,6 +8,7 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/attacks"
 	"github.com/genshinsim/gcsim/pkg/core/attributes"
 	"github.com/genshinsim/gcsim/pkg/core/combat"
+	"github.com/genshinsim/gcsim/pkg/core/event"
 	"github.com/genshinsim/gcsim/pkg/core/info"
 )
 
@@ -199,4 +200,15 @@ func (c *char) particleCB(a info.AttackCB) {
 	c.AddStatus(particleICDKey, 2*60, true)
 
 	c.Core.QueueParticle(c.Base.Key.String(), 1, attributes.Electro, c.ParticleDelay)
+}
+
+// Clorinde will exit the "Night Vigil" state when she leaves the field.
+func (c *char) skillInit() {
+	c.Core.Events.Subscribe(event.OnCharacterSwap, func(args ...any) {
+		prev := args[0].(int)
+		if prev != c.Index() {
+			return
+		}
+		c.DeleteStatus(skillStateKey)
+	}, "clorinde-night-vigil-exit")
 }

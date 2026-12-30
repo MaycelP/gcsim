@@ -37,6 +37,7 @@ func NewChar(s *core.Core, w *character.CharWrapper, _ info.CharacterProfile) er
 }
 
 func (c *char) Init() error {
+	c.skillInit()
 	c.a1()
 	c.a4Init()
 	c.c1()
