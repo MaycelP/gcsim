@@ -60,7 +60,7 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 
 	const icdKey = "perception-icd"
 	cd := (13 - r) * 60
-	dmg := 2.1 * float64(r) * 0.3
+	dmg := 2.1 + float64(r)*0.3
 
 	w.ai = info.AttackInfo{
 		ActorIndex: char.Index(),
@@ -83,6 +83,10 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 			return
 		}
 		if char.StatusIsActive(icdKey) {
+			return
+		}
+		// 50% chance at every refinement
+		if c.Rand.Float64() < 0.5 {
 			return
 		}
 		char.AddStatus(icdKey, cd, true)
