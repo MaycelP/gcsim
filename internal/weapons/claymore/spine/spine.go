@@ -85,6 +85,10 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 		if di.Amount <= 0 {
 			return
 		}
+		// only DMG taken by the wielder removes a stack
+		if di.ActorIndex != char.Index() {
+			return
+		}
 		if c.Player.Active() != char.Index() {
 			return
 		}
