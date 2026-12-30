@@ -18,6 +18,7 @@ var burstFrames []int
 const (
 	burstHitmark = 49
 	burstKey     = "kokomiburst"
+	c4AtkSpdKey  = "kokomi-c4"
 )
 
 func init() {
@@ -68,7 +69,7 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 		m := make([]float64, attributes.EndStatType)
 		m[attributes.AtkSpd] = 0.1
 		c.AddStatMod(character.StatMod{
-			Base:         modifier.NewBase("kokomi-c4", 10*60),
+			Base:         modifier.NewBase(c4AtkSpdKey, 10*60),
 			AffectedStat: attributes.AtkSpd,
 			Amount: func() []float64 {
 				return m
@@ -162,5 +163,7 @@ func (c *char) onExitField() {
 			c.skillFlatDmg = c.burstDmgBonus(attacks.AttackTagElementalArt)
 		}
 		c.Core.Status.Delete("kokomiburst")
+		// the C4 attack speed only applies while donning the Ceremonial Garment
+		c.DeleteStatMod(c4AtkSpdKey)
 	}, "kokomi-exit")
 }

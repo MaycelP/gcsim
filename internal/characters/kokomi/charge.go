@@ -58,7 +58,6 @@ func (c *char) ChargeAttack(p map[string]int) (action.Info, error) {
 		chargeHitmark-windup,
 		chargeHitmark-windup,
 		c.makeBurstHealCB(),
-		c.makeC4CB(),
 	)
 
 	return action.Info{
