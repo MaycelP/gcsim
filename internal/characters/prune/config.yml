@@ -78,16 +78,6 @@ abilities:
         center: Player
         radius: 3.5
 
-  - name: low_plunge
-    note: Previous action must be a jump buffed via Xianyun's burst for example.
-    params:
-      collision: 0 for no collision dmg (default), 1 for collision dmg.
-
-  - name: high_plunge
-    note: Previous action must be a jump buffed via Xianyun's burst for example.
-    params:
-      collision: 0 for no collision dmg (default), 1 for collision dmg.
-
   - name: skill
     hitbox:
       - name: E

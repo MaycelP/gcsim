@@ -4414,13 +4414,11 @@
     },
     {
       "ability": "low_plunge",
-      "note": "Previous action must be a jump buffed via Xianyun's burst for example.",
-      "invalid": false
+      "invalid": true
     },
     {
       "ability": "high_plunge",
-      "note": "Previous action must be a jump buffed via Xianyun's burst for example.",
-      "invalid": false
+      "invalid": true
     },
     {
       "ability": "skill",

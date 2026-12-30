@@ -14,10 +14,7 @@ import (
 
 func init() {
 	core.RegisterCharFunc(keys.Prune, NewChar)
-	paramsFor := map[action.Action][]string{
-		action.ActionLowPlunge:  {"collision"},
-		action.ActionHighPlunge: {"collision"},
-	}
+	paramsFor := map[action.Action][]string{}
 	validation.RegisterCharParamValidationFunc(keys.Prune, func(a action.Action, keys []string) error {
 		valid, ok := paramsFor[a]
 		if !ok {
