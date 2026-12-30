@@ -70,9 +70,9 @@ func (c *char) lumidouceAttack(src int) func() {
 			Mult:       skillLumidouce[level-1][c.TalentLvlSkill()],
 		}
 		ap := combat.NewCircleHit(c.lumidoucePos, c.Core.Combat.PrimaryTarget(), nil, 1)
-		c.Core.QueueAttack(ai, ap, lumidouceHitmark+c.caseTravel, lumidouceHitmark+c.caseTravel, c.particleCB)
+		c.Core.QueueAttack(ai, ap, lumidouceHitmark+c.caseTravel, lumidouceHitmark+c.caseTravel, c.particleCB, c.c2)
 		if level == 2 {
-			c.Core.QueueAttack(ai, ap, lumidouceHitmarkLevel2+c.caseTravel, lumidouceHitmarkLevel2+c.caseTravel, c.particleCB)
+			c.Core.QueueAttack(ai, ap, lumidouceHitmarkLevel2+c.caseTravel, lumidouceHitmarkLevel2+c.caseTravel, c.particleCB, c.c2)
 		}
 
 		c.lumidouceScentCollect(src)() // TODO: i'm not sure about it, but some tests show that a1/reset is triggered at the moment of attack.
@@ -109,8 +109,6 @@ func (c *char) lumidouceOnBurning(src int) func() {
 		if generate {
 			c.generateScent()
 			c.AddStatus(lumidouceScentCDKey, lumidouceScentCD, true)
-
-			c.AddStatus(lumidouceScentResetKey, lumidouceScentResetInterval, true)
 		}
 
 		c.QueueCharTask(c.lumidouceOnBurning(src), lumidouceScentInterval)
@@ -147,6 +145,12 @@ func (c *char) lumidouceScentCollect(src int) func() {
 
 func (c *char) generateScent() {
 	c.SetTag(lumidouceScent, c.Tag(lumidouceScent)+1)
+
+	// "If the Case does not collect any Scents for 8s while it is on the field, it will go back to Level 1."
+	// Every Scent the Case collects restarts that timer; the Level 3 Case "will not gather nearby Scents"
+	if c.StatusIsActive(lumidouceStatus) && c.Tag(lumidouceLevel) != 3 {
+		c.AddStatus(lumidouceScentResetKey, lumidouceScentResetInterval, true)
+	}
 
 	c.Core.Log.NewEvent("scent generated", glog.LogCharacterEvent, c.Index()).
 		Write("level", c.Tag(lumidouceLevel)).
