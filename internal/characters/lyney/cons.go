@@ -76,6 +76,12 @@ func (c *char) c2Setup() {
 		}
 	}, "lyney-c2-swap")
 
+	// covers starting the fight on-field
+	if c.Core.Player.Active() == c.Index() {
+		c.c2Src = c.Core.F
+		c.QueueCharTask(c.c2StackCheck(c.Core.F), c2Interval)
+	}
+
 	// add buff
 	m := make([]float64, attributes.EndStatType)
 	c.AddStatMod(character.StatMod{

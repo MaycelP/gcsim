@@ -31,16 +31,7 @@ func NewChar(s *core.Core, w *character.CharWrapper, p info.CharacterProfile) er
 	c.NormalCon = 3
 	c.HasArkhe = true
 
-	c2Stacks, ok := p.Params["c2_stacks"]
-	if !ok {
-		c.c2Stacks = 0
-	}
-	if c2Stacks < 0 {
-		c.c2Stacks = 0
-	}
-	if c2Stacks > 3 {
-		c.c2Stacks = 3
-	}
+	c.c2Stacks = min(max(p.Params["c2_stacks"], 0), 3)
 
 	pyrotechnicTravel, ok := p.Params["pyrotechnic_travel"]
 	if ok {

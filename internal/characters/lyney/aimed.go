@@ -88,10 +88,13 @@ func (c *char) Aimed(p map[string]int) (action.Info, error) {
 		HitlagOnHeadshotOnly: true,
 		IsDeployable:         true,
 	}
+	// C4 needs a Pyro Charged Attack
+	c4CB := c.makeC4CB()
 	if hold < attacks.AimParamLv1 {
 		ai.Abil = "Aimed Shot"
 		ai.Element = attributes.Physical
 		ai.Mult = aim[c.TalentLvlAttack()]
+		c4CB = nil
 	}
 	c.Core.QueueAttack(
 		ai,
@@ -104,7 +107,7 @@ func (c *char) Aimed(p map[string]int) (action.Info, error) {
 		),
 		aimedHitmarks[hold],
 		aimedHitmarks[hold]+travel,
-		c.makeC4CB(),
+		c4CB,
 	)
 
 	return action.Info{
