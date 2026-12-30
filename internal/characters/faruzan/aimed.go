@@ -55,7 +55,8 @@ func (c *char) Aimed(p map[string]int) (action.Info, error) {
 	}
 	weakspot := p["weakspot"]
 
-	skillActive := c.StatusIsActive(skillKey) && c.hurricaneCount > 0
+	// only a fully charged shot consumes Manifest Gale and becomes a Hurricane Arrow
+	skillActive := hold == attacks.AimParamLv1 && c.StatusIsActive(skillKey) && c.hurricaneCount > 0
 	// A1:
 	// When Faruzan is in the Manifest Gale state created by Wind Realm of Nasamjnin,
 	// the amount of time taken to charge a shot is decreased by 60%.
@@ -90,13 +91,14 @@ func (c *char) Aimed(p map[string]int) (action.Info, error) {
 
 	var a action.Info
 	var skillCb func(a info.AttackCB)
-	if skillActive && hold == attacks.AimParamLv1 {
+	if skillActive {
 		ai.Abil += " (Hurricane Arrow)"
 		done := false
 		skillCb = func(a info.AttackCB) {
 			if done {
 				return
 			}
+			done = true
 			c.pressurizedCollapse(a.Target.Pos())
 		}
 		if shortAim {
