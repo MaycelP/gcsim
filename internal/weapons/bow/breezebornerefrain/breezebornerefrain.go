@@ -27,23 +27,35 @@ type Weapon struct {
 
 func (w *Weapon) SetIndex(idx int) { w.Index = idx }
 func (w *Weapon) Init() error {
+	// every holder in the party, in party order
+	var holders []*Weapon
+	for _, ch := range w.core.Player.Chars() {
+		if h, ok := ch.Equip.Weapon.(*Weapon); ok {
+			holders = append(holders, h)
+		}
+	}
+
+	// Shared by all holders, so any holder with the status grants the buff.
 	// TODO: how does this work with multiple holders that are different refine levels?
+	// Unverified: with several, no stacking; the last holder's value applies.
 	for _, ch := range w.core.Player.Chars() {
 		ch.AddReactBonusMod(character.ReactBonusMod{
 			Base: modifier.NewBase(buffKey, -1),
 			Amount: func(ai info.AttackInfo) float64 {
-				if !w.char.StatusIsActive(statusKey) {
-					return 0
-				}
 				switch ai.AttackTag {
 				case
 					attacks.AttackTagDirectStellarConduct,
 					attacks.AttackTagDirectStellarSwirl,
 					attacks.AttackTagReactionStellarSwirl:
-					return w.stellarBuff
 				default:
 					return 0
 				}
+				for i := len(holders) - 1; i >= 0; i-- {
+					if holders[i].char.StatusIsActive(statusKey) {
+						return holders[i].stellarBuff
+					}
+				}
+				return 0
 			},
 		})
 	}
