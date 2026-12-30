@@ -230,6 +230,9 @@ func (c *char) skillInit() {
 		if _, ok := args[0].(*enemy.Enemy); !ok {
 			return
 		}
+		if c.Core.Player.GetMoonsignLevel() < 2 {
+			return
+		}
 		if !c.StatusIsActive(skillKey) {
 			return
 		}
