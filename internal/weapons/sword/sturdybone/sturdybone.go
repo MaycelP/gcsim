@@ -6,7 +6,6 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core"
 	"github.com/genshinsim/gcsim/pkg/core/action"
 	"github.com/genshinsim/gcsim/pkg/core/attacks"
-	"github.com/genshinsim/gcsim/pkg/core/attributes"
 	"github.com/genshinsim/gcsim/pkg/core/event"
 	"github.com/genshinsim/gcsim/pkg/core/glog"
 	"github.com/genshinsim/gcsim/pkg/core/info"
@@ -32,10 +31,13 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 	r := p.Refine
 
 	c.Player.AddStamPercentMod(buffKey, -1, func(a action.Action) (float64, bool) {
-		return -0.15, false
+		if a == action.ActionDash {
+			return -0.15, false
+		}
+		return 0, false
 	})
 
-	naDmg := 0.12 + 0.4*float64(r)
+	naDmg := 0.12 + 0.04*float64(r)
 	c.Events.Subscribe(event.OnDash, func(args ...any) {
 		if c.Player.Active() != char.Index() {
 			return
@@ -62,7 +64,7 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 			return
 		}
 
-		dmgAdded := char.Stat(attributes.ATK) * naDmg
+		dmgAdded := char.TotalAtk() * naDmg
 		atk.Info.FlatDmg += dmgAdded
 
 		char.SetTag(buffKey, char.Tag(buffKey)-1)
