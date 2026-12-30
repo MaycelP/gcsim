@@ -134,6 +134,9 @@ func (c *char) c6cb(a info.AttackCB) {
 }
 
 func (c *char) c6HexereiMod() {
+	if c.Base.Cons < 6 {
+		return
+	}
 	if !c.IsHexerei {
 		return
 	}

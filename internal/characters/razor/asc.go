@@ -48,6 +48,11 @@ func (c *char) a4() {
 }
 
 func (c *char) thunderFallCB() {
+	// the Wolf Within must be active
+	if !c.StatusIsActive(burstBuffKey) {
+		return
+	}
+
 	if !c.IsHexerei {
 		return
 	}

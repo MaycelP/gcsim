@@ -45,7 +45,7 @@ func (c *char) Attack(p map[string]int) (action.Info, error) {
 		Element:            attributes.Physical,
 		Durability:         25,
 		HitlagFactor:       attackHitlagFactor[c.NormalCounter],
-		HitlagHaltFrames:   attackHitlagHaltFrame[c.NormalCounter],
+		HitlagHaltFrames:   attackHitlagHaltFrame[c.NormalCounter] * 60,
 		CanBeDefenseHalted: true,
 	}
 	ap := combat.NewCircleHitOnTarget(
