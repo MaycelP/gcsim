@@ -1,0 +1,140 @@
+use: pipeline
+kind: character
+name: valeriy
+
+override:
+  icd_group:
+    ValeriyBurst:
+      name: Avatar_Valeriy_Burst
+
+combat:
+  icd_tags:
+    - ValeriyBurst
+  icd_groups:
+    - ValeriyBurst
+
+talents:
+  - attack:
+      - attack(1-Hit DMG)
+      - attack(2-Hit DMG)
+      - attack(3-Hit DMG)
+  - charge: attack(Charged Attack DMG)
+  - mortar: "attack(Direct-Fire Mortar: Point-Blank Bombardment DMG)"
+  - odElectro: attack(Electro DMG Bonus)
+  - odSC: attack(Stellar-Conduct DMG Bonus)
+  - collision: attack(Plunge DMG)
+  - lowPlunge: attack(Low/High Plunge DMG)
+  - highPlunge: attack(Low/High Plunge DMG|1)
+
+  - skill: skill(Skill DMG)
+  - shieldPct: skill(Shield DMG Absorption)
+  - shieldFlat: skill(Shield DMG Absorption|1)
+
+  - burst: burst(Skill DMG)
+  - shell: burst(Thunderburst Shell DMG)
+
+docs:
+  fields:
+    .valeriy.momentum: Current Impact Momentum.
+    .valeriy.directive: Offensive Directive stacks left (0 once expired).
+  issues:
+    - "Where Offensive Directive's bonus enters Stellar-Conduct reaction DMG is not known. It is added as flat damage after the multiplier, the Polestar Field stacks and the EM bonus. If the game scales it like base damage, his support value in Radiance is higher."
+    - "In Radiance, Offensive Directive counts every Electro direct Stellar-Conduct hit by the active character, as in the ability data. The text names Normal, Charged, Plunging, Skill and Burst attacks."
+    - "Out of Radiance, a direct Lunar-Charged hit never consumes an Offensive Directive stack. Whether the game counts it is not known."
+    - "Out of Radiance, while Valeriy is on field, his own Thunderburst Shells and a later Mortar also consume Offensive Directive stacks (ability data)."
+    - "Frames are not counted. Normal Attack and the plain Charged Attack are borrowed from Kuki Shinobu, plunges from Kaeya. Skill, Burst and Direct-Fire Mortar are estimates from the ability data and footage."
+    - "Hitlag is not implemented."
+    - "Hitboxes are estimates, except the plunges (borrowed from Kaeya) and the Thunderburst Shells (ability data)."
+    - "The Burst's funnel is assumed to stand at the player. A strike picks one random enemy: if it is not marked, the shell hits it and marks it for 0.9s; if it is, the shell lands at a random point 2-10m from the funnel."
+    - "The first Thunderburst Shell hits 75f after the Burst's hit, with no travel time (estimate). In the one take of footage counted, it landed about 1.3s later."
+    - "The last volley's strikes can land up to about 0.8s after the funnel's 12.5s. Whether the game still fires them is not known."
+    - "A1 gives 5 Impact Momentum per enemy hit, and C1's extra Energy is proportional, not in whole steps of 10 (ability data; the text is less precise)."
+    - "C6's +100% DMG is applied as a multiplier on the talent value."
+    - "C1's first-Skill bonus applies to the first Skill of the sim (gcsim starts in combat)."
+
+abilities:
+  - name: attack
+    note: Within 0.8s after the Skill or Burst animation, with at least 40 Impact Momentum and 18 Stamina, a Normal Attack becomes Direct-Fire Mortar and spends the Charged Attack's Stamina.
+    hitbox:
+      - name: N1
+        shape: Circle
+        center: Player
+        offset: [0, 1]
+        radius: 2
+
+      - name: N2
+        shape: Circle
+        center: Player
+        offset: [0, 1]
+        radius: 2
+
+      - name: N3
+        shape: Circle
+        center: Player
+        offset: [0, 1]
+        radius: 2
+
+  - name: charge
+    note: With at least 40 Impact Momentum, the Charged Attack is Direct-Fire Mortar, which consumes all Impact Momentum and needs no Normal Attack before it.
+    hitbox:
+      - name: CA
+        shape: Circle
+        center: Player
+        radius: 2.9
+
+      - name: Direct-Fire Mortar
+        shape: Circle
+        center: Player
+        offset: [0, 1]
+        radius: 4
+
+  - name: plunge
+    hitbox:
+      - name: Plunge
+        shape: Circle
+        center: Player
+        offset: [0, 1]
+        radius: 1
+
+      - name: Low_Plunge
+        shape: Circle
+        center: Player
+        offset: [0, 1]
+        radius: 3
+
+      - name: High_Plunge
+        shape: Circle
+        center: Player
+        offset: [0, 1]
+        radius: 5
+
+  - name: low_plunge
+    note: Previous action must be a jump buffed via Xianyun's burst or a Stellar Swirl. Unlike other characters' plunges so far, a Stellar Swirl jump is accepted (the character template allows only plunges from it).
+    params:
+      collision: 0 for no collision dmg (default), 1 for collision dmg.
+
+  - name: high_plunge
+    note: Previous action must be a jump buffed via Xianyun's burst or a Stellar Swirl. Unlike other characters' plunges so far, a Stellar Swirl jump is accepted (the character template allows only plunges from it).
+    params:
+      collision: 0 for no collision dmg (default), 1 for collision dmg.
+
+  - name: skill
+    hitbox:
+      - name: E
+        shape: Circle
+        center: Player
+        offset: [0, 1.5]
+        radius: 3.5
+
+  - name: burst
+    hitbox:
+      - name: Q
+        shape: Circle
+        center: Player
+        radius: 6.5
+
+      - name: Thunderburst Shell
+        note: Each strike picks one random enemy within 10m of the player. If that enemy has no mark, it is marked for 0.9s and the shell lands on it; if it is already marked, it lands on a random point 2-10m from the player, even if other enemies are unmarked (the mark is not renewed). Then it is scattered by up to 1.2m.
+        shape: Circle
+        center: GlobalValue
+        radius: 3

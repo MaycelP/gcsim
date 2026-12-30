@@ -87,6 +87,7 @@ const (
 	ICDTagTravelerHoldDMG
 	ICDTagTravelerScorchingThreshold
 	ICDTagTravelerWakeOfEarth
+	ICDTagValeriyBurst
 	ICDTagVaresaCombatCycle
 	ICDTagVarkaExtraAttackElem
 	ICDTagVarkaExtraAttackWind

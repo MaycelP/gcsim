@@ -5214,6 +5214,56 @@
       "invalid": false
     }
   ],
+  "valeriy": [
+    {
+      "ability": "attack",
+      "note": "Within 0.8s after the Skill or Burst animation, with at least 40 Impact Momentum and 18 Stamina, a Normal Attack becomes Direct-Fire Mortar and spends the Charged Attack's Stamina.",
+      "invalid": false
+    },
+    {
+      "ability": "aim",
+      "invalid": true
+    },
+    {
+      "ability": "charge",
+      "note": "With at least 40 Impact Momentum, the Charged Attack is Direct-Fire Mortar, which consumes all Impact Momentum and needs no Normal Attack before it.",
+      "invalid": false
+    },
+    {
+      "ability": "low_plunge",
+      "note": "Previous action must be a jump buffed via Xianyun's burst or a Stellar Swirl. Unlike other characters' plunges so far, a Stellar Swirl jump is accepted (the character template allows only plunges from it).",
+      "invalid": false
+    },
+    {
+      "ability": "high_plunge",
+      "note": "Previous action must be a jump buffed via Xianyun's burst or a Stellar Swirl. Unlike other characters' plunges so far, a Stellar Swirl jump is accepted (the character template allows only plunges from it).",
+      "invalid": false
+    },
+    {
+      "ability": "skill",
+      "invalid": false
+    },
+    {
+      "ability": "burst",
+      "invalid": false
+    },
+    {
+      "ability": "dash",
+      "invalid": false
+    },
+    {
+      "ability": "jump",
+      "invalid": false
+    },
+    {
+      "ability": "walk",
+      "invalid": false
+    },
+    {
+      "ability": "swap",
+      "invalid": false
+    }
+  ],
   "varesa": [
     {
       "ability": "attack",

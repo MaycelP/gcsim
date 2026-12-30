@@ -267,6 +267,16 @@
       "desc": "Number of Void Rifts on the field."
     }
   ],
+  "valeriy": [
+    {
+      "field": ".valeriy.directive",
+      "desc": "Offensive Directive stacks left (0 once expired)."
+    },
+    {
+      "field": ".valeriy.momentum",
+      "desc": "Current Impact Momentum."
+    }
+  ],
   "vodyanitsa": [
     {
       "field": ".vodyanitsa.chorus",

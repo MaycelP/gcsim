@@ -23,6 +23,21 @@
   "mualani": [
     "Doing Mualani E-> Shark Bite -> Swap will trigger 2 or 3 yelan/xq waves. In game it only does 1. Do Mualani E -> Shark Bite -> Walk -> Swap to workaround this issue."
   ],
+  "valeriy": [
+    "Where Offensive Directive's bonus enters Stellar-Conduct reaction DMG is not known. It is added as flat damage after the multiplier, the Polestar Field stacks and the EM bonus. If the game scales it like base damage, his support value in Radiance is higher.",
+    "In Radiance, Offensive Directive counts every Electro direct Stellar-Conduct hit by the active character, as in the ability data. The text names Normal, Charged, Plunging, Skill and Burst attacks.",
+    "Out of Radiance, a direct Lunar-Charged hit never consumes an Offensive Directive stack. Whether the game counts it is not known.",
+    "Out of Radiance, while Valeriy is on field, his own Thunderburst Shells and a later Mortar also consume Offensive Directive stacks (ability data).",
+    "Frames are not counted. Normal Attack and the plain Charged Attack are borrowed from Kuki Shinobu, plunges from Kaeya. Skill, Burst and Direct-Fire Mortar are estimates from the ability data and footage.",
+    "Hitlag is not implemented.",
+    "Hitboxes are estimates, except the plunges (borrowed from Kaeya) and the Thunderburst Shells (ability data).",
+    "The Burst's funnel is assumed to stand at the player. A strike picks one random enemy: if it is not marked, the shell hits it and marks it for 0.9s; if it is, the shell lands at a random point 2-10m from the funnel.",
+    "The first Thunderburst Shell hits 75f after the Burst's hit, with no travel time (estimate). In the one take of footage counted, it landed about 1.3s later.",
+    "The last volley's strikes can land up to about 0.8s after the funnel's 12.5s. Whether the game still fires them is not known.",
+    "A1 gives 5 Impact Momentum per enemy hit, and C1's extra Energy is proportional, not in whole steps of 10 (ability data; the text is less precise).",
+    "C6's +100% DMG is applied as a multiplier on the talent value.",
+    "C1's first-Skill bonus applies to the first Skill of the sim (gcsim starts in combat)."
+  ],
   "xianyun": [
     "Not all characters can plunge after a Adeptal Assistance boosted jump"
   ]

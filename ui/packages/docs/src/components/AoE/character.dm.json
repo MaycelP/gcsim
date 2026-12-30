@@ -12781,6 +12781,94 @@
       "radius": 1
     }
   ],
+  "valeriy": [
+    {
+      "ability": "attack",
+      "name": "N1",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 1,
+      "radius": 2
+    },
+    {
+      "ability": "attack",
+      "name": "N2",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 1,
+      "radius": 2
+    },
+    {
+      "ability": "attack",
+      "name": "N3",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 1,
+      "radius": 2
+    },
+    {
+      "ability": "charge",
+      "name": "CA",
+      "shape": "Circle",
+      "center": "Player",
+      "radius": 2.9
+    },
+    {
+      "ability": "charge",
+      "name": "Direct-Fire Mortar",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 1,
+      "radius": 4
+    },
+    {
+      "ability": "plunge",
+      "name": "Plunge",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 1,
+      "radius": 1
+    },
+    {
+      "ability": "plunge",
+      "name": "Low_Plunge",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 1,
+      "radius": 3
+    },
+    {
+      "ability": "plunge",
+      "name": "High_Plunge",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 1,
+      "radius": 5
+    },
+    {
+      "ability": "skill",
+      "name": "E",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 1.5,
+      "radius": 3.5
+    },
+    {
+      "ability": "burst",
+      "name": "Q",
+      "shape": "Circle",
+      "center": "Player",
+      "radius": 6.5
+    },
+    {
+      "ability": "burst",
+      "name": "Thunderburst Shell",
+      "note": "Each strike picks one random enemy within 10m of the player. If that enemy has no mark, it is marked for 0.9s and the shell lands on it; if it is already marked, it lands on a random point 2-10m from the player, even if other enemies are unmarked (the mark is not renewed). Then it is scattered by up to 1.2m.",
+      "shape": "Circle",
+      "center": "GlobalValue",
+      "radius": 3
+    }
+  ],
   "varesa": [
     {
       "ability": "attack",
