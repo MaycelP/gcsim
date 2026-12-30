@@ -26,6 +26,7 @@ const (
 	c6LCKey      = c6Key + "-lc"
 	c6LBKey      = c6Key + "-lb"
 	c6LCrKey     = c6Key + "-lcr"
+	c6HydroKey   = c6Key + "-hydro"
 )
 
 func (c *char) consElevationInit() {
@@ -62,6 +63,9 @@ func (c *char) c1OnSkill() {
 
 func (c *char) c1OnGravityTick(maxReaction lunarReaction) {
 	if c.Base.Cons < 1 {
+		return
+	}
+	if c.Core.Player.GetMoonsignLevel() < 2 {
 		return
 	}
 	switch maxReaction {
@@ -243,16 +247,14 @@ func (c *char) c6Init() {
 			char.AddAttackMod(character.AttackMod{
 				Base: modifier.NewBaseWithHitlag(c6LCKey, 8*60),
 				Amount: func(atk *info.AttackEvent, _ info.Target) []float64 {
-					switch atk.Info.Element {
-					case attributes.Electro:
-					case attributes.Hydro:
-					default:
+					if atk.Info.Element != attributes.Electro {
 						return nil
 					}
 					return c.c6Buff
 				},
 			})
 		}
+		c.c6AddHydroMod()
 	}, c6LCKey)
 	c.Core.Events.Subscribe(event.OnLunarBloom, func(args ...any) {
 		if _, ok := args[0].(*enemy.Enemy); !ok {
@@ -267,16 +269,14 @@ func (c *char) c6Init() {
 			char.AddAttackMod(character.AttackMod{
 				Base: modifier.NewBaseWithHitlag(c6LBKey, 8*60),
 				Amount: func(atk *info.AttackEvent, _ info.Target) []float64 {
-					switch atk.Info.Element {
-					case attributes.Dendro:
-					case attributes.Hydro:
-					default:
+					if atk.Info.Element != attributes.Dendro {
 						return nil
 					}
 					return c.c6Buff
 				},
 			})
 		}
+		c.c6AddHydroMod()
 	}, c6LBKey)
 
 	c.Core.Events.Subscribe(event.OnLunarCrystallize, func(args ...any) {
@@ -292,15 +292,28 @@ func (c *char) c6Init() {
 			char.AddAttackMod(character.AttackMod{
 				Base: modifier.NewBaseWithHitlag(c6LCrKey, 8*60),
 				Amount: func(atk *info.AttackEvent, _ info.Target) []float64 {
-					switch atk.Info.Element {
-					case attributes.Geo:
-					case attributes.Hydro:
-					default:
+					if atk.Info.Element != attributes.Geo {
 						return nil
 					}
 					return c.c6Buff
 				},
 			})
 		}
+		c.c6AddHydroMod()
 	}, c6LCrKey)
+}
+
+// The Hydro CRIT DMG bonus is shared by all three Lunar reactions: it does not stack.
+func (c *char) c6AddHydroMod() {
+	for _, char := range c.Core.Player.Chars() {
+		char.AddAttackMod(character.AttackMod{
+			Base: modifier.NewBaseWithHitlag(c6HydroKey, 8*60),
+			Amount: func(atk *info.AttackEvent, _ info.Target) []float64 {
+				if atk.Info.Element != attributes.Hydro {
+					return nil
+				}
+				return c.c6Buff
+			},
+		})
+	}
 }
