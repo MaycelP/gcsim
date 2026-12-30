@@ -12,7 +12,7 @@ func (c *char) a1(cd int) int {
 //
 // - CD is reduced by 50%.
 func (c *char) a4CD(cd int) int {
-	if c.Base.Ascension < 4 || !c.StatModIsActive(burstFieldKey) {
+	if c.Base.Ascension < 4 || !c.StatusIsActive(burstAreaKey) {
 		return cd
 	}
 	return int(float64(cd) * 0.5)
@@ -22,5 +22,5 @@ func (c *char) a4CD(cd int) int {
 //
 // - Bennett will not be launched by the effects of Charge Level 2.
 func (c *char) a4NoLaunch() bool {
-	return c.Base.Ascension >= 4 && c.StatModIsActive(burstFieldKey)
+	return c.Base.Ascension >= 4 && c.StatusIsActive(burstAreaKey)
 }

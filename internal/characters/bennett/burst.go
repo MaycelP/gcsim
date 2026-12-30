@@ -20,6 +20,7 @@ const (
 	burstBuffDuration = 126
 	burstKey          = "bennettburst"
 	burstFieldKey     = "bennett-field"
+	burstAreaKey      = "bennett-field-area"
 )
 
 func init() {
@@ -105,9 +106,13 @@ func (c *char) applyBennettField(stats [attributes.EndStatType]float64, firstTic
 		}
 		p.ApplySelfInfusion(attributes.Pyro, 25, burstBuffDuration)
 
+		// the player is inside the field on this tick, whatever the active character's HP;
+		// lasts as long as the field's other effects do
+		c.AddStatus(burstAreaKey, burstBuffDuration, true)
+
 		active := c.Core.Player.ActiveChar()
-		// heal if not first tick and under 70%
-		if !firstTick && active.CurrentHPRatio() < 0.7 {
+		// heal if not first tick and at or under 70%
+		if !firstTick && active.CurrentHPRatio() <= 0.7 {
 			c.Core.Player.Heal(info.HealInfo{
 				Caller:  c.Index(),
 				Target:  active.Index(),
