@@ -41,14 +41,16 @@ func (c *char) c2() {
 	m := make([]float64, attributes.EndStatType)
 	m[attributes.ATKP] = 0.2
 	c.Core.Events.Subscribe(event.OnHeal, func(args ...any) {
-		hi := args[0].(*info.HealInfo)
+		// target is the character that received this heal; party-wide heals
+		// have hi.Target == -1 and emit once per character
+		target := args[1].(int)
 		overheal := args[3].(float64)
 
 		if overheal <= 0 {
 			return
 		}
 
-		if hi.Target != c.Index() {
+		if target != c.Index() {
 			return
 		}
 

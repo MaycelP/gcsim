@@ -50,16 +50,13 @@ func (c *char) a4() {
 		return
 	}
 
-	mHeal := make([]float64, attributes.EndStatType)
-	mHeal[attributes.Heal] = 0.2
-	c.AddStatMod(character.StatMod{
-		Base:         modifier.NewBase("gaming-a4-heal-bonus", -1),
-		AffectedStat: attributes.Heal,
-		Amount: func() []float64 {
+	c.AddHealBonusMod(character.HealBonusMod{
+		Base: modifier.NewBase("gaming-a4-heal-bonus", -1),
+		Amount: func() float64 {
 			if c.CurrentHPRatio() >= 0.5 {
-				return nil
+				return 0
 			}
-			return mHeal
+			return 0.2
 		},
 	})
 
