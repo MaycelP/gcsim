@@ -210,9 +210,12 @@ func (e *Enemy) calcDirectReaction(atk *info.AttackEvent, evt glog.Event, grpMul
 	case attacks.AttackTagDirectLunarCrystallize:
 		mult = 1.6
 	case attacks.AttackTagDirectStellarConduct:
+		// the polestar field only raises the base coefficient while its 4s buff is active
 		char := e.Core.Player.Chars()[atk.Info.ActorIndex]
-		stacks := char.Tags[reactable.PolestarFieldStacksKey]
-		mult = reactable.StellarconductMult[stacks]
+		if char.StatusIsActive(reactable.PolestarFieldKey) {
+			stacks := char.Tags[reactable.PolestarFieldStacksKey]
+			mult = reactable.StellarconductMult[stacks]
+		}
 	}
 	damage *= mult
 
