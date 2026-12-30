@@ -136,6 +136,9 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 }
 
 func (c *char) applyDreamDrifterEffect() {
+	// the enhancement only applies "during that same state"
+	c.DeleteStatus(dreamDrifterBuffKey)
+	c.dreamDrifterSrc = c.Core.F
 	c.AddStatus(dreamDrifterStateKey, dreamDrifterBaseDuration, true)
 
 	c.startCloudAttacks()

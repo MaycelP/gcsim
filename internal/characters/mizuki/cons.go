@@ -88,6 +88,11 @@ func (c *char) c1() {
 		// Cancel the effect
 		e.DeleteStatus(c1Key)
 
+		// the additional attack is part of the upgraded C1
+		if !c.revelation {
+			return
+		}
+
 		if c.isRadianceSSw() {
 			c.c1StellarHit(e)
 		} else {
@@ -416,8 +421,8 @@ func (c *char) c6RevelationUpdate() {
 	excessEM := c.NonExtraStat(attributes.EM) - 500
 	excessEM = max(excessEM, 0)
 
-	c.c6revelationBuff[attributes.CD] = max(excessEM*0.0016, 0.8)
-	c.c6revelationBuff[attributes.CR] = max(excessEM*0.0004, 0.2)
+	c.c6revelationBuff[attributes.CD] = min(excessEM*0.0016, 0.8)
+	c.c6revelationBuff[attributes.CR] = min(excessEM*0.0004, 0.2)
 
 	c.QueueCharTask(func() {
 		c.c6RevelationUpdate()

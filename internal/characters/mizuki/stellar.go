@@ -72,6 +72,11 @@ func (c *char) revelationInit() {
 			return
 		}
 
+		// the Swirl has to be triggered while in the Dreamdrifter state
+		if !c.StatusIsActive(dreamDrifterStateKey) {
+			return
+		}
+
 		if c.StatusIsActive(dreamDrifterBuffICDKey) {
 			return
 		}
@@ -81,7 +86,12 @@ func (c *char) revelationInit() {
 		}
 
 		c.AddStatus(dreamDrifterBuffICDKey, 2.5*60, true)
+		src := c.dreamDrifterSrc
 		c.QueueCharTask(func() {
+			// the enhancement does not reach a later Dreamdrifter state
+			if c.dreamDrifterSrc != src {
+				return
+			}
 			c.AddStatus(dreamDrifterBuffKey, -1, false)
 			c.Core.Log.NewEvent("Dream Drifter state enhanced", glog.LogCharacterEvent, c.Index())
 		}, 0.25*60)

@@ -12,6 +12,7 @@ type char struct {
 	*tmpl.Character
 	particleGenerationsRemaining    int
 	dreamDrifterExtensionsRemaining int
+	dreamDrifterSrc                 int
 	cloudAttack                     info.AttackInfo
 	cloudSnap                       info.Snapshot
 	cloudSrc                        int
