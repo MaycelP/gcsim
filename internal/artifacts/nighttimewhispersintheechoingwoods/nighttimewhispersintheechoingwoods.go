@@ -86,17 +86,19 @@ func (s *Set) OnCharacterSwap() func(args ...any) {
 		prev := args[0].(int)
 		active := args[1].(int)
 		shd := s.core.Player.Shields.Get(shield.Crystallize)
-		moondriftExpiry := s.core.F + s.core.Status.Duration("nighttimewhispers-4pc-moondrift")
-		if shd == nil {
-			return
-		}
 		switch s.char.Index() {
 		case active:
+			// moondrifts need no crystallize shield, so restart the ticker on any swap in
 			s.tickerSrcF = s.core.F
 			s.moondriftTicker(s.tickerSrcF)
-			s.lastF = max(shd.Expiry(), moondriftExpiry)
+			if shd != nil {
+				moondriftExpiry := s.core.F + s.core.Status.Duration("nighttimewhispers-4pc-moondrift")
+				s.lastF = max(shd.Expiry(), moondriftExpiry)
+			}
 		case prev:
-			s.lastF = s.core.F + 60
+			if shd != nil {
+				s.lastF = s.core.F + 60
+			}
 		}
 	}
 }
@@ -107,8 +109,6 @@ func (s *Set) OnSkill() func(args ...any) {
 		if s.core.Player.Active() != s.char.Index() {
 			return
 		}
-		s.tickerSrcF = s.core.F
-		s.moondriftTicker(s.tickerSrcF)
 		s.char.AddStatMod(character.StatMod{
 			Base:         modifier.NewBaseWithHitlag("nighttimewhispers-4pc", 10*60),
 			AffectedStat: attributes.GeoP,
@@ -121,6 +121,9 @@ func (s *Set) OnSkill() func(args ...any) {
 				return m
 			},
 		})
+		// after the buff is added: the ticker stops when the buff is inactive
+		s.tickerSrcF = s.core.F
+		s.moondriftTicker(s.tickerSrcF)
 	}
 }
 
@@ -145,10 +148,19 @@ func (s *Set) moondriftTicker(src int) {
 	}
 	if moondriftNearby {
 		s.core.Status.Add("nighttimewhispers-4pc-moondrift", 60*2)
-		s.lastF = s.core.F + 60*2
+		s.lastF = s.withShield(s.core.F + 60*2)
 	} else if s.core.Status.Duration("nighttimewhispers-4pc-moondrift") > 0 {
 		s.core.Status.Add("nighttimewhispers-4pc-moondrift", 60)
-		s.lastF = s.core.F + 60
+		s.lastF = s.withShield(s.core.F + 60)
 	}
 	s.core.Tasks.Add(func() { s.moondriftTicker(src) }, 60*2)
+}
+
+// withShield keeps the bonus up for as long as a crystallize shield is,
+// so the moondrift check never cuts the shield's part short
+func (s *Set) withShield(f int) int {
+	if shd := s.core.Player.Shields.Get(shield.Crystallize); shd != nil {
+		return max(f, shd.Expiry())
+	}
+	return f
 }
