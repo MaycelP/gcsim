@@ -86,6 +86,9 @@ func NewSet(c *core.Core, char *character.CharWrapper, count int, param map[stri
 
 	c.Events.Subscribe(event.OnPlayerHPDrain, func(args ...any) {
 		di := args[0].(*info.DrainInfo)
+		if di.ActorIndex != char.Index() {
+			return
+		}
 		if di.Amount <= 0 {
 			return
 		}
@@ -102,12 +105,12 @@ func NewSet(c *core.Core, char *character.CharWrapper, count int, param map[stri
 		char.AddStatus(icdKey, icd, true)
 		s.updateBuff()
 		c.Log.NewEvent("Vermillion stack gained", glog.LogArtifactEvent, char.Index()).Write("stacks", s.stacks)
-	}, "Stack-on-hurt")
+	}, fmt.Sprintf("verm-4pc-hurt-%v", char.Base.Key.String()))
 
 	c.Events.Subscribe(event.OnCharacterSwap, func(args ...any) {
 		char.DeleteStatMod(verm4pckey)
 		s.stacks = 0 // resets stacks to 0 when the character swaps
-	}, "char-exit")
+	}, fmt.Sprintf("verm-4pc-exit-%v", char.Base.Key.String()))
 
 	return &s, nil
 }
