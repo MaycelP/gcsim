@@ -123,7 +123,9 @@ func (c *char) activeGeoSampler(src int) func() {
 				return
 			}
 			if c.StatusIsActive(activeSamplerKey) {
-				// move to activeSamplers
+				// activeSamplers applies the geo shred for now; keep checking in case the blessing
+				// outlasts the activation
+				c.QueueCharTask(c.activeGeoSampler(src), samplerInterval)
 				return
 			}
 		}
