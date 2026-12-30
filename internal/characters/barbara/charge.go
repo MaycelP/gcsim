@@ -64,9 +64,8 @@ func (c *char) ChargeAttack(p map[string]int) (action.Info, error) {
 			if a.Target.Type() != info.TargettableEnemy {
 				return
 			}
-			// check for healing
-			if c.Core.Status.Duration(barbSkillKey) > 0 && energyCount < 5 {
-				// regen energy
+			// 1 energy per opponent hit, max 5 per Charged Attack; no Melody Loop needed
+			if energyCount < 5 {
 				c.AddEnergy("barbara-c4", 1)
 				energyCount++
 			}
