@@ -1,0 +1,164 @@
+use: pipeline
+kind: character
+name: mitya
+
+talents:
+  - attack:
+      - attack(1-Hit DMG)
+      - attack(2-Hit DMG)
+      - attack(3-Hit DMG)
+  - charge: attack(Charged Attack DMG)
+  - collision: attack(Plunge DMG)
+  - lowPlunge: attack(Low/High Plunge DMG)
+  - highPlunge: attack(Low/High Plunge DMG|1)
+  - gd: attack(Gradient Detonation DMG)
+  - gdSC: attack(Gradient Detonation Stellar-Conduct DMG)
+
+  - skillTap: skill(Tap Skill DMG)
+  - skillHold: skill(Hold Skill DMG)
+  - coreHit: skill(Steady State Core DMG)
+  - coreConsume: skill(Steady State Core Gradient Beacon Consumption DMG)
+  - coreDet: skill(Steady State Core Detonation DMG)
+
+  - burstAtk: burst(Skill DMG)
+  - burstEM: burst(Skill DMG|1)
+
+docs:
+  fields:
+    .mitya.beacons: Gradient Beacons Mitya holds.
+    .mitya.core: "Detection Core state: 0 none, 1 Steady State, 2 Overloaded."
+  issues:
+    - "No complete frame count exists. Normal Attacks, the plain Charged Attack and plunges are borrowed from Yae Miko; the hold Skill from Lauma's hold Skill."
+    - "Estimated frames: the Detection Core's state change and, from the ability data, the tap Skill's cancels, Gradient Detonation's first hit and the Burst's cancels."
+    - "Counted on footage: the tap Skill's hit (beta-test footage), the Burst's hit (one cast), the times of Gradient Detonation's Beacons, and the last Beacon to the next Skill, Burst or swap (14f, assumed for the other actions)."
+    - "Hit radii are estimates, except the Beacon field's radius of 30 (ability data)."
+    - "No hitlag on any of Mitya's hits (not taken from data). The Xingqiu/Yelan N0 delay is not set."
+    - "Gradient Detonation's length is fixed at the press by the Beacons held then. In game, a Beacon created during the hold is consumed by the same hold; here it is left for the next Charged Attack."
+    - "A direct Stellar-Conduct hit by any party member, Mitya's Beacon hits included, starts or refreshes the Beacon window (ability data, not confirmed). So a Steady State Core at the Beacon cap keeps its own window open until it ends."
+    - "C6's 34% refund is rolled on every Beacon use while the Core is Overloaded, including a replaced Steady Core's detonation (ability data). The text could be read as excluding the detonation."
+    - "C4 counts consumed Beacons over the whole fight, not per Core (ability data), so its hit can land after the Core has ended."
+    - "The Beacon field uses the Starlight Prism's Polestar Field rules unchanged. Its stacks are released at different times in the released game; the correct start of the 4s clock is not known."
+    - "Stacks stored after a Beacon field expires carry into the next field."
+    - "Mitya's Base Stellar-Conduct DMG bonus is assumed to add to Odette's and Sandrone's."
+    - "A4 is read as CRIT Rate, as the text says; the ability data uses a property new to Mitya."
+    - "The Beacon field does not follow the active character; it stays where it was created."
+    - "The Detection Core does not follow opponents; its hits land on the primary target."
+
+abilities:
+  - name: attack
+    params:
+      travel: Projectile travel time. Default 10 frames.
+    hitbox:
+      - name: N1
+        shape: Box
+        center: PrimaryTarget
+        box: [2, 8]
+
+      - name: N2
+        shape: Box
+        center: PrimaryTarget
+        box: [2, 8]
+
+      - name: N3
+        shape: Box
+        center: PrimaryTarget
+        box: [2, 8]
+
+  - name: charge
+    note: Becomes Gradient Detonation (no Stamina) while Mitya's Overloaded Detection Core is out and he has at least 1 Gradient Beacon. The hold consumes the Beacons he holds at the press.
+    params:
+      beacons: "Gradient Detonation only: the most Beacons to consume before letting go. Default: all Beacons held at the press."
+    hitbox:
+      - name: CA
+        shape: Circle
+        center: PrimaryTarget
+        radius: 3
+
+      - name: Gradient Detonation
+        shape: Circle
+        center: PrimaryTarget
+        radius: 5
+
+      - name: Gradient Detonation Beacon
+        shape: Circle
+        center: PrimaryTarget
+        radius: 5
+
+  - name: plunge
+    hitbox:
+      - name: Plunge
+        shape: Circle
+        center: Player
+        radius: 1.5
+
+      - name: Low_Plunge
+        shape: Circle
+        center: Player
+        radius: 3
+
+      - name: High_Plunge
+        shape: Circle
+        center: Player
+        radius: 3.5
+
+  - name: low_plunge
+    note: Previous action must be a jump buffed via Xianyun's burst for example.
+    params:
+      collision: 0 for no collision dmg (default), 1 for collision dmg.
+
+  - name: high_plunge
+    note: Previous action must be a jump buffed via Xianyun's burst for example.
+    params:
+      collision: 0 for no collision dmg (default), 1 for collision dmg.
+
+  - name: skill
+    note: Using the Skill again within 6s of the Detection Core's creation changes the Core's state (once every 1.5s) instead.
+    params:
+      hold: 0 for Tap (Steady State Core, default), 1 for Hold (Overloaded Core).
+    hitbox:
+      - name: E-Tap
+        shape: Circle
+        center: PrimaryTarget
+        radius: 5.5
+
+      - name: E-Hold
+        shape: Circle
+        center: PrimaryTarget
+        radius: 5.5
+
+      - name: Steady State Core
+        shape: Circle
+        center: PrimaryTarget
+        radius: 5
+
+      - name: Steady State Core Beacon Consumption
+        shape: Circle
+        center: PrimaryTarget
+        radius: 5
+
+      - name: Steady State Core Detonation
+        shape: Circle
+        center: PrimaryTarget
+        radius: 5
+
+  - name: burst
+    hitbox:
+      - name: Q
+        shape: Circle
+        center: PrimaryTarget
+        radius: 6.5
+
+  - name: asc
+    hitbox:
+      - name: Beacon Polestar Field
+        note: "From the passive Stellar Jubilee: Top-Secret Protocol (not an ascension passive; listed here because the docs have no tab for other passives). The Polestar Field created by the Gradient Beacons, at the player's position."
+        shape: Circle
+        center: Player
+        radius: 30
+
+  - name: cons
+    hitbox:
+      - name: C4
+        shape: Circle
+        center: PrimaryTarget
+        radius: 5

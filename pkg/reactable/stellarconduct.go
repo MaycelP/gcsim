@@ -11,6 +11,10 @@ var StellarconductMult = []float64{1, 1.45, 1.5, 1.55, 1.6, 1.65, 1.7, 1.75, 1.8
 const (
 	PolestarFieldKey       = "polestar-field"
 	StellarConductShredKey = PolestarFieldKey + "-phys-shred"
+	// NoStarlightPrismKey is set by a character whose kit replaces the Starlight Prism
+	// (Polestar Field) that a Stellar-Conduct reaction creates. The reaction still emits
+	// OnStellarConduct; the character creates its own field with NewPolestarField.
+	NoStarlightPrismKey = PolestarFieldKey + "-no-prism"
 )
 
 func (r *Reactable) TryStellarConduct(a *info.AttackEvent) bool {
@@ -73,6 +77,9 @@ func (r *Reactable) TryFrozenStellarConduct(a *info.AttackEvent) bool {
 
 func (r *Reactable) queueStellarConduct(a *info.AttackEvent) {
 	r.core.Events.Emit(event.OnStellarConduct, r.self, a)
+	if _, ok := r.core.Flags.Custom[NoStarlightPrismKey]; ok {
+		return
+	}
 	var nearbyPolestarField *PolestarField
 	for _, g := range r.core.Combat.Gadgets() {
 		polestarField, ok := g.(*PolestarField)

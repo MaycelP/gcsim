@@ -3884,6 +3884,56 @@
       "invalid": false
     }
   ],
+  "mitya": [
+    {
+      "ability": "attack",
+      "invalid": false
+    },
+    {
+      "ability": "aim",
+      "invalid": true
+    },
+    {
+      "ability": "charge",
+      "note": "Becomes Gradient Detonation (no Stamina) while Mitya's Overloaded Detection Core is out and he has at least 1 Gradient Beacon. The hold consumes the Beacons he holds at the press.",
+      "invalid": false
+    },
+    {
+      "ability": "low_plunge",
+      "note": "Previous action must be a jump buffed via Xianyun's burst for example.",
+      "invalid": false
+    },
+    {
+      "ability": "high_plunge",
+      "note": "Previous action must be a jump buffed via Xianyun's burst for example.",
+      "invalid": false
+    },
+    {
+      "ability": "skill",
+      "note": "Using the Skill again within 6s of the Detection Core's creation changes the Core's state (once every 1.5s) instead.",
+      "invalid": false
+    },
+    {
+      "ability": "burst",
+      "invalid": false
+    },
+    {
+      "ability": "dash",
+      "invalid": false
+    },
+    {
+      "ability": "jump",
+      "invalid": false
+    },
+    {
+      "ability": "walk",
+      "invalid": false
+    },
+    {
+      "ability": "swap",
+      "invalid": false
+    }
+  ],
   "mona": [
     {
       "ability": "attack",

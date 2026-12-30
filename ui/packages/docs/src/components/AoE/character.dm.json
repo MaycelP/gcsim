@@ -9572,6 +9572,131 @@
       "center": "GlobalValue"
     }
   ],
+  "mitya": [
+    {
+      "ability": "attack",
+      "name": "N1",
+      "shape": "Box",
+      "center": "PrimaryTarget",
+      "box_x": 2,
+      "box_y": 8
+    },
+    {
+      "ability": "attack",
+      "name": "N2",
+      "shape": "Box",
+      "center": "PrimaryTarget",
+      "box_x": 2,
+      "box_y": 8
+    },
+    {
+      "ability": "attack",
+      "name": "N3",
+      "shape": "Box",
+      "center": "PrimaryTarget",
+      "box_x": 2,
+      "box_y": 8
+    },
+    {
+      "ability": "charge",
+      "name": "CA",
+      "shape": "Circle",
+      "center": "PrimaryTarget",
+      "radius": 3
+    },
+    {
+      "ability": "charge",
+      "name": "Gradient Detonation",
+      "shape": "Circle",
+      "center": "PrimaryTarget",
+      "radius": 5
+    },
+    {
+      "ability": "charge",
+      "name": "Gradient Detonation Beacon",
+      "shape": "Circle",
+      "center": "PrimaryTarget",
+      "radius": 5
+    },
+    {
+      "ability": "plunge",
+      "name": "Plunge",
+      "shape": "Circle",
+      "center": "Player",
+      "radius": 1.5
+    },
+    {
+      "ability": "plunge",
+      "name": "Low_Plunge",
+      "shape": "Circle",
+      "center": "Player",
+      "radius": 3
+    },
+    {
+      "ability": "plunge",
+      "name": "High_Plunge",
+      "shape": "Circle",
+      "center": "Player",
+      "radius": 3.5
+    },
+    {
+      "ability": "skill",
+      "name": "E-Tap",
+      "shape": "Circle",
+      "center": "PrimaryTarget",
+      "radius": 5.5
+    },
+    {
+      "ability": "skill",
+      "name": "E-Hold",
+      "shape": "Circle",
+      "center": "PrimaryTarget",
+      "radius": 5.5
+    },
+    {
+      "ability": "skill",
+      "name": "Steady State Core",
+      "shape": "Circle",
+      "center": "PrimaryTarget",
+      "radius": 5
+    },
+    {
+      "ability": "skill",
+      "name": "Steady State Core Beacon Consumption",
+      "shape": "Circle",
+      "center": "PrimaryTarget",
+      "radius": 5
+    },
+    {
+      "ability": "skill",
+      "name": "Steady State Core Detonation",
+      "shape": "Circle",
+      "center": "PrimaryTarget",
+      "radius": 5
+    },
+    {
+      "ability": "burst",
+      "name": "Q",
+      "shape": "Circle",
+      "center": "PrimaryTarget",
+      "radius": 6.5
+    },
+    {
+      "ability": "asc",
+      "name": "Beacon Polestar Field",
+      "note": "From the passive Stellar Jubilee: Top-Secret Protocol (not an ascension passive; listed here because the docs have no tab for other passives). The Polestar Field created by the Gradient Beacons, at the player's position.",
+      "shape": "Circle",
+      "center": "Player",
+      "radius": 30
+    },
+    {
+      "ability": "cons",
+      "name": "C4",
+      "shape": "Circle",
+      "center": "PrimaryTarget",
+      "radius": 5
+    }
+  ],
   "mona": [
     {
       "ability": "attack",

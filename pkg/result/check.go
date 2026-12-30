@@ -10,6 +10,7 @@ import (
 var incompleteCharacters = []keys.Char{
 	keys.InvalidChar,
 	keys.Iansan,
+	keys.Mitya,
 }
 
 func IsCharacterComplete(char keys.Char) bool {

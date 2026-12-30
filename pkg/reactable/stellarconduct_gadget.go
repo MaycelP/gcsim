@@ -1,6 +1,7 @@
 package reactable
 
 import (
+	"github.com/genshinsim/gcsim/pkg/core"
 	"github.com/genshinsim/gcsim/pkg/core/attributes"
 	"github.com/genshinsim/gcsim/pkg/core/combat"
 	"github.com/genshinsim/gcsim/pkg/core/event"
@@ -15,6 +16,7 @@ const (
 	PolestarFieldStacksKey = PolestarFieldKey + "-stacks"
 	sscRecordKey           = PolestarFieldKey + "-recorded"
 	sscFieldDur            = 6 * 60
+	sscFieldRadius         = 15
 	sscStackICDKey         = PolestarFieldKey + "-icd"
 	sscStackICDDur         = 0.1 * 60
 	sscMaxStacks           = 12
@@ -46,16 +48,22 @@ type PolestarField struct {
 }
 
 func (r *Reactable) newPolestarField() *PolestarField {
+	return NewPolestarField(r.core, sscFieldRadius) // R15 shape for the field
+}
+
+// NewPolestarField creates a Polestar Field with the given radius at the player's position.
+// It lasts 6s unless the caller changes its Duration.
+func NewPolestarField(c *core.Core, radius float64) *PolestarField {
 	p := &PolestarField{}
 
-	p.Gadget = gadget.New(r.core, r.core.Combat.Player().Pos(), 1, info.GadgetTypPolestarField)
+	p.Gadget = gadget.New(c, c.Combat.Player().Pos(), 1, info.GadgetTypPolestarField)
 	p.ThinkInterval = sscThinkInterval
 	p.Duration = sscFieldDur
 	p.mCryo = make([]float64, attributes.EndStatType)
 	p.mElectro = make([]float64, attributes.EndStatType)
 	p.OnThinkInterval = p.refreshBuffs
 	p.OnKill = p.unsub
-	p.fieldArea = combat.NewCircleHitOnTarget(p, nil, 15) // R15 shape for the field
+	p.fieldArea = combat.NewCircleHitOnTarget(p, nil, radius)
 	p.Core.Events.Subscribe(event.OnElementApplied, func(args ...any) {
 		target := args[0].(info.Target)
 		if target.Type() != info.TargettableEnemy {
@@ -92,11 +100,14 @@ func (r *Reactable) newPolestarField() *PolestarField {
 
 	p.refreshBuffs()
 
-	r.core.Combat.AddGadget(p)
+	c.Combat.AddGadget(p)
 	return p
 }
 
 func (p *PolestarField) HandleAttack(atk *info.AttackEvent) float64 { return 0 }
+
+// FieldArea returns the area covered by the field.
+func (p *PolestarField) FieldArea() info.AttackPattern { return p.fieldArea }
 
 func (p *PolestarField) resetDuration() {
 	p.Duration = sscFieldDur
