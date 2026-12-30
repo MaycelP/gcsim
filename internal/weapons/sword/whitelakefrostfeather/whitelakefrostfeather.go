@@ -90,6 +90,10 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 	}
 
 	refundEnergy := func() {
+		// the energy is part of the 3 stack effect
+		if !char.StatModIsActive(stellarBuffKey) {
+			return
+		}
 		if char.StatusIsActive(energyICDKey) {
 			return
 		}
@@ -129,6 +133,10 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 		}
 
 		atk := args[1].(*info.AttackEvent)
+		if atk.Info.ActorIndex != char.Index() {
+			return
+		}
+
 		if !atk.Info.AttackTag.IsStellarReact() {
 			return
 		}
