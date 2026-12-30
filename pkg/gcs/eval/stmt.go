@@ -157,9 +157,15 @@ func (e *Eval) evalWhileStmt(w *ast.WhileStmt, env *Env) (Obj, error) {
 			return nil, err
 		}
 
-		// if result is a break stmt, stop loo
-		if t, ok := res.(*ctrl); ok && t.typ == ast.CtrlBreak {
-			break
+		switch t := res.(type) {
+		case *retval:
+			// a return stmt stops the loop and is passed up to the enclosing function
+			return t, nil
+		case *ctrl:
+			// if result is a break stmt, stop loop
+			if t.typ == ast.CtrlBreak {
+				return &null{}, nil
+			}
 		}
 	}
 	return &null{}, nil
@@ -193,9 +199,15 @@ func (e *Eval) evalForStmt(f *ast.ForStmt, env *Env) (Obj, error) {
 			return nil, err
 		}
 
-		// if result is a break stmt, stop loo
-		if t, ok := res.(*ctrl); ok && t.typ == ast.CtrlBreak {
-			break
+		switch t := res.(type) {
+		case *retval:
+			// a return stmt stops the loop and is passed up to the enclosing function
+			return t, nil
+		case *ctrl:
+			// if result is a break stmt, stop loop
+			if t.typ == ast.CtrlBreak {
+				return &null{}, nil
+			}
 		}
 
 		if f.Post != nil {
@@ -251,6 +263,9 @@ func (e *Eval) evalSwitchStmt(swt *ast.SwitchStmt, env *Env) (Obj, error) {
 					ft = true
 				case ast.CtrlBreak:
 					return &null{}, nil
+				case ast.CtrlContinue:
+					// continue belongs to the enclosing loop; pass it up
+					return res, nil
 				}
 			default:
 				// switch is done

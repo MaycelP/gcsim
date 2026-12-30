@@ -151,10 +151,11 @@ func UnaryOp(op ast.Token, right Value) (Value, error) {
 
 func BinaryOp(op ast.Token, left, right Value) (Value, error) {
 	if left, ok := left.(*number); ok {
-		right, ok := right.(*number)
+		rnum, ok := right.(*number)
 		if !ok {
 			return nil, fmt.Errorf("invalid binary operator %v%v%v", left.Inspect(), op, right.Inspect())
 		}
+		right := rnum
 
 		switch op.Typ {
 		case ast.ItemPlus:
