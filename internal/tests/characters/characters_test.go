@@ -17,9 +17,15 @@ func init() {
 }
 
 func makeCore(trgCount int) (*core.Core, []*enemy.Enemy) {
+	return makeCoreWithHitlag(trgCount, false)
+}
+
+// makeCoreWithHitlag is makeCore with a choice of hitlag; sims enable it by default.
+func makeCoreWithHitlag(trgCount int, hitlag bool) (*core.Core, []*enemy.Enemy) {
 	c, _ := core.New(core.Opt{
-		Seed:  time.Now().Unix(),
-		Debug: true,
+		Seed:         time.Now().Unix(),
+		Debug:        true,
+		EnableHitlag: hitlag,
 	})
 	a := avatar.New(c, info.Point{X: 0, Y: 0}, 1)
 	c.Combat.SetPlayer(a)

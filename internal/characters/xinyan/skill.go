@@ -47,23 +47,27 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 
 	defFactor := snap.Stats.TotalDEF()
 
+	// one task decides the shield level: hitlag could let a separate Level 1 task overwrite it
 	hitOpponents := 0
 	cb := func(_ info.AttackCB) {
 		hitOpponents++
-		c.QueueCharTask(func() {
-			if hitOpponents >= c.shieldLevel3Requirement && c.shieldLevel < 3 {
-				c.updateShield(3, defFactor)
-			} else if hitOpponents >= c.shieldLevel2Requirement && c.shieldLevel < 2 {
-				c.updateShield(2, defFactor)
-			}
-		}, skillShieldStart-skillHitmark)
 	}
 
-	if c.Core.Player.Shields.Get(shield.XinyanSkill) == nil {
-		c.QueueCharTask(func() {
+	noShield := c.Core.Player.Shields.Get(shield.XinyanSkill) == nil
+	c.QueueCharTask(func() {
+		current := c.shieldLevel
+		if noShield {
+			current = 0
+		}
+		switch {
+		case hitOpponents >= c.shieldLevel3Requirement && current < 3:
+			c.updateShield(3, defFactor)
+		case hitOpponents >= c.shieldLevel2Requirement && current < 2:
+			c.updateShield(2, defFactor)
+		case current < 1:
 			c.updateShield(1, defFactor)
-		}, skillShieldStart)
-	}
+		}
+	}, skillShieldStart)
 	c.Core.QueueAttack(
 		ai,
 		combat.NewCircleHitOnTarget(c.Core.Combat.Player(), info.Point{Y: 1}, 3),
