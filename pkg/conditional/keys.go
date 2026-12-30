@@ -62,7 +62,7 @@ func evalElementKey(name string) (int, error) {
 }
 
 func evalAction(fields []string) (int, error) {
-	if err := fieldsCheck(fields, 1, "action"); err != nil {
+	if err := fieldsCheck(fields, 2, "action"); err != nil {
 		return 0, err
 	}
 

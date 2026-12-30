@@ -22,7 +22,7 @@ Most of the specific tags can be located in their respective character/weapon/ar
 {/* prettier-ignore */}
 | field1 | field2 | field3 | field4 | description |
 | --- | --- | --- | --- | --- |
-| `debuff` | `res`/`def` | `t0`/`t1`/`t2`/... | res/def modifier name | Evaluates to the remaining duration of the specified res/def modifier on the specified target. See the relevant character/weapon/artifact page for acceptable modifier names. |
+| `debuff` | `res`/`def` | `t0`/`t1`/`t2`/... | res/def modifier name | Evaluates to 1 if the specified res/def modifier is active on the specified target, 0 otherwise. See the relevant character/weapon/artifact page for acceptable modifier names. |
 | `element` |  `t0`/`t1`/`t2`/... | `pyro`/`hydro`/`anemo`/`electro`/`dendro`/`cryo`/`geo`/`frozen`/`quicken`/`burning` | - | Evaluates to the remaining durability of the specified element on the specified target. |
 | `tags` | `t0`/`t1`/`t2`/... | tag name | - | Evaluates to the value of the tag on the specified target. |
 | `status` | core status name | - | - | Evaluates to the remaining duration of the specified core status. See the relevant character/weapon/artifact page for acceptable status names. |
@@ -34,7 +34,7 @@ Most of the specific tags can be located in their respective character/weapon/ar
 | `gadgets` | `dendrocore` | `count` | - | Evaluates to the current number of Dendro Cores. |
 | `gadgets` | `sourcewaterdroplet` | `count` | - | Evaluates to the current number of Sourcewater Droplets. Use character specific fields to get number of Sourcewater Droplets in range. |
 | `gadgets` | `crystallizeshard` | `all`/`pyro`/`hydro`/`electro`/`cryo` | - | Evaluates to the current number of Crystallize Shards that can be picked up. `all` will return the total number of Crystallize Shards while the others will only count the ones of the given element. |
-| `keys` | `char`/`weapon`/`artifact` | char/weapon/artifact name | - | Evaluates to the key for the specified char/weapon/artifact name. See the relevant character/weapon/artifact page for acceptable names. |
+| `keys` | `char`/`weapon`/`set` | char/weapon/artifact set name | - | Evaluates to the key for the specified char/weapon/artifact set name. See the relevant character/weapon/artifact page for acceptable names. |
 | `keys` | `element` | element name | - | Evaluates to the key for the specified element name. Element names are `electro`, `pyro`, `cryo`, `hydro`, `dendro`, `quicken`, `frozen`, `anemo`, `geo`, `physical`. |
 | `action` |  `skill`/`burst`/`attack`/`charge`/`high_plunge`/`low_plunge`/`aim`/`dash`/`jump`/`swap`/`walk`/`wait` | - | Evaluates to the key for the specified action name. |
 | `state` | - | - | - | Evaluates to the current state of the player. |
