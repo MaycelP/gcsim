@@ -76,6 +76,29 @@ func (c *char) c4() {
 	c.Core.Events.Subscribe(event.OnLunarCrystallize, charModFunc, "yunjin-c4")
 }
 
+// c6Init tracks whether the action is a Normal Attack. Characters read ATK SPD while the player
+// state is still the previous action's; the action events are emitted right before that.
+func (c *char) c6Init() {
+	if c.Base.Cons < 6 {
+		return
+	}
+	c.c6bonus = make([]float64, attributes.EndStatType)
+	c.c6bonus[attributes.AtkSpd] = .12
+
+	c.Core.Events.Subscribe(event.OnAttack, func(...any) {
+		c.c6NormalAttack = true
+	}, "yunjin-c6-on-attack")
+	notNormal := func(...any) {
+		c.c6NormalAttack = false
+	}
+	c.Core.Events.Subscribe(event.OnChargeAttack, notNormal, "yunjin-c6-on-charge")
+	c.Core.Events.Subscribe(event.OnAimShoot, notNormal, "yunjin-c6-on-aim")
+	c.Core.Events.Subscribe(event.OnPlunge, notNormal, "yunjin-c6-on-plunge")
+	c.Core.Events.Subscribe(event.OnSkill, notNormal, "yunjin-c6-on-skill")
+	c.Core.Events.Subscribe(event.OnBurst, notNormal, "yunjin-c6-on-burst")
+	c.Core.Events.Subscribe(event.OnDash, notNormal, "yunjin-c6-on-dash")
+}
+
 // Characters under the effects of the Flying Cloud Flag Formation have their Normal ATK SPD increased by 12%.
 func (c *char) c6() {
 	if c.Base.Cons < 6 {
@@ -89,6 +112,10 @@ func (c *char) c6() {
 			Amount: func() []float64 {
 				// TODO: i assume this buff should go away if stacks are gone?
 				if this.Tags[burstBuffKey] == 0 {
+					return nil
+				}
+				// Normal ATK SPD only
+				if !c.c6NormalAttack {
 					return nil
 				}
 				return c.c6bonus

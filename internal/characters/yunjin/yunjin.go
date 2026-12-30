@@ -3,7 +3,6 @@ package yunjin
 import (
 	tmpl "github.com/genshinsim/gcsim/internal/template/character"
 	"github.com/genshinsim/gcsim/pkg/core"
-	"github.com/genshinsim/gcsim/pkg/core/attributes"
 	"github.com/genshinsim/gcsim/pkg/core/info"
 	"github.com/genshinsim/gcsim/pkg/core/player/character"
 )
@@ -13,6 +12,7 @@ type char struct {
 	partyElementalTypes int
 	c4bonus             []float64
 	c6bonus             []float64
+	c6NormalAttack      bool
 }
 
 func NewChar(s *core.Core, w *character.CharWrapper, _ info.CharacterProfile) error {
@@ -36,10 +36,7 @@ func (c *char) Init() error {
 	c.a4Init()
 	c.burstProc()
 	c.c4()
-	if c.Base.Cons >= 6 {
-		c.c6bonus = make([]float64, attributes.EndStatType)
-		c.c6bonus[attributes.AtkSpd] = .12
-	}
+	c.c6Init()
 
 	return nil
 }
