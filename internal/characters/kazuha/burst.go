@@ -14,6 +14,13 @@ var burstFrames []int
 const (
 	burstHitmark   = 82
 	burstFirstTick = 140
+	// gap between field ticks, 5 ticks total
+	burstTickInterval = 117
+	// the field lasts from right before the slash until its last tick
+	burstFieldDuration = (burstFirstTick - (burstHitmark - 1)) + burstTickInterval*4
+	// absorb is checked for as long as the field is up
+	burstAbsorbCheckInterval = 18
+	burstAbsorbCheckCount    = burstFieldDuration/burstAbsorbCheckInterval + 1
 )
 
 const burstStatus = "kazuha-q"
@@ -62,7 +69,7 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 	aiAbsorb.Mult = burstEleDot[c.TalentLvlBurst()]
 	aiAbsorb.Element = attributes.NoElement
 
-	c.Core.Tasks.Add(c.absorbCheckQ(c.Core.F, 0, int(310/18)), burstHitmark-1)
+	c.Core.Tasks.Add(c.absorbCheckQ(c.Core.F, 0, burstAbsorbCheckCount), burstHitmark-1)
 
 	// handle C2
 	// first tick is right before initial hit, ticks every 0.5s while burst is up
@@ -71,7 +78,7 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 		c.qTickSnap = c.Snapshot(&ai)
 		c.qTickAbsorbSnap = c.Snapshot(&aiAbsorb)
 
-		c.Core.Status.Add(burstStatus, (burstFirstTick-(burstHitmark-1))+117*4)
+		c.Core.Status.Add(burstStatus, burstFieldDuration)
 		if c.Base.Cons >= 2 {
 			c.qFieldSrc = c.Core.F
 			c.c2(c.Core.F)() // start ticking right away
@@ -92,7 +99,7 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 					c.Core.QueueAttackWithSnap(aiAbsorb, c.qTickAbsorbSnap, ap, 0)
 				}
 				c.Core.QueueAttackWithSnap(ai, c.qTickSnap, ap, 0)
-			}, (burstFirstTick-(burstHitmark+1))+117*i)
+			}, (burstFirstTick-(burstHitmark+1))+burstTickInterval*i)
 		}
 		// C6:
 		// TODO: when does the infusion kick in?
@@ -129,6 +136,6 @@ func (c *char) absorbCheckQ(src, count, maxcount int) func() {
 			return
 		}
 		// otherwise queue up
-		c.Core.Tasks.Add(c.absorbCheckQ(src, count+1, maxcount), 18)
+		c.Core.Tasks.Add(c.absorbCheckQ(src, count+1, maxcount), burstAbsorbCheckInterval)
 	}
 }

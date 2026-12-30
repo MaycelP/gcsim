@@ -63,6 +63,21 @@ func (c *char) c2(src int) func() {
 	}
 }
 
+// C4:
+// When Kaedehara Kazuha's Energy is lower than 45, he obtains the following effects:
+// - Pressing or Holding Chihayaburu regenerates 3 or 4 Energy for Kaedehara Kazuha, respectively.
+// - When gliding, Kaedehara Kazuha regenerates 2 Energy per second.
+// TODO: the gliding Energy is not implemented.
+func (c *char) c4(energy float64) {
+	if c.Base.Cons < 4 {
+		return
+	}
+	if c.Energy >= 45 {
+		return
+	}
+	c.AddEnergy("kazuha-c4", energy)
+}
+
 // C6
 // After using Chihayaburu or Kazuha Slash, Kaedehara Kazuha gains an Anemo
 // Infusion for 5s. Additionally, each point of Elemental Mastery will

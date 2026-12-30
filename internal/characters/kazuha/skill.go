@@ -98,6 +98,8 @@ func (c *char) skillPress(glide int) action.Info {
 		c.Core.Tasks.Add(c.absorbCheckA1(c.Core.F, 0, int(skillPressHitmark/6)), 1)
 	}
 
+	c.c4(3)
+
 	cd := 360
 	if c.Base.Cons >= 1 {
 		cd = 324
@@ -147,6 +149,8 @@ func (c *char) skillHold(glide int) action.Info {
 	if c.Base.Ascension >= 1 {
 		c.Core.Tasks.Add(c.absorbCheckA1(c.Core.F, 0, int(skillHoldHitmark/6)), 1)
 	}
+
+	c.c4(4)
 
 	cd := 540
 	if c.Base.Cons >= 1 {
