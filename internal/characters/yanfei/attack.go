@@ -54,6 +54,7 @@ func (c *char) Attack(p map[string]int) (action.Info, error) {
 		if done {
 			return
 		}
+		c.clearExpiredSeals()
 		if c.sealCount < c.maxTags {
 			c.sealCount++
 		}

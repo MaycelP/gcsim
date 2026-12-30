@@ -56,12 +56,17 @@ func (c *char) Init() error {
 
 func (c *char) ActionStam(a action.Action, p map[string]int) float64 {
 	if a == action.ActionCharge {
-		if !c.StatusIsActive(sealBuffKey) {
-			c.sealCount = 0
-		}
+		c.clearExpiredSeals()
 		return 50 * (1 - c.sealStamReduction*float64(c.sealCount))
 	}
 	return c.Character.ActionStam(a, p)
+}
+
+// Scarlet Seals last 10s, refreshed by every grant
+func (c *char) clearExpiredSeals() {
+	if !c.StatusIsActive(sealBuffKey) {
+		c.sealCount = 0
+	}
 }
 
 // Hook that clears yanfei burst status and seals when she leaves the field
@@ -80,6 +85,7 @@ func (c *char) onExitField() {
 func (c *char) Condition(fields []string) (any, error) {
 	switch fields[0] {
 	case "seal-count":
+		c.clearExpiredSeals()
 		return c.sealCount, nil
 	default:
 		return c.Character.Condition(fields)

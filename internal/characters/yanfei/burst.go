@@ -103,6 +103,7 @@ func (c *char) burstAddSealHook() func() {
 		if !c.StatusIsActive(burstBuffKey) {
 			return
 		}
+		c.clearExpiredSeals()
 		if c.sealCount < c.maxTags {
 			c.sealCount++
 		}
