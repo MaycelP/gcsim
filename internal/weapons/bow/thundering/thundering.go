@@ -23,8 +23,18 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 	w := &Weapon{}
 	r := p.Refine
 
+	// unconditional: a character stat, so it counts towards their total ATK
+	mAtk := make([]float64, attributes.EndStatType)
+	mAtk[attributes.ATKP] = 0.15 + float64(r)*0.05
+	char.AddStatMod(character.StatMod{
+		Base:         modifier.NewBase("thundering-pulse-atk", -1),
+		AffectedStat: attributes.ATKP,
+		Amount: func() []float64 {
+			return mAtk
+		},
+	})
+
 	m := make([]float64, attributes.EndStatType)
-	m[attributes.ATKP] = 0.15 + float64(r)*0.05
 	stack := 0.09 + float64(r)*0.03
 	maxBonus := 0.3 + float64(r)*0.1
 
