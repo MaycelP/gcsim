@@ -51,8 +51,8 @@ func (c *char) makeA1CB() info.AttackCBFunc {
 // added on based on the number of "Tricks of the Trouble-Maker" stacks Yoimiya
 // possesses when using Ryuukin Saxifrage. Each stack increases this ATK Bonus
 // by 1%.
-func (c *char) a4() {
-	c.a4Bonus[attributes.ATKP] = 0.1 + float64(c.a1Stacks)*0.01
+func (c *char) a4(a1Stacks int) {
+	c.a4Bonus[attributes.ATKP] = 0.1 + float64(a1Stacks)*0.01
 	for _, x := range c.Core.Player.Chars() {
 		if x.Index() == c.Index() {
 			continue

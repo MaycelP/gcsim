@@ -112,7 +112,9 @@ func (c *char) Aimed(p map[string]int) (action.Info, error) {
 	)
 
 	// Kindling Arrows
-	if hold >= attacks.AimParamLv2 {
+	// "During this time, Normal Attack: Firework Flare-Up will not generate
+	// Kindling Arrows at Charge Level 2."
+	if hold >= attacks.AimParamLv2 && !c.StatusIsActive(skillKey) {
 		ai.ICDTag = attacks.ICDTagExtraAttack
 		ai.Mult = aimExtra[c.TalentLvlAttack()]
 

@@ -43,7 +43,12 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 	}
 
 	if c.Base.Ascension >= 4 {
-		c.Core.Tasks.Add(c.a4, burstHitmark)
+		// A4 counts the A1 stacks Yoimiya has when the burst is used
+		a1Stacks := 0
+		if c.StatModIsActive(a1Key) {
+			a1Stacks = c.a1Stacks
+		}
+		c.Core.Tasks.Add(func() { c.a4(a1Stacks) }, burstHitmark)
 	}
 
 	c.Core.QueueAttack(
