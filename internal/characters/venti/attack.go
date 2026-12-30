@@ -46,20 +46,24 @@ func (c *char) Attack(p map[string]int) (action.Info, error) {
 		Durability: 25,
 	}
 
-	for i, mult := range attack[c.NormalCounter] {
-		ai.Mult = mult[c.TalentLvlAttack()]
-		c.Core.QueueAttack(
-			ai,
-			combat.NewBoxHit(
-				c.Core.Combat.Player(),
-				c.Core.Combat.PrimaryTarget(),
-				info.Point{Y: -0.5},
-				0.1,
-				1,
-			),
-			attackHitmarks[c.NormalCounter][i],
-			attackHitmarks[c.NormalCounter][i]+travel,
-		)
+	if c.secretRite() {
+		c.hexAttack(ai, travel)
+	} else {
+		for i, mult := range attack[c.NormalCounter] {
+			ai.Mult = mult[c.TalentLvlAttack()]
+			c.Core.QueueAttack(
+				ai,
+				combat.NewBoxHit(
+					c.Core.Combat.Player(),
+					c.Core.Combat.PrimaryTarget(),
+					info.Point{Y: -0.5},
+					0.1,
+					1,
+				),
+				attackHitmarks[c.NormalCounter][i],
+				attackHitmarks[c.NormalCounter][i]+travel,
+			)
+		}
 	}
 
 	defer c.AdvanceNormalIndex()

@@ -70,7 +70,10 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 			CanQueueAfter:   skillHoldFrames[action.ActionHighPlunge], // earliest cancel
 			State:           action.SkillState,
 		}
+	} else {
+		c.c2HexOnPress(&ai)
 	}
+	c.c4HexOnCast()
 
 	c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(trg, nil, radius), 0, hitmark, c.c2, c.makeParticleCB(count))
 

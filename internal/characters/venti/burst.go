@@ -57,21 +57,35 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 		cb = c.c6(attributes.Anemo)
 	}
 
+	tick := func() {
+		c.Core.QueueAttackWithSnap(c.stormeyeBoost(ai), snap, ap, 0, cb)
+	}
 	// starts at 106 with 24f interval between ticks. 20 total
 	for i := range 20 {
-		c.Core.Tasks.Add(func() {
-			c.Core.QueueAttackWithSnap(ai, snap, ap, 0, cb)
-		}, 106+24*i)
+		c.Core.Tasks.Add(tick, 106+24*i)
 	}
 	// Infusion usually occurs after 4 ticks of anemo according to KQM library
 	c.Core.Tasks.Add(c.absorbCheckQ(c.Core.F, 0, int((480-24*4)/18)), 106+24*3)
 
+	if c.secretRite() {
+		// Secret Rite can extend the Stormeye's lifetime, see queueStormeyeExtraTicks. Estimate: it
+		// starts at burstStart and ignores hitlag.
+		c.stormeyeExtensions = 0
+		c.stormeyeExtraTicks = 0
+		c.stormeyeLastTick = c.Core.F + 106 + 24*19
+		c.stormeyeExtraTick = tick
+		c.Core.Tasks.Add(func() { c.AddStatus(stormeyeKey, stormeyeDuration, false) }, burstStart)
+	}
+
 	if c.Base.Ascension >= 4 {
-		c.Core.Tasks.Add(c.a4, 480+burstStart)
+		c.Core.Tasks.Add(c.a4AtStormeyeEnd, 480+burstStart)
 	}
 
 	c.SetCDWithDelay(action.ActionBurst, 15*60, 81)
 	c.ConsumeEnergy(84)
+
+	c.c2HexOnBurst()
+	c.c4HexOnCast()
 
 	return action.Info{
 		Frames:          frames.NewAbilFunc(burstFrames),
@@ -82,15 +96,41 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 }
 
 func (c *char) burstAbsorbedTicks() {
+	// ticks at 24f. 15 total
+	if c.secretRite() {
+		// Secret Rite is checked when each tick lands; each extra Stormeye tick adds one absorbed tick
+		c.absorbedTick = c.burstAbsorbedTick()
+		n := 15 + c.stormeyeExtraTicks
+		for i := range n {
+			c.Core.Tasks.Add(c.absorbedTick, i*24)
+		}
+		c.absorbedLastTick = c.Core.F + 24*(n-1)
+		return
+	}
+
 	var cb info.AttackCBFunc
 	if c.Base.Cons >= 6 {
 		cb = c.c6(c.qAbsorb)
 	}
 
 	ap := combat.NewCircleHitOnTarget(c.qPos, nil, 6)
-	// ticks at 24f. 15 total
 	for i := range 15 {
 		c.Core.QueueAttackWithSnap(c.aiAbsorb, c.snapAbsorb, ap, i*24, cb)
+	}
+}
+
+// burstAbsorbedTick returns one tick of the absorbed element's DoT, with the attack fixed at the
+// absorption and Secret Rite checked when the tick lands.
+func (c *char) burstAbsorbedTick() func() {
+	var cb info.AttackCBFunc
+	if c.Base.Cons >= 6 {
+		cb = c.c6(c.qAbsorb)
+	}
+	ai := c.aiAbsorb
+	snap := c.snapAbsorb
+	ap := combat.NewCircleHitOnTarget(c.qPos, nil, 6)
+	return func() {
+		c.Core.QueueAttackWithSnap(c.stormeyeBoost(ai), snap, ap, 0, cb)
 	}
 }
 

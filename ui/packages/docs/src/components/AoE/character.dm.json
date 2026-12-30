@@ -13083,6 +13083,15 @@
       "box_y": 1
     },
     {
+      "ability": "attack",
+      "name": "Windsunder-Arrow",
+      "note": "Hexerei Normal Attack arrow while the Stormeye is active. This is an approximation because we do not actually know the real AoE. This attack is a line going from the Player to the direction of the Primary Target.",
+      "shape": "Box",
+      "center": "Player",
+      "box_x": 0.1,
+      "box_y": 15
+    },
+    {
       "ability": "aim",
       "name": "Aim",
       "shape": "Box",
@@ -13199,6 +13208,13 @@
       "offset_y": -0.5,
       "box_x": 0.1,
       "box_y": 1
+    },
+    {
+      "ability": "cons",
+      "name": "Windsunder-Arrow-C1",
+      "note": "Hexerei tracking arrows, released with the Windsunder Arrow. Single-target hits on the Primary Target.",
+      "shape": "Single",
+      "center": "Target"
     }
   ],
   "vodyanitsa": [

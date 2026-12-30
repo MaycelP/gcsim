@@ -24,6 +24,7 @@ talents:
   - aim: attack(Aimed Shot)
   - fullaim: attack(Fully-Charged Aimed Shot)
   - highPlunge: attack(Low/High Plunge DMG|1)
+  - windsunder: attack(Windsunder Arrow DMG)
 
   - skillPress: skill(Press DMG)
   - skillHold: skill(Hold DMG)
@@ -32,6 +33,17 @@ talents:
   - burstAbsorbDot: burst(Additional Elemental DMG)
 
 docs:
+  issues:
+    - "Character param hexerei=1 enables the Witch's Homework upgrade (upgraded C1/C2/C4/C6, and Hexerei: Secret Rite with 2+ Hexerei party members). Default 0."
+    - "The Hexerei notes below are not in the game text or measured in game. The Windsunder Arrow's ICD, no extension from arrows landing off-field and the 135% on absorbed ticks follow review comments on PR #2715; the rest are assumptions."
+    - "Windsunder Arrow: replaces an arrow released while the Stormeye is active. Standard Normal Attack ICD, 1U gauge, a 0.1 by 15 box from the Player through the Primary Target, and the Physical arrows' frames and travel time."
+    - "Stormeye: counts as active from 94 frames after the cast, for 8s. Only Windsunder Arrows landing while Venti is on-field extend it, not the upgraded C1's arrows."
+    - "Stormeye extension: extra Anemo ticks keep the 0.4s interval, and each adds one absorbed tick, which can land after the Stormeye has ended. Absorption is only checked in the base 8s."
+    - "Secret Rite: the 50% is DMG Bonus and stays for its 4s after a swap or the Stormeye's end. Venti's own swirls trigger it while he is on-field. \"Nearby\" is not checked."
+    - "Upgraded C1: the tracking arrows share the Windsunder Arrow's release, travel time, gauge and ICD, and hit only the Primary Target."
+    - "Upgraded C2: the 25% chance is rolled once per Windsunder Arrow, not per enemy or for C1's arrows. The burst grants Wherever a Breeze Blows and resets the Skill on the first frame of the cast."
+    - "Upgraded C4: starts on the first frame of the cast. Venti keeps the bonus off-field; for the others it follows the active character."
+    - "Hitlag extends the Hexerei timers, except the Stormeye's lifetime and the 4s of its 135% DMG."
   frames:
     - count: https://docs.google.com/spreadsheets/d/1wjNpI530VwWX8PtmAA7ZZex5FurVpItfu6jmRQsMcaw/edit?usp=sharing
       count_credit: Kurt#5846
@@ -90,6 +102,12 @@ abilities:
         center: PrimaryTarget
         offset: [0, -0.5]
         box: [0.1, 1]
+
+      - name: Windsunder-Arrow
+        note: Hexerei Normal Attack arrow while the Stormeye is active. This is an approximation because we do not actually know the real AoE. This attack is a line going from the Player to the direction of the Primary Target.
+        shape: Box
+        center: Player
+        box: [0.1, 15]
 
   - name: aim
     params:
@@ -192,6 +210,11 @@ abilities:
         center: PrimaryTarget
         offset: [0, -0.5]
         box: [0.1, 1]
+
+      - name: Windsunder-Arrow-C1
+        note: Hexerei tracking arrows, released with the Windsunder Arrow. Single-target hits on the Primary Target.
+        shape: Single
+        center: Target
 
   - name: walk
     note: Only aim followed by walk has proper frames.

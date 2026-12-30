@@ -16,9 +16,17 @@ type char struct {
 	aiAbsorb            info.AttackInfo
 	snapAbsorb          info.Snapshot
 	c4bonus             []float64
+	stormeyeExtensions  int
+	stormeyeLastTick    int
+	stormeyeExtraTicks  int
+	stormeyeExtraTick   func()
+	absorbedTick        func()
+	absorbedLastTick    int
+	hexDmgBuff          []float64
+	c6HexBonus          []float64
 }
 
-func NewChar(s *core.Core, w *character.CharWrapper, _ info.CharacterProfile) error {
+func NewChar(s *core.Core, w *character.CharWrapper, p info.CharacterProfile) error {
 	c := char{}
 	c.Character = tmpl.NewWithWrapper(s, w)
 
@@ -27,17 +35,26 @@ func NewChar(s *core.Core, w *character.CharWrapper, _ info.CharacterProfile) er
 	c.BurstCon = 3
 	c.SkillCon = 5
 
+	// Witch's Homework quest upgrade, opt-in with hexerei=1
+	c.IsHexerei = p.Params["hexerei"] != 0
+
 	w.Character = &c
 
 	return nil
 }
 
 func (c *char) Init() error {
-	// C4:
-	// When Venti picks up an Elemental Orb or Particle, he receives a 25% Anemo DMG Bonus for 10s.
 	if c.Base.Cons >= 4 {
-		c.c4()
+		if c.IsHexerei {
+			c.c4Hex()
+		} else {
+			c.c4()
+		}
 	}
+	if c.Base.Cons >= 6 && c.IsHexerei {
+		c.c6Hex()
+	}
+	c.hexInit()
 	return nil
 }
 
