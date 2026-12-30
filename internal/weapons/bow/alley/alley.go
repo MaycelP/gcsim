@@ -23,11 +23,13 @@ type Weapon struct {
 
 func (w *Weapon) SetIndex(idx int) { w.Index = idx }
 
-// Initiate off-field stacking if off-field at start of the sim
+// start stacking if off-field, or decaying if on-field, at sim start
 func (w *Weapon) Init() error {
 	w.active = w.core.Player.Active() == w.char.Index()
 	if !w.active {
 		w.core.Tasks.Add(w.incStack(w.char, w.core.F), 1)
+	} else {
+		w.char.QueueCharTask(w.decStack(w.char, w.core.F), 240) // on field for more than 4s, start decreasing stacks
 	}
 	w.lastActiveChange = w.core.F
 	return nil
