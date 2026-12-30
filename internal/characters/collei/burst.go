@@ -48,6 +48,7 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 
 	c.Core.Tasks.Add(func() {
 		c.AddStatus(burstKey, 378, false)
+		c.burstExtendCount = 0
 		snap := c.Snapshot(&ai)
 		c.Core.Tasks.Add(func() {
 			c.burstTicks(snap)
