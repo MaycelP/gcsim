@@ -37,12 +37,17 @@ func (c *char) c1Init() {
 		return
 	}
 	c.c1Active = false
+	// "When 4 party members are Hydro or Cryo"
+	count := 0
 	for _, char := range c.Core.Player.Chars() {
 		switch char.Base.Element {
 		case attributes.Cryo, attributes.Hydro:
+			count++
 		default:
-			return
 		}
+	}
+	if count < 4 {
+		return
 	}
 	c.c1Active = true
 	c.c1Buff = make([]float64, attributes.EndStatType)
