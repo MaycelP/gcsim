@@ -30,6 +30,12 @@ func OptimizerDmgStat(core *core.Core) (CollectorCustomStats[CustomDamageStatsBu
 		if target.Type() != info.TargettableEnemy {
 			return
 		}
+		// weak point hits always crit (see enemy damage calc), so crit rate adds
+		// nothing to them: count the damage as dealt
+		if attack.Info.HitWeakPoint {
+			out.ExpectedDmgCumu[attack.Info.ActorIndex] += damage
+			return
+		}
 		cr := attack.Snapshot.Stats[attributes.CR]
 		cd := attack.Snapshot.Stats[attributes.CD]
 
