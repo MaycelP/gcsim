@@ -42,7 +42,8 @@ func (c *char) c4() {
 			if atk.Info.AttackTag != attacks.AttackTagElementalBurst && atk.Info.Abil != kablamAbil {
 				return nil
 			}
-			if !c.nightsoulState.HasBlessing() && !c.StatusIsActive(apexState) {
+			// decided by her state when the burst was cast
+			if !c.c4BurstDmg {
 				return nil
 			}
 			return m
@@ -54,7 +55,8 @@ func (c *char) c4Burst() {
 	if c.Base.Cons < 4 {
 		return
 	}
-	if c.nightsoulState.HasBlessing() || c.StatusIsActive(apexState) {
+	c.c4BurstDmg = c.nightsoulState.HasBlessing() || c.StatusIsActive(apexState)
+	if c.c4BurstDmg {
 		return
 	}
 	c.AddStatus(c4Status, 15*60, true)

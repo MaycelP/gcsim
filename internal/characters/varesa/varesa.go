@@ -21,6 +21,7 @@ type char struct {
 	a1Atk             float64
 	a4Stacks          *stacks.MultipleRefreshNoRemove
 	usedShortBurst    bool
+	c4BurstDmg        bool
 }
 
 func NewChar(s *core.Core, w *character.CharWrapper, _ info.CharacterProfile) error {
