@@ -26,6 +26,8 @@ type Weapon struct {
 	char     *character.CharWrapper
 	stacks   int
 	leaveSrc int
+	// ticking is true while a 0.5s stack ticker is queued
+	ticking bool
 }
 
 func (w *Weapon) SetIndex(idx int) { w.Index = idx }
@@ -60,17 +62,19 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 		if c.Player.Active() != char.Index() {
 			return
 		}
-		if char.StatusIsActive(icdStatus) {
+		w.leaveSrc = -1
+		// a running ticker carries on through consecutive Aimed Shots
+		if w.ticking {
 			return
 		}
-		char.AddStatus(icdStatus, 0.5*60, true)
-
-		w.leaveSrc = -1
-		if w.stacks < 6 {
-			w.stacks++
+		w.ticking = true
+		if char.StatusIsActive(icdStatus) {
+			char.QueueCharTask(w.tick, max(char.StatusExpiry(icdStatus)-c.F, 1))
+			return
 		}
-		c.Log.NewEvent("flower-wreathed feathers proc'd", glog.LogWeaponEvent, char.Index()).
-			Write("stacks", w.stacks)
+		// this event fires before the Aim animation, so the first stack is added here
+		w.addStack()
+		char.QueueCharTask(w.tick, 0.5*60)
 	}, fmt.Sprintf("flower-wreathed-aim-%v", char.Base.Key.String()))
 
 	c.Events.Subscribe(event.OnStateChange, func(args ...any) {
@@ -104,6 +108,25 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 	}, fmt.Sprintf("flower-wreathed-swap-%v", char.Base.Key.String()))
 
 	return w, nil
+}
+
+// tick adds a stack every 0.5s while the wielder is on-field in Aiming Mode
+func (w *Weapon) tick() {
+	if w.c.Player.Active() != w.char.Index() || w.c.Player.CurrentState() != action.AimState {
+		w.ticking = false
+		return
+	}
+	w.addStack()
+	w.char.QueueCharTask(w.tick, 0.5*60)
+}
+
+func (w *Weapon) addStack() {
+	w.char.AddStatus(icdStatus, 0.5*60, true)
+	if w.stacks < 6 {
+		w.stacks++
+	}
+	w.c.Log.NewEvent("flower-wreathed feathers proc'd", glog.LogWeaponEvent, w.char.Index()).
+		Write("stacks", w.stacks)
 }
 
 func (w *Weapon) clearBuff(src int) func() {
