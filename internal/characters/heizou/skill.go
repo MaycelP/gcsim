@@ -101,7 +101,7 @@ func (c *char) skillRelease(delay int) action.Info {
 			combat.NewBoxHitOnTarget(c.Core.Combat.Player(), info.Point{Y: offset}, width, height),
 			hitDelay,
 			skillCB,
-			c.particleCB,
+			c.makeParticleCB(c.decStack),
 		)
 		c.SetCD(action.ActionSkill, 10*60)
 	}, skillCDStart+delay)
@@ -135,23 +135,27 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 	return c.skillPress(), nil
 }
 
-func (c *char) particleCB(a info.AttackCB) {
-	if a.Target.Type() != info.TargettableEnemy {
-		return
-	}
-	if c.StatusIsActive(particleICDKey) {
-		return
-	}
-	c.AddStatus(particleICDKey, 0.2*60, true)
+// stacks is the Declension stack count at release; skillCB resets c.decStack
+// before this callback runs, so it must not be read here
+func (c *char) makeParticleCB(stacks int) info.AttackCBFunc {
+	return func(a info.AttackCB) {
+		if a.Target.Type() != info.TargettableEnemy {
+			return
+		}
+		if c.StatusIsActive(particleICDKey) {
+			return
+		}
+		c.AddStatus(particleICDKey, 0.2*60, true)
 
-	count := 2.0
-	switch c.decStack {
-	case 2, 3:
-		if c.Core.Rand.Float64() < .5 {
+		count := 2.0
+		switch stacks {
+		case 2, 3:
+			if c.Core.Rand.Float64() < .5 {
+				count = 3
+			}
+		case 4:
 			count = 3
 		}
-	case 4:
-		count = 3
+		c.Core.QueueParticle(c.Base.Key.String(), count, attributes.Anemo, c.ParticleDelay)
 	}
-	c.Core.QueueParticle(c.Base.Key.String(), count, attributes.Anemo, c.ParticleDelay)
 }

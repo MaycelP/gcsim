@@ -20,7 +20,10 @@ func init() {
 	burstFrames[action.ActionSwap] = 69
 }
 
-const burstHitmark = 34
+const (
+	burstHitmark     = 34
+	irisExplodeDelay = 40
+)
 
 func (c *char) Burst(p map[string]int) (action.Info, error) {
 	c.burstTaggedCount = 0
@@ -29,16 +32,22 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 		if a.Target.Type() != info.TargettableEnemy {
 			return
 		}
+		// only opponents affected by Hydro/Pyro/Cryo/Electro get an iris
+		ele := irisElement(a.Target)
+		if ele == attributes.NoElement {
+			c.Core.Log.NewEvent(
+				"No valid aura detected, omitting iris",
+				glog.LogCharacterEvent,
+				c.Index(),
+			).Write("target", a.Target.Key())
+			return
+		}
 		// max 4 tagged
 		if c.burstTaggedCount == 4 {
 			return
 		}
-		// check for element and queue attack
 		c.burstTaggedCount++
-		if c.Base.Cons >= 4 {
-			c.c4(c.burstTaggedCount)
-		}
-		c.irisDmg(a.Target)
+		c.irisDmg(a.Target, ele, c.burstTaggedCount)
 	}
 	auraCheck := info.AttackInfo{
 		ActorIndex: c.Index(),
@@ -92,12 +101,7 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 // these opponents will be afflicted with Windmuster Iris.
 // This Windmuster Iris will explode after a moment and dissipate,
 // dealing AoE DMG of the corresponding aforementioned elemental type.
-func (c *char) irisDmg(t info.Target) {
-	x, ok := t.(info.TargetWithAura)
-	if !ok {
-		// TODO: check if this is correct? should we be doing nothing here?
-		return
-	}
+func (c *char) irisDmg(t info.Target, ele attributes.Element, count int) {
 	// TODO: does burst iris snapshot
 	aiAbs := info.AttackInfo{
 		ActorIndex: c.Index(),
@@ -106,25 +110,32 @@ func (c *char) irisDmg(t info.Target) {
 		ICDTag:     attacks.ICDTagNone,
 		ICDGroup:   attacks.ICDGroupDefault,
 		StrikeType: attacks.StrikeTypeDefault,
-		Element:    attributes.NoElement,
+		Element:    ele,
 		Durability: 25,
 		Mult:       burstIris[c.TalentLvlBurst()],
+	}
+
+	c.Core.QueueAttack(aiAbs, combat.NewCircleHitOnTarget(t, nil, 2.5), 0, irisExplodeDelay) // if any of this is wrong blame Koli
+
+	// C4 energy comes from the iris explosion
+	if c.Base.Cons >= 4 {
+		c.Core.Tasks.Add(func() { c.c4(count) }, irisExplodeDelay)
+	}
+}
+
+// irisElement returns the element of the Windmuster Iris for the target's
+// current aura, or NoElement if it has none of Hydro/Pyro/Cryo/Electro
+func irisElement(t info.Target) attributes.Element {
+	x, ok := t.(info.TargetWithAura)
+	if !ok {
+		// TODO: check if this is correct? should we be doing nothing here?
+		return attributes.NoElement
 	}
 	auraPriority := []attributes.Element{attributes.Pyro, attributes.Hydro, attributes.Electro, attributes.Cryo}
 	for _, ele := range auraPriority {
 		if x.AuraContains(ele) {
-			aiAbs.Element = ele
-			break
+			return ele
 		}
 	}
-	if aiAbs.Element == attributes.NoElement {
-		c.Core.Log.NewEvent(
-			"No valid aura detected, omiting iris",
-			glog.LogCharacterEvent,
-			c.Index(),
-		).Write("target", t.Key())
-		return
-	}
-
-	c.Core.QueueAttack(aiAbs, combat.NewCircleHitOnTarget(t, nil, 2.5), 0, 40) // if any of this is wrong blame Koli
+	return attributes.NoElement
 }
