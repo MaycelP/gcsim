@@ -96,6 +96,9 @@ func parseEnergyEvery(p *Parser) (parseFn, error) {
 				if err != nil {
 					return nil, err
 				}
+				if p.res.EnergySettings.End < p.res.EnergySettings.Start {
+					return nil, fmt.Errorf("ln%v: energy interval end %v is before its start %v", n.Line, p.res.EnergySettings.End, p.res.EnergySettings.Start)
+				}
 			case ast.AmountVal:
 				item, err := p.acceptSeqReturnLast(ast.ItemAssign, ast.ItemNumber)
 				if err != nil {

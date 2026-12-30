@@ -3,6 +3,7 @@ package simulation
 import (
 	"errors"
 	"fmt"
+	"math/rand"
 
 	"github.com/genshinsim/gcsim/pkg/avatar"
 	"github.com/genshinsim/gcsim/pkg/core"
@@ -501,6 +502,15 @@ func setupAscendantGleam(core *core.Core) {
 	core.Events.Subscribe(event.OnBurst, hook, "ascendant-gleam-on-burst")
 }
 
+// randDelay returns the random extra delay of an "every interval=start,end" event. A fixed
+// interval (end == start) has no extra delay; rand.Intn panics on a span of 0 or less.
+func randDelay(rng *rand.Rand, start, end int) int {
+	if end <= start {
+		return 0
+	}
+	return rng.Intn(end - start)
+}
+
 func (s *Simulation) handleEnergy() {
 	// energy once interval=300 amount=1 #once at frame 300
 	if s.cfg.EnergySettings.Active && s.cfg.EnergySettings.Once {
@@ -521,7 +531,7 @@ func (s *Simulation) handleEnergy() {
 	}
 	// energy every interval=300,600 amount=1 #randomly every 300 to 600 frames
 	if s.cfg.EnergySettings.Active && s.C.F-s.cfg.EnergySettings.LastEnergyDrop >= s.cfg.EnergySettings.Start {
-		f := s.C.Rand.Intn(s.cfg.EnergySettings.End - s.cfg.EnergySettings.Start)
+		f := randDelay(s.C.Rand, s.cfg.EnergySettings.Start, s.cfg.EnergySettings.End)
 		s.cfg.EnergySettings.LastEnergyDrop = s.C.F + f
 		s.C.Tasks.Add(func() {
 			s.C.Player.DistributeParticle(character.Particle{
@@ -573,7 +583,7 @@ func (s *Simulation) handleHurt() {
 	}
 	// hurt every interval=480,720 amount=1,300 element=physical #randomly 1 to 300 dmg every 480 to 720 frames
 	if s.cfg.HurtSettings.Active && s.C.F-s.cfg.HurtSettings.LastHurt >= s.cfg.HurtSettings.Start {
-		f := s.C.Rand.Intn(s.cfg.HurtSettings.End - s.cfg.HurtSettings.Start)
+		f := randDelay(s.C.Rand, s.cfg.HurtSettings.Start, s.cfg.HurtSettings.End)
 		amt := s.cfg.HurtSettings.Min + s.C.Rand.Float64()*(s.cfg.HurtSettings.Max-s.cfg.HurtSettings.Min)
 		s.cfg.HurtSettings.LastHurt = s.C.F + f
 

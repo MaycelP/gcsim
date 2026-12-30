@@ -99,6 +99,9 @@ func parseHurtEvery(p *Parser) (parseFn, error) {
 				if err != nil {
 					return nil, err
 				}
+				if p.res.HurtSettings.End < p.res.HurtSettings.Start {
+					return nil, fmt.Errorf("ln%v: hurt interval end %v is before its start %v", n.Line, p.res.HurtSettings.End, p.res.HurtSettings.Start)
+				}
 			case ast.AmountVal:
 				err := parseHurtAmount(p)
 				if err != nil {
