@@ -39,6 +39,8 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 		}
 		// heal
 		c.Player.Heal(info.HealInfo{
+			Caller:  char.Index(),
+			Target:  char.Index(),
 			Type:    info.HealTypePercent,
 			Message: "White Iron Greatsword (Proc)",
 			Src:     0.06 + float64(r)*0.02,

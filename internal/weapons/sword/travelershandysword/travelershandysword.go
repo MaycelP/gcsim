@@ -27,6 +27,8 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 			return
 		}
 		c.Player.Heal(info.HealInfo{
+			Caller:  char.Index(),
+			Target:  char.Index(),
 			Type:    info.HealTypePercent,
 			Message: "Traveler's Handy Sword (Proc)",
 			Src:     0.0075 + float64(r)*0.0025,

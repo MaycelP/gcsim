@@ -40,6 +40,8 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 		}
 		// heal char
 		c.Player.Heal(info.HealInfo{
+			Caller:  char.Index(),
+			Target:  char.Index(),
 			Type:    info.HealTypePercent,
 			Message: "Recurve Bow (Proc)",
 			Src:     healPercentage,
