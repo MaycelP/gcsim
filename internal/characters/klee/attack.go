@@ -98,6 +98,10 @@ func (c *char) Attack(p map[string]int) (action.Info, error) {
 		Mult:       attack[c.NormalCounter][c.TalentLvlAttack()],
 	}
 
+	// the attack is performed after the normal index has advanced, so the
+	// radius of this hit has to be read now
+	radius := attackRadius[c.NormalCounter]
+
 	done := false
 	tryPerformAttack := func() {
 		if done {
@@ -109,7 +113,7 @@ func (c *char) Attack(p map[string]int) (action.Info, error) {
 				c.Core.Combat.Player(),
 				c.Core.Combat.PrimaryTarget(),
 				nil,
-				attackRadius[c.NormalCounter],
+				radius,
 			),
 			0,
 			travel,
