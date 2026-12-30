@@ -111,12 +111,12 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 	if c.Base.Cons >= 4 {
 		cd = skillCD[0]
 	}
-	c.SetCDWithDelay(action.ActionSkill, cd, skillCDStarts[chargeLevel])
+	c.SetCDWithDelay(action.ActionSkill, cd, skillCDStarts[chargeLevel]-windup)
 
 	return action.Info{
 		Frames:          func(next action.Action) int { return skillFrames[chargeLevel][next] - windup },
-		AnimationLength: skillFrames[chargeLevel][action.InvalidAction],
-		CanQueueAfter:   skillFrames[chargeLevel][action.ActionSwap], // earliest cancel
+		AnimationLength: skillFrames[chargeLevel][action.InvalidAction] - windup,
+		CanQueueAfter:   skillFrames[chargeLevel][action.ActionSwap] - windup, // earliest cancel
 		State:           action.SkillState,
 	}, nil
 }
