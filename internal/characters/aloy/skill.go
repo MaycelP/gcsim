@@ -75,6 +75,7 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 		skillRelease,
 		skillRelease+travel,
 		c.makeParticleCB(),
+		c.coilStacks,
 	)
 
 	// Bomblets snapshot on cast
