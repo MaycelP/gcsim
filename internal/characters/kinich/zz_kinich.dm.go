@@ -16,7 +16,7 @@ func init() {
 	core.RegisterCharFunc(keys.Kinich, NewChar)
 	paramsFor := map[action.Action][]string{
 		action.ActionAttack: {"direction"},
-		action.ActionSkill:  {"c6-travel", "hold", "travel"},
+		action.ActionSkill:  {"c6_travel", "hold", "travel"},
 	}
 	validation.RegisterCharParamValidationFunc(keys.Kinich, func(a action.Action, keys []string) error {
 		valid, ok := paramsFor[a]

@@ -62,17 +62,25 @@ func (c *char) a4() {
 		return
 	}
 	c.Core.Events.Subscribe(event.OnNightsoulBurst, func(args ...any) {
-		stacks := min(c.Tag(a4StackKey)+1, 2)
+		stacks := min(c.a4Stacks()+1, 2)
 		c.AddStatus(a4StackKey, 15*60, true)
 		c.SetTag(a4StackKey, stacks)
 	}, "kinich-a4")
+}
+
+// Hunter's Experience lasts 15s; expired stacks no longer count
+func (c *char) a4Stacks() int {
+	if !c.StatusIsActive(a4StackKey) {
+		return 0
+	}
+	return c.Tag(a4StackKey)
 }
 
 func (c *char) a4Amount() float64 {
 	if c.Base.Ascension < 4 {
 		return 0.0
 	}
-	stacks := c.Tag(a4StackKey)
+	stacks := c.a4Stacks()
 	c.SetTag(a4StackKey, 0)
 	c.DeleteStatus(a4StackKey)
 	return 3.2 * float64(stacks) * c.TotalAtk()

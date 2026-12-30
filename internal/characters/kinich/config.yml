@@ -105,15 +105,9 @@ abilities:
         box: [3, 5]
         hitlag: {time: 0.01, scale: 0.01, defense_halt: true}
 
-  - name: low_plunge
-    note: Previous action must be a jump buffed via Xianyun's burst for example. Cannot low plunge in nightsoul blessing.
-
-  - name: high_plunge
-    note: Previous action must be a jump buffed via Xianyun's burst for example.
-
   - name: skill
     params:
-      c6-travel: 'C6 Bounce Scalespiker projectile travel time. Default: 50 frames.'
+      c6_travel: 'C6 Bounce Scalespiker projectile travel time. Default: 50 frames.'
       hold: 0 for Tap (default), value between 1 and 301 for Hold to enter Nightsoul and between 1 and 181 to shot Scalespiker. Subtracted by 1 to account for requiring a 1 to activate.
       travel: 'Scalespiker projectile travel time. Default: 13 frames.'
     hitbox:

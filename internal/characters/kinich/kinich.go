@@ -52,7 +52,7 @@ func (c *char) Init() error {
 	c.a4()
 
 	c.c1()
-	c.c4()
+	c.c4Burst()
 
 	c.onExitField()
 	return nil

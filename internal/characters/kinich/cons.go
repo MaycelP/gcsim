@@ -61,6 +61,8 @@ func (c *char) c2ResShredCB(a info.AttackCB) {
 	})
 }
 
+// When in Nightsoul's Blessing, Kinich will restore 5 Energy after using his Loop Shots
+// or after unleashing the Scalespiker Cannon. Energy can be regenerated this way once every 2.8s.
 func (c *char) c4() {
 	if c.Base.Cons < 4 {
 		return
@@ -70,7 +72,13 @@ func (c *char) c4() {
 	}
 	c.AddStatus(c4IcdKey, 2.8*60, true)
 	c.AddEnergy("kinich-c4", 5)
+}
 
+// Additionally, Hail to the Almighty Dragonlord deals 70% more DMG.
+func (c *char) c4Burst() {
+	if c.Base.Cons < 4 {
+		return
+	}
 	m := make([]float64, attributes.EndStatType)
 	c.AddAttackMod(character.AttackMod{
 		Base: modifier.NewBase("kinich-c4-dmgp", -1),

@@ -1013,7 +1013,7 @@
     },
     {
       "ability": "skill",
-      "param": "c6-travel",
+      "param": "c6_travel",
       "desc": "C6 Bounce Scalespiker projectile travel time. Default: 50 frames."
     },
     {
