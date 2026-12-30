@@ -33,7 +33,7 @@ func init() {
 }
 
 func (c *Traveler) Burst(p map[string]int) (action.Info, error) {
-	// first hit at 94, then 30 frames between hits. 9 anemo hits total
+	// first hit at 96 (Aether) / 94 (Lumine), then 30 frames between hits. 9 anemo hits total
 	// yes the game description scams you on the duration
 	duration := burstHitmarks[c.gender] + 30*8
 
@@ -78,7 +78,7 @@ func (c *Traveler) Burst(p map[string]int) (action.Info, error) {
 	}
 
 	for i := range 9 {
-		c.Core.QueueAttackWithSnap(ai, snap, ap, 94+30*i, cb)
+		c.Core.QueueAttackWithSnap(ai, snap, ap, burstHitmarks[c.gender]+30*i, cb)
 
 		c.Core.Tasks.Add(func() {
 			if c.qAbsorb != attributes.NoElement {
@@ -90,7 +90,7 @@ func (c *Traveler) Burst(p map[string]int) (action.Info, error) {
 				c.Core.QueueAttackWithSnap(aiAbs, snapAbs, apAbs, 0, cbAbs)
 			}
 			// check if infused
-		}, 94+30*i)
+		}, burstHitmarks[c.gender]+30*i)
 	}
 
 	c.Core.Tasks.Add(c.absorbCheckQ(c.Core.F, 0, duration/18), 39)

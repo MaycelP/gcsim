@@ -204,6 +204,10 @@ func (c *Traveler) scorchingThresholdOnDamage() {
 		if !c.StatusIsActive(scoringThresholdKey) {
 			return
 		}
+		// only DMG dealt by the current active character triggers the coordinated attack
+		if ae.Info.ActorIndex != c.Core.Player.Active() {
+			return
+		}
 		// ignore burning damage
 		if ae.Info.AttackTag == attacks.AttackTagBurningDamage ||
 			ae.Info.AttackTag == attacks.AttackTagSwirlHydro {

@@ -137,17 +137,18 @@ func (c *Traveler) skillShortHold(travel int) (action.Info, error) {
 		c.c4()
 	}
 
+	// Suffusion drains HP as the Dewdrop is released; the hit lands after its travel time
 	c.QueueCharTask(func() {
 		c.skillLosingHP(&aiHold)
 		c.Core.QueueAttack(
 			aiHold,
 			combat.NewBoxHit(c.Core.Combat.Player(), c.Core.Combat.PrimaryTarget(), info.Point{Y: -0.4}, 0.3, 1.3),
-			0,
-			1,
+			travel,
+			travel+1,
 			c.makeA1CB(),
 			c.makeC4CB(),
 		)
-	}, skillShortHoldFirstDewdropRelease+travel)
+	}, skillShortHoldFirstDewdropRelease)
 
 	c.torrentSurge(skillShortHoldTorrentSurgeHitmark, skillShortHoldSpiritbreathThornHitmark)
 	c.SetCDWithDelay(action.ActionSkill, 10*60, skillShortHoldCdStart)
@@ -181,19 +182,20 @@ func (c *Traveler) skillHold(travel, holdTicks int) (action.Info, error) {
 	extend := 15 * (holdTicks - 1)
 	a1cb := c.makeA1CB()
 	c4cb := c.makeC4CB()
+	// every drain of this hold lands on release, before the Torrent Surge; hits follow travel time
 	for i := 0; i <= extend; i += 15 {
 		c.QueueCharTask(func() {
 			c.skillLosingHP(&aiHold)
 			c.Core.QueueAttack(
 				aiHold,
 				combat.NewBoxHit(c.Core.Combat.Player(), c.Core.Combat.PrimaryTarget(), info.Point{Y: -0.4}, 0.3, 1.3),
-				0,
-				1,
+				travel,
+				travel+1,
 				a1cb,
 				c4cb,
 			)
 			aiHold.FlatDmg = 0
-		}, skillShortHoldFirstDewdropRelease+i+travel)
+		}, skillShortHoldFirstDewdropRelease+i)
 	}
 
 	c.torrentSurge(skillShortHoldTorrentSurgeHitmark+extend, skillShortHoldSpiritbreathThornHitmark+extend)
@@ -282,13 +284,16 @@ func (c *Traveler) torrentSurge(hitmark, spiritHitmark int) {
 		Mult:       skillPress[c.TalentLvlSkill()],
 	}
 
-	if c.Base.Ascension >= 4 {
-		ai.FlatDmg += c.a4Bonus
-		c.a4Bonus = 0
-	}
-
 	hitbox := combat.NewBoxHitOnTarget(c.Core.Combat.Player(), nil, 1.2, 15)
-	c.Core.QueueAttack(ai, hitbox, hitmark, hitmark, c.skillParticleCB)
+	// read the a4 bonus at the hitmark; a char task so hitlag shifts it like the drains
+	surge := ai
+	c.QueueCharTask(func() {
+		if c.Base.Ascension >= 4 {
+			surge.FlatDmg += c.a4Bonus
+			c.a4Bonus = 0
+		}
+		c.Core.QueueAttack(surge, hitbox, 0, 0, c.skillParticleCB)
+	}, hitmark)
 
 	if !c.StatusIsActive(spiritbreathThornICDKey) {
 		ai = info.AttackInfo{
@@ -318,7 +323,8 @@ func (c *Traveler) skillLosingHP(ai *info.AttackInfo) {
 	}
 	ai.FlatDmg = dewdropBonus[c.TalentLvlSkill()] * c.MaxHP()
 
-	drainHP := 0.04 * c.CurrentHP()
+	// Suffusion HP Cost: a fixed 4% of Max HP
+	drainHP := 0.04 * c.MaxHP()
 	c.Core.Player.Drain(info.DrainInfo{
 		ActorIndex: c.Index(),
 		Abil:       "Suffusion",
