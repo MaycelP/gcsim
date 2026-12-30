@@ -46,6 +46,7 @@ var CharNameToKey = map[string]keys.Char{
 	"bina":                    keys.Columbina,
 	"cyno":                    keys.Cyno,
 	"dahlia":                  keys.Dahlia,
+	"danica":                  keys.Danica,
 	"dehya":                   keys.Dehya,
 	"diluc":                   keys.Diluc,
 	"diona":                   keys.Diona,

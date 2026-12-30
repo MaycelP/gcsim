@@ -553,6 +553,28 @@
       "desc": "0 for Tap (default), 1 for Short Hold."
     }
   ],
+  "danica": [
+    {
+      "ability": "attack",
+      "param": "hold",
+      "desc": "1 uses Will to Purge at 150% DMG during C2's Cleansing Edict (an error otherwise). Default 0."
+    },
+    {
+      "ability": "charge",
+      "param": "spins",
+      "desc": "Spin slashes before the final slash. Default 1 (at least 1, at most what fits in 5s)."
+    },
+    {
+      "ability": "low_plunge",
+      "param": "collision",
+      "desc": "1 adds the plunge collision hit. Default 0."
+    },
+    {
+      "ability": "high_plunge",
+      "param": "collision",
+      "desc": "1 adds the plunge collision hit. Default 0."
+    }
+  ],
   "dehya": [
     {
       "ability": "low_plunge",

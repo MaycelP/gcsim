@@ -1,0 +1,199 @@
+use: pipeline
+kind: character
+name: danica
+
+talents:
+  - attackN1: attack(1-Hit DMG)
+  - attackN2: attack(2-Hit DMG)
+  - attackN3: attack(3-Hit DMG)
+  - attackN4: attack(4-Hit DMG)
+  - attackCaSpin: attack(Charged Attack Cyclic DMG)
+  - attackCaFinal: attack(Charged Attack Final DMG)
+  - attackCaStam: attack(Charged Attack Stamina Cost)
+  - attackCaMaxS: attack(Max Duration)
+  - attackPlunge: attack(Plunge DMG)
+  - attackPlungeLow: attack(Low/High Plunge DMG)
+  - attackPlungeHigh: attack(Low/High Plunge DMG|1)
+
+  - skillSkill: skill(Skill DMG)
+  - skillEntry: skill(Will to Protect Stellar-Conduct DMG)
+  - skillOnfield: skill(Will to Purge Stellar-Conduct DMG)
+  - skillCoord: skill(Storm Anchor Coordinated Attack DMG)
+  - skillShieldPct: skill(Shield DMG Absorption)
+  - skillShieldFlat: skill(Shield DMG Absorption|1)
+  - skillAnchor1: skill(Storm Anchor Normal Attack 1-Hit Electro DMG)
+  - skillAnchor2: skill(Storm Anchor Normal Attack 2-Hit Electro DMG)
+  - skillAnchor3: skill(Storm Anchor Normal Attack 3-Hit Electro DMG)
+  - skillAnchor4: skill(Storm Anchor Normal Attack 4-Hit Electro DMG)
+  - skillAnchorDur: skill(Storm Anchor Duration)
+  - skillEntryCd: skill(Will to Protect CD)
+  - skillSkillCd: skill(Skill CD)
+
+  - burstB1: burst(1-Hit Electro DMG/Stellar-Conduct DMG)
+  - burstB1Sc: burst(1-Hit Electro DMG/Stellar-Conduct DMG|1)
+  - burstB234: burst(2/3/4-Hit Electro DMG)
+  - burstB5: burst(5-Hit Electro DMG/Stellar-Conduct DMG)
+  - burstB5Sc: burst(5-Hit Electro DMG/Stellar-Conduct DMG|1)
+  - burstAtkRatio: burst(ATK Bonus Ratio)
+  - burstAtkCap: burst(Max ATK Bonus)
+  - burstOnfieldUp: burst(Will to Purge DMG Increase)
+  - burstBuffDur: burst(Buff Duration)
+  - burstCd: burst(CD)
+  - burstEnergy: burst(Energy Cost)
+
+docs:
+  fields:
+    .danica.will-to-cleanse: Current Will to Cleanse (0 to 100).
+    .danica.form: Current Attendant Form (0 none, 1 Maid - Royal Guard, 2 Maid - Cleaner).
+    .danica.anchor: Whether the Storm Anchor is present.
+    .danica.uses: Will to Purge hits since Maid - Cleaner form began (the Storm Anchor ends at 5).
+    .danica.a4: Stacks of her A4 (Maid - Cleaner form).
+    .danica.edict: Whether C2's Cleansing Edict is active (attack[hold=1] uses Will to Purge at 150%).
+  issues:
+    - "Frames are partly counted from public 60 fps footage of the release build (2 to 11 samples each). There is no count sheet; the rest are borrowed or estimated as listed below."
+    - "Footage: SevenPls (https://youtu.be/ATIf9TVyz3Q), SevenPls2 (https://youtu.be/IOCvAYWiZ9w), MMOJACKX57 (https://youtu.be/4k0CmjPh4DA, https://youtu.be/nsw7RzuPxwA), Shadow GG (https://youtu.be/j4JO9FzWOyM), Komemos (https://youtu.be/YOvGpnJbEsM), IWinToLose Gaming (https://youtu.be/t47l3_c1lpo)."
+    - "Borrowed from Dehya: the N2 to N4 hit times, N4's length, the Skill's and recast's swap, dash and jump cancels, Will to Purge or Will to Protect into N1, the plunges, and the Normal Attacks' hitlag, poise and hitboxes."
+    - "Borrowed from Noelle: the Charged Attack's frames, hitlag, poise and hitboxes."
+    - "Estimated frames: Skill to Burst, Will to Protect to the Skill, Will to Purge to itself or the Burst, and the Burst's swap, dash and jump cancels. Will to Purge repeats 5 frames faster than on footage."
+    - "The Skill, Will to Protect, Will to Purge and the Burst's hits have no hitlag or poise set (unknown). On footage the Burst's hits 2 to 5 land about 5 frames later."
+    - "3 of 14 Burst casts seen were about 18 frames longer. The cause is unknown and it is not modelled."
+    - "The Storm Anchor is summoned at the Skill's hit (estimate). The 5 particles per 16s are read from the ability data, not counted in game."
+    - "Will to Protect resets the Storm Anchor's duration to 25s, as the talent text says, rather than adding 25s to the time left."
+    - "C2's Raise a Chorus in Maid - Cleaner form is read as +500% of her ATK for the hit (2 stacks). The ability's formula could also be read as 250%."
+    - "C2's Raise a Chorus spends one stack for each enemy that a Stellar-Conduct AoE hit damages (the text does not say)."
+    - "C2's combat-entry Will to Protect fires once per sim, on the first switch to her, so not at the start for a team that opens on her."
+    - "C2's held attack leaves Royal Guard form, so it ends the Royal Aegis and the Burst's 20s window (at C4 the Cleaner form's own Aegis follows). The talent text is followed; the ability data has a separate 25s timer for the Aegis."
+    - "How her 14% Base Stellar-Conduct DMG bonus stacks with other characters' bonuses (Odette, Sandrone, ...) is unknown; they are added."
+    - "The Burst's 20s window starts at the button press, so Royal Guard's ATK bonus counts for the Burst's own hits (estimate)."
+    - "The Will to Purge that enters Maid - Cleaner form counts for the Normal Attack skip, so the first string already skips N1 (estimate)."
+    - "C6's per 1000 / per 500 ATK bonuses scale continuously, not in whole steps (not checked)."
+    - "The Charged Attack's Stamina is taken at the press instead of being drained over time."
+    - "The utility passive (Swift Stride in Sheer Cold) is not implemented."
+    - "The Storm Anchor, Attendant Form, Royal Aegis and Burst window timers are not extended by hitlag (not checked)."
+
+abilities:
+  - name: attack
+    params:
+      hold: 1 uses Will to Purge at 150% DMG during C2's Cleansing Edict (an error otherwise). Default 0.
+    hitbox:
+      - name: N1
+        note: Also the Storm Anchor N1.
+        shape: Circle
+        center: Player
+        offset: [0, 0.5]
+        radius: 2.2
+        hitlag: {time: 0.09, scale: 0.01, defense_halt: true}
+
+      - name: N2
+        note: Also the Storm Anchor N2.
+        shape: Box
+        center: Player
+        offset: [0, -1.3]
+        box: [2.3, 4.3]
+        hitlag: {time: 0.1, scale: 0.01, defense_halt: true}
+
+      - name: N3
+        note: Two hits. Also the Storm Anchor N3.
+        shape: Circle
+        center: Player
+        offset: [0, 0.5]
+        radius: 1.8
+        hitlag: {time: 0.08, scale: 0.01, defense_halt: true}
+
+      - name: N4
+        note: Also the Storm Anchor N4.
+        shape: Box
+        center: Player
+        offset: [0, -0.8]
+        box: [3, 4.3]
+        hitlag: {time: 0.12, scale: 0.01, defense_halt: true}
+
+  - name: charge
+    params:
+      spins: Spin slashes before the final slash. Default 1 (at least 1, at most what fits in 5s).
+    hitbox:
+      - name: CA-Spin
+        note: Noelle's (borrowed).
+        shape: Circle
+        center: Player
+        offset: [0, 0.3]
+        radius: 3
+        hitlag: {time: 0.03, scale: 0.01, defense_halt: true}
+
+      - name: CA-Final
+        note: Noelle's (borrowed).
+        shape: Circle
+        center: Player
+        radius: 3.5
+        hitlag: {time: 0.15, scale: 0.01, defense_halt: true}
+
+  - name: low_plunge
+    params:
+      collision: 1 adds the plunge collision hit. Default 0.
+    hitbox:
+      - name: Collision
+        shape: Circle
+        center: Player
+        offset: [0, 1]
+        radius: 1
+
+      - name: Low-Plunge
+        shape: Circle
+        center: Player
+        offset: [0, 1]
+        radius: 3
+
+  - name: high_plunge
+    params:
+      collision: 1 adds the plunge collision hit. Default 0.
+    hitbox:
+      - name: Collision
+        shape: Circle
+        center: Player
+        offset: [0, 1]
+        radius: 1
+
+      - name: High-Plunge
+        shape: Circle
+        center: Player
+        offset: [0, 1]
+        radius: 5
+
+  - name: skill
+    hitbox:
+      - name: E
+        shape: Circle
+        center: Player
+        radius: 4.5
+
+      - name: Storm-Anchor-Coordinated-Attack
+        note: Centered on the enemy hit by the active character.
+        shape: Circle
+        center: Target
+        radius: 4
+
+      - name: Will-to-Protect
+        shape: Circle
+        center: PrimaryTarget
+        radius: 6
+
+      - name: Will-to-Purge
+        shape: Circle
+        center: PrimaryTarget
+        radius: 7
+
+  - name: burst
+    hitbox:
+      - name: Q
+        note: All five hits and the two Stellar-Conduct hits.
+        shape: Circle
+        center: PrimaryTarget
+        radius: 7
+
+  - name: asc
+    hitbox:
+      - name: A1-Storm-Anchor-Area
+        note: Not an attack. Enemies inside get the A1 RES reduction.
+        shape: Circle
+        center: Player
+        radius: 10

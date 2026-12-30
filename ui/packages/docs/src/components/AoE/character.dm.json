@@ -3681,6 +3681,140 @@
       "radius": 5.5
     }
   ],
+  "danica": [
+    {
+      "ability": "attack",
+      "name": "N1",
+      "note": "Also the Storm Anchor N1.",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 0.5,
+      "radius": 2.2
+    },
+    {
+      "ability": "attack",
+      "name": "N2",
+      "note": "Also the Storm Anchor N2.",
+      "shape": "Box",
+      "center": "Player",
+      "offset_y": -1.3,
+      "box_x": 2.3,
+      "box_y": 4.3
+    },
+    {
+      "ability": "attack",
+      "name": "N3",
+      "note": "Two hits. Also the Storm Anchor N3.",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 0.5,
+      "radius": 1.8
+    },
+    {
+      "ability": "attack",
+      "name": "N4",
+      "note": "Also the Storm Anchor N4.",
+      "shape": "Box",
+      "center": "Player",
+      "offset_y": -0.8,
+      "box_x": 3,
+      "box_y": 4.3
+    },
+    {
+      "ability": "charge",
+      "name": "CA-Spin",
+      "note": "Noelle's (borrowed).",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 0.3,
+      "radius": 3
+    },
+    {
+      "ability": "charge",
+      "name": "CA-Final",
+      "note": "Noelle's (borrowed).",
+      "shape": "Circle",
+      "center": "Player",
+      "radius": 3.5
+    },
+    {
+      "ability": "low_plunge",
+      "name": "Collision",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 1,
+      "radius": 1
+    },
+    {
+      "ability": "low_plunge",
+      "name": "Low-Plunge",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 1,
+      "radius": 3
+    },
+    {
+      "ability": "high_plunge",
+      "name": "Collision",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 1,
+      "radius": 1
+    },
+    {
+      "ability": "high_plunge",
+      "name": "High-Plunge",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 1,
+      "radius": 5
+    },
+    {
+      "ability": "skill",
+      "name": "E",
+      "shape": "Circle",
+      "center": "Player",
+      "radius": 4.5
+    },
+    {
+      "ability": "skill",
+      "name": "Storm-Anchor-Coordinated-Attack",
+      "note": "Centered on the enemy hit by the active character.",
+      "shape": "Circle",
+      "center": "Target",
+      "radius": 4
+    },
+    {
+      "ability": "skill",
+      "name": "Will-to-Protect",
+      "shape": "Circle",
+      "center": "PrimaryTarget",
+      "radius": 6
+    },
+    {
+      "ability": "skill",
+      "name": "Will-to-Purge",
+      "shape": "Circle",
+      "center": "PrimaryTarget",
+      "radius": 7
+    },
+    {
+      "ability": "burst",
+      "name": "Q",
+      "note": "All five hits and the two Stellar-Conduct hits.",
+      "shape": "Circle",
+      "center": "PrimaryTarget",
+      "radius": 7
+    },
+    {
+      "ability": "asc",
+      "name": "A1-Storm-Anchor-Area",
+      "note": "Not an attack. Enemies inside get the A1 RES reduction.",
+      "shape": "Circle",
+      "center": "Player",
+      "radius": 10
+    }
+  ],
   "dehya": [
     {
       "ability": "attack",

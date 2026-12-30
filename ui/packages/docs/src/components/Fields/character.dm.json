@@ -103,6 +103,32 @@
       "desc": "Amount of gravity accumulated."
     }
   ],
+  "danica": [
+    {
+      "field": ".danica.a4",
+      "desc": "Stacks of her A4 (Maid - Cleaner form)."
+    },
+    {
+      "field": ".danica.anchor",
+      "desc": "Whether the Storm Anchor is present."
+    },
+    {
+      "field": ".danica.edict",
+      "desc": "Whether C2's Cleansing Edict is active (attack[hold=1] uses Will to Purge at 150%)."
+    },
+    {
+      "field": ".danica.form",
+      "desc": "Current Attendant Form (0 none, 1 Maid - Royal Guard, 2 Maid - Cleaner)."
+    },
+    {
+      "field": ".danica.uses",
+      "desc": "Will to Purge hits since Maid - Cleaner form began (the Storm Anchor ends at 5)."
+    },
+    {
+      "field": ".danica.will-to-cleanse",
+      "desc": "Current Will to Cleanse (0 to 100)."
+    }
+  ],
   "durin": [
     {
       "field": ".durin.a4-stacks",

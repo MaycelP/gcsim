@@ -8,6 +8,28 @@
   "chasca": [
     "Cannot jump while in Nightsoul Blessing"
   ],
+  "danica": [
+    "Frames are partly counted from public 60 fps footage of the release build (2 to 11 samples each). There is no count sheet; the rest are borrowed or estimated as listed below.",
+    "Footage: SevenPls (https://youtu.be/ATIf9TVyz3Q), SevenPls2 (https://youtu.be/IOCvAYWiZ9w), MMOJACKX57 (https://youtu.be/4k0CmjPh4DA, https://youtu.be/nsw7RzuPxwA), Shadow GG (https://youtu.be/j4JO9FzWOyM), Komemos (https://youtu.be/YOvGpnJbEsM), IWinToLose Gaming (https://youtu.be/t47l3_c1lpo).",
+    "Borrowed from Dehya: the N2 to N4 hit times, N4's length, the Skill's and recast's swap, dash and jump cancels, Will to Purge or Will to Protect into N1, the plunges, and the Normal Attacks' hitlag, poise and hitboxes.",
+    "Borrowed from Noelle: the Charged Attack's frames, hitlag, poise and hitboxes.",
+    "Estimated frames: Skill to Burst, Will to Protect to the Skill, Will to Purge to itself or the Burst, and the Burst's swap, dash and jump cancels. Will to Purge repeats 5 frames faster than on footage.",
+    "The Skill, Will to Protect, Will to Purge and the Burst's hits have no hitlag or poise set (unknown). On footage the Burst's hits 2 to 5 land about 5 frames later.",
+    "3 of 14 Burst casts seen were about 18 frames longer. The cause is unknown and it is not modelled.",
+    "The Storm Anchor is summoned at the Skill's hit (estimate). The 5 particles per 16s are read from the ability data, not counted in game.",
+    "Will to Protect resets the Storm Anchor's duration to 25s, as the talent text says, rather than adding 25s to the time left.",
+    "C2's Raise a Chorus in Maid - Cleaner form is read as +500% of her ATK for the hit (2 stacks). The ability's formula could also be read as 250%.",
+    "C2's Raise a Chorus spends one stack for each enemy that a Stellar-Conduct AoE hit damages (the text does not say).",
+    "C2's combat-entry Will to Protect fires once per sim, on the first switch to her, so not at the start for a team that opens on her.",
+    "C2's held attack leaves Royal Guard form, so it ends the Royal Aegis and the Burst's 20s window (at C4 the Cleaner form's own Aegis follows). The talent text is followed; the ability data has a separate 25s timer for the Aegis.",
+    "How her 14% Base Stellar-Conduct DMG bonus stacks with other characters' bonuses (Odette, Sandrone, ...) is unknown; they are added.",
+    "The Burst's 20s window starts at the button press, so Royal Guard's ATK bonus counts for the Burst's own hits (estimate).",
+    "The Will to Purge that enters Maid - Cleaner form counts for the Normal Attack skip, so the first string already skips N1 (estimate).",
+    "C6's per 1000 / per 500 ATK bonuses scale continuously, not in whole steps (not checked).",
+    "The Charged Attack's Stamina is taken at the press instead of being drained over time.",
+    "The utility passive (Swift Stride in Sheer Cold) is not implemented.",
+    "The Storm Anchor, Attendant Form, Royal Aegis and Burst window timers are not extended by hitlag (not checked)."
+  ],
   "iansan": [
     "Movement must be provided by the user in the action params or by using the `movement` system function to generate Nightsoul points."
   ],
