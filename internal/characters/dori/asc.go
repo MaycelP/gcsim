@@ -22,6 +22,11 @@ func (c *char) a1() {
 	reduce := func(args ...any) {
 		atk := args[1].(*info.AttackEvent)
 
+		// the Jinni (Burst) connects to the on field character
+		// TODO: being too far away to be connected (see burstArea) is not checked here
+		if !c.StatusIsActive(jinniKey) {
+			return
+		}
 		if c.Core.Player.Active() != atk.Info.ActorIndex { // only for on field character
 			return
 		}

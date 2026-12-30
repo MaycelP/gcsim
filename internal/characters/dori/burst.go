@@ -16,6 +16,11 @@ var burstFrames []int
 
 const (
 	burstHitmark = 28
+	burstTicks   = 32
+	// The Jinni is treated as out from the cast of the Burst until the last connector tick queued below.
+	// TODO: that is 772 frames, the talent table says "Duration 12s"
+	jinniKey      = "dori-jinni"
+	jinniDuration = burstHitmark + 24*(burstTicks-1)
 )
 
 func init() {
@@ -43,8 +48,9 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 	burstArea := combat.NewCircleHitOnTarget(c.Core.Combat.Player(), info.Point{Y: 5}, 10)
 	burstPos := burstArea.Shape.Pos()
 	icdSrc := []int{math.MinInt32, math.MinInt32, math.MinInt32, math.MinInt32}
+	c.AddStatus(jinniKey, jinniDuration, false)
 	// 32 damage ticks
-	for i := range 32 {
+	for i := range burstTicks {
 		c.Core.Tasks.Add(func() {
 			p, ok := c.Core.Combat.Player().(*avatar.Player)
 			if !ok {
