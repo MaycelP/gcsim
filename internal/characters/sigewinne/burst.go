@@ -17,7 +17,8 @@ import (
 var endLag []int
 
 const (
-	chargeBurstDur = 99
+	chargeBurstDur   = 99
+	burstMaxDroplets = 2
 )
 
 func init() {
@@ -36,6 +37,9 @@ func (c *char) burstFindDroplets() {
 	indices := c.Core.Combat.Rand.Perm(len(droplets))
 	orbs := 0
 	for _, ind := range indices {
+		if orbs >= burstMaxDroplets {
+			break
+		}
 		g := droplets[ind]
 		c.consumeDroplet(g)
 		orbs += 1
@@ -150,7 +154,7 @@ func (c *char) burstWave() {
 		StrikeType:   attacks.StrikeTypeDefault,
 		Element:      attributes.Hydro,
 		Durability:   25,
-		FlatDmg:      burstDMG[c.TalentLvlAttack()] * c.MaxHP(),
+		FlatDmg:      burstDMG[c.TalentLvlBurst()] * c.MaxHP(),
 		HitlagFactor: 0.01,
 	}
 	c.Core.QueueAttack(ai, ap, 0, 0, c.c2CB)
