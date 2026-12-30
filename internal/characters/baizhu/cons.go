@@ -89,7 +89,7 @@ func (c *char) c4() {
 }
 
 // Increases the DMG dealt by Holistic Revivification's Spiritveins by 8% of Baizhu's Max HP.
-// Additionally, when Gossamer Sprite or Gossamer Sprite: Splice hit opponents, there is a 100% chance of generating one of Healing Holism's
+// Additionally, when Gossamer Sprite or Gossamer Sprite: Splice hit opponents, there is a 100% chance of generating one of Holistic Revivification's
 // Seamless Shields. This effect can only be triggered once by a Gossamer Sprite or Gossamer Sprite: Splice.
 func (c *char) makeC6CB() info.AttackCBFunc {
 	done := false
@@ -98,6 +98,10 @@ func (c *char) makeC6CB() info.AttackCBFunc {
 			return
 		}
 		done = true
-		c.summonSeamlessShield()
+		// a new Seamless Shield generated while one is up heals the active character
+		// (and unleashes a Spiritvein, see summonSeamlessShield)
+		if c.summonSeamlessShield() {
+			c.summonSeamlessShieldHealing()
+		}
 	}
 }

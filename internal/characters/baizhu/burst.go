@@ -32,9 +32,11 @@ func init() {
 }
 
 func (c *char) Burst(p map[string]int) (action.Info, error) {
-	// no heal on first shield
+	// no heal on first shield, unless it replaces a Seamless Shield that is still up (C6)
 	c.Core.Tasks.Add(func() {
-		c.summonSeamlessShield()
+		if c.summonSeamlessShield() {
+			c.summonSeamlessShieldHealing()
+		}
 	}, burstFirstShield)
 
 	// refresh shield 5 times
@@ -60,7 +62,9 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 	}, nil
 }
 
-func (c *char) summonSeamlessShield() {
+// summonSeamlessShield generates a Seamless Shield and reports whether it replaced
+// one that was still up. If so, it unleashes a Spiritvein; the caller does the heal.
+func (c *char) summonSeamlessShield() bool {
 	// add shield
 	exist := c.Core.Player.Shields.Get(shield.BaizhuBurst)
 	shieldamt := (burstShieldPP[c.TalentLvlBurst()]*c.MaxHP() + burstShieldFlat[c.TalentLvlBurst()])
@@ -68,6 +72,7 @@ func (c *char) summonSeamlessShield() {
 		c.summonSpiritvein()
 	}
 	c.Core.Player.Shields.Add(c.newShield(shieldamt, burstShieldExpiry))
+	return exist != nil
 }
 
 func (c *char) summonSeamlessShieldHealing() {

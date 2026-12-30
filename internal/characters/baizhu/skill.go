@@ -74,7 +74,16 @@ func (c *char) chain(src, count int) info.AttackCBFunc {
 	if count == 3 {
 		return nil
 	}
+	done := false
 	return func(a info.AttackCB) {
+		// the Sprite continues only once per attack, even if several targets were hit
+		if a.Target.Type() != info.TargettableEnemy {
+			return
+		}
+		if done {
+			return
+		}
+		done = true
 		// on hit figure out the next target
 		next := c.Core.Combat.RandomEnemyWithinArea(combat.NewCircleHitOnTarget(a.Target, nil, 10), nil)
 		if next == nil {
@@ -125,7 +134,7 @@ func (c *char) skillHealing() {
 			Caller:  c.Index(),
 			Target:  -1,
 			Message: "Universal Diagnosis Healing",
-			Src:     skillHealPP[c.TalentLvlBurst()]*c.MaxHP() + skillHealFlat[c.TalentLvlBurst()],
+			Src:     skillHealPP[c.TalentLvlSkill()]*c.MaxHP() + skillHealFlat[c.TalentLvlSkill()],
 			Bonus:   c.Stat(attributes.Heal),
 		})
 	}, skillReturnTravel)
