@@ -59,82 +59,89 @@ func NewSet(c *core.Core, char *character.CharWrapper, count int, param map[stri
 			},
 		})
 	}
-	if count >= 4 {
-		bubbleICDExpiry := 0
-
-		// On Heal subscription to start accumulating the healing
-		c.Events.Subscribe(event.OnHeal, func(args ...any) {
-			src := args[0].(*info.HealInfo)
-			healAmt := args[4].(float64)
-
-			if src.Caller != char.Index() {
-				return
-			}
-
-			// OHC must either be inactive or this equipped character has to have an OHC bubble active
-			if c.Flags.Custom["OHCActiveChar"] != -1 && c.Flags.Custom["OHCActiveChar"] != float64(char.Index()) {
-				return
-			}
-
-			s.bubbleHealStacks += healAmt
-			if s.bubbleHealStacks >= 30000 {
-				s.bubbleHealStacks = 30000
-			}
-
-			// Activate bubble if this character's bubble is off CD, and add the bubble pop task
-			if bubbleICDExpiry < c.F {
-				s.bubbleDurationExpiry = c.F + 3*60
-				bubbleICDExpiry = c.F + 3.5*60
-
-				c.Flags.Custom["OHCActiveChar"] = float64(char.Index())
-
-				// Bubble pop task
-				c.Tasks.Add(func() {
-					// Bubble is physical damage. This is handled in the reaction damage function, so it is not affected by physical dmg bonus/enemy defense
-					// d := c.Snapshot(
-					// 	"OHC Damage",
-					// 	core.AttackTagNone,
-					// 	core.ICDTagNone,
-					// 	core.ICDGroupDefault,
-					// 	core.StrikeTypeDefault,
-					// 	core.Physical,
-					// 	0,
-					// 	0,
-					// )
-					// d.Targets = core.TargetAll
-					// d.IsOHCDamage = true
-					// d.FlatDmg = bubbleHealStacks * .9
-					// c.QueueDmg(&d, 0)
-
-					atk := info.AttackInfo{
-						ActorIndex:       char.Index(),
-						Abil:             "Sea-Dyed Foam",
-						AttackTag:        attacks.AttackTagNoneStat,
-						ICDTag:           attacks.ICDTagNone,
-						ICDGroup:         attacks.ICDGroupDefault,
-						StrikeType:       attacks.StrikeTypeDefault,
-						Element:          attributes.Physical,
-						IgnoreDefPercent: 1,
-						FlatDmg:          s.bubbleHealStacks * .9,
-					}
-					// snapshot -1 since we don't need stats
-					c.QueueAttack(atk, combat.NewCircleHitOnTarget(c.Combat.Player(), nil, 6), -1, 1)
-
-					// Reset
-					c.Flags.Custom["OHCActiveChar"] = -1
-					s.bubbleHealStacks = 0
-				}, 3*60)
-
-				c.Log.NewEvent("ohc bubble activated", glog.LogArtifactEvent, char.Index()).
-					Write("bubble_pops_at", s.bubbleDurationExpiry).
-					Write("ohc_icd_expiry", bubbleICDExpiry)
-			}
-
-			c.Log.NewEvent("ohc bubble accumulation", glog.LogArtifactEvent, char.Index()).
-				Write("bubble_pops_at", s.bubbleDurationExpiry).
-				Write("bubble_total", s.bubbleHealStacks)
-		}, fmt.Sprintf("ohc-4pc-heal-accumulation-%v", char.Base.Key.String()))
+	if count < 4 {
+		return &s, nil
 	}
+
+	bubbleICDExpiry := 0
+
+	// On Heal subscription to start accumulating the healing
+	c.Events.Subscribe(event.OnHeal, func(args ...any) {
+		src := args[0].(*info.HealInfo)
+		healAmt := args[4].(float64)
+
+		if src.Caller != char.Index() {
+			return
+		}
+
+		// OHC must either be inactive or this equipped character has to have an OHC bubble active
+		if c.Flags.Custom["OHCActiveChar"] != -1 && c.Flags.Custom["OHCActiveChar"] != float64(char.Index()) {
+			return
+		}
+
+		// between the pop (3s) and the next allowed Foam (3.5s), healing is not accumulated
+		if c.Flags.Custom["OHCActiveChar"] == -1 && bubbleICDExpiry >= c.F {
+			return
+		}
+
+		s.bubbleHealStacks += healAmt
+		if s.bubbleHealStacks >= 30000 {
+			s.bubbleHealStacks = 30000
+		}
+
+		// Activate bubble if this character's bubble is off CD, and add the bubble pop task
+		if bubbleICDExpiry < c.F {
+			s.bubbleDurationExpiry = c.F + 3*60
+			bubbleICDExpiry = c.F + 3.5*60
+
+			c.Flags.Custom["OHCActiveChar"] = float64(char.Index())
+
+			// Bubble pop task
+			c.Tasks.Add(func() {
+				// Bubble is physical damage. This is handled in the reaction damage function, so it is not affected by physical dmg bonus/enemy defense
+				// d := c.Snapshot(
+				// 	"OHC Damage",
+				// 	core.AttackTagNone,
+				// 	core.ICDTagNone,
+				// 	core.ICDGroupDefault,
+				// 	core.StrikeTypeDefault,
+				// 	core.Physical,
+				// 	0,
+				// 	0,
+				// )
+				// d.Targets = core.TargetAll
+				// d.IsOHCDamage = true
+				// d.FlatDmg = bubbleHealStacks * .9
+				// c.QueueDmg(&d, 0)
+
+				atk := info.AttackInfo{
+					ActorIndex:       char.Index(),
+					Abil:             "Sea-Dyed Foam",
+					AttackTag:        attacks.AttackTagNoneStat,
+					ICDTag:           attacks.ICDTagNone,
+					ICDGroup:         attacks.ICDGroupDefault,
+					StrikeType:       attacks.StrikeTypeDefault,
+					Element:          attributes.Physical,
+					IgnoreDefPercent: 1,
+					FlatDmg:          s.bubbleHealStacks * .9,
+				}
+				// snapshot -1 since we don't need stats
+				c.QueueAttack(atk, combat.NewCircleHitOnTarget(c.Combat.Player(), nil, 6), -1, 1)
+
+				// Reset
+				c.Flags.Custom["OHCActiveChar"] = -1
+				s.bubbleHealStacks = 0
+			}, 3*60)
+
+			c.Log.NewEvent("ohc bubble activated", glog.LogArtifactEvent, char.Index()).
+				Write("bubble_pops_at", s.bubbleDurationExpiry).
+				Write("ohc_icd_expiry", bubbleICDExpiry)
+		}
+
+		c.Log.NewEvent("ohc bubble accumulation", glog.LogArtifactEvent, char.Index()).
+			Write("bubble_pops_at", s.bubbleDurationExpiry).
+			Write("bubble_total", s.bubbleHealStacks)
+	}, fmt.Sprintf("ohc-4pc-heal-accumulation-%v", char.Base.Key.String()))
 
 	return &s, nil
 }
