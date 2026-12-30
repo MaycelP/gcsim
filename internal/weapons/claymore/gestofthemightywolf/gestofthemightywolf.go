@@ -22,6 +22,7 @@ type Weapon struct {
 	stacks              int
 	mod                 []float64
 	isHexereiSecretRite bool
+	lastNormalTrigger   int
 }
 
 const (
@@ -42,6 +43,8 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 		core:   c,
 		refine: p.Refine,
 		mod:    make([]float64, attributes.EndStatType),
+
+		lastNormalTrigger: -1,
 	}
 
 	m := make([]float64, attributes.EndStatType)
@@ -68,6 +71,11 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 		if atk.Info.AttackTag != attacks.AttackTagNormal {
 			return
 		}
+		// once every 0.01s, which is shorter than one frame: same-frame hits trigger only once
+		if w.lastNormalTrigger == c.F {
+			return
+		}
+		w.lastNormalTrigger = c.F
 		w.addStacks("normal", 1)
 	}, fmt.Sprintf("gest-of-the-mighty-wolf-on-normal-attack-%v", char.Base.Key.String()))
 
