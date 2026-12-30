@@ -165,6 +165,8 @@ func (c *char) lowPlungeBXY(p map[string]int) action.Info {
 		combat.NewCircleHitOnTarget(c.Core.Combat.Player(), info.Point{Y: 1}, lowPlungeRadius),
 		lowPlungeHitmarkB,
 		lowPlungeHitmarkB,
+		c.burstRestorefunc,
+		c.c6,
 	)
 
 	return action.Info{
@@ -258,6 +260,8 @@ func (c *char) highPlungeBXY(p map[string]int) action.Info {
 		combat.NewCircleHitOnTarget(c.Core.Combat.Player(), info.Point{Y: 1}, highPlungeRadius),
 		highPlungeHitmarkB,
 		highPlungeHitmarkB,
+		c.burstRestorefunc,
+		c.c6,
 	)
 
 	return action.Info{
@@ -301,5 +305,12 @@ func (c *char) plungeCollisionB(delay int) {
 		Mult:           collision[c.TalentLvlBurst()] + resolveBonus[c.TalentLvlBurst()]*c.stacksConsumed,
 	}
 
-	c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.Player(), info.Point{Y: 1}, 1), delay, delay)
+	c.Core.QueueAttack(
+		ai,
+		combat.NewCircleHitOnTarget(c.Core.Combat.Player(), info.Point{Y: 1}, 1),
+		delay,
+		delay,
+		c.burstRestorefunc,
+		c.c6,
+	)
 }

@@ -123,10 +123,11 @@ func (c *char) onSwapClearBurst() {
 func (c *char) onBurstStackCount() {
 	// TODO: this used to be on PostBurst; need to check if it works correctly still
 	c.Core.Events.Subscribe(event.OnEnergyBurst, func(args ...any) {
-		if c.Core.Player.Active() == c.Index() {
+		char := args[0].(*character.CharWrapper)
+		// excluding the Raiden Shogun herself
+		if char.Index() == c.Index() {
 			return
 		}
-		char := args[0].(*character.CharWrapper)
 		amount := args[2].(float64)
 		// add stacks based on char max energy
 		stacks := resolveStackGain[c.TalentLvlBurst()] * amount
