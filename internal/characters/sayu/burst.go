@@ -72,8 +72,8 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 	// - after q initial hit hitlag happened
 	// - before sayu can get affected by any more hitlag
 	c.QueueCharTask(func() {
-		// first tick is at 145
-		for i := 145 - tickTaskDelay; i < 145+540-tickTaskDelay; i += 90 {
+		// first tick is at 145, then every 1.5s for 7 ticks in total
+		for i := 145 - tickTaskDelay; i <= 145+540-tickTaskDelay; i += 90 {
 			c.Core.Tasks.Add(func() {
 				// check for player
 				// only check HP of active character
