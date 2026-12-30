@@ -27,7 +27,8 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 			if !ok {
 				return nil
 			}
-			if x.AuraContains(attributes.Hydro, attributes.Electro, attributes.Cryo) {
+			// Frozen is unverified: the passive text only names Hydro and Electro
+			if x.AuraContains(attributes.Hydro, attributes.Electro, attributes.Frozen) {
 				m[attributes.DmgP] = 0.09 + float64(r)*0.03
 				return m
 			}
