@@ -92,6 +92,8 @@ const (
 	ICDTagVarkaExtraAttackWind
 	ICDTagVarkaNormalAttackElem
 	ICDTagVarkaNormalAttackWind
+	ICDTagVesnaElementalArt
+	ICDTagVesnaTranspose
 	ICDTagWandererA4
 	ICDTagWandererC6
 	ICDTagXilonenSkate

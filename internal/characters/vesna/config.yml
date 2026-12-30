@@ -1,0 +1,253 @@
+use: pipeline
+kind: character
+name: vesna
+
+# ICD: Windborne Sword Lv. 1, the Lv. 2 slash, the Lv. 2 and Lv. 3 Spirit
+# Blades (outside Radiance) and the Wind Pinions share the attenuation group
+# Vesna_MagicSword under the tag Vesna_ElementalArt. The C6 Windborne Sword:
+# Transpose hits use the same group under a separate tag, Vesna_Elemental_Art.
+# The group values come from AttackAttenuationExcelConfigData.
+override:
+  icd_group:
+    VesnaMagicSword:
+      name: Vesna_MagicSword
+
+combat:
+  icd_tags:
+    - VesnaElementalArt
+    - VesnaTranspose
+  icd_groups:
+    - VesnaMagicSword
+
+talents:
+  - attack:
+      - attack(1-Hit DMG)
+      - attack(2-Hit DMG)
+      - - attack(3-Hit DMG) # {}x2
+        - attack(3-Hit DMG) # {}x2
+      - attack(4-Hit DMG)
+      - attack(5-Hit DMG)
+      - attack(6-Hit DMG)
+  - charge: attack(Charged Attack DMG)
+  - collision: attack(Plunge DMG)
+  - lowPlunge: attack(Low/High Plunge DMG) # {}/{}
+  - highPlunge: attack(Low/High Plunge DMG|1) # {}/{}
+
+  - skill: skill(Skill DMG)
+  # There is no "Windborne Sword Lv. 3 DMG" row: a Lv. 3 use deals four
+  # Spirit Blades and a final hit, with no slash.
+  - windborne:
+      - skill(Windborne Sword Lv. 1 DMG)
+      - skill(Windborne Sword Lv. 2 DMG)
+  - spiritBladeLv2: skill(Windborne Sword Lv. 2 Spirit Blade DMG)
+  - spiritBladeLv3: skill(Windborne Sword Lv. 3 Spirit Blade DMG) # {}x4
+  - spiritBladeLv3Final: skill(Windborne Sword Lv. 3 Spirit Blade Final Hit DMG)
+  - spiritBladeLv2SSw: skill(Windborne Sword Lv. 2 Spirit Blade Stellar Swirl DMG)
+  - spiritBladeLv3SSw: skill(Windborne Sword Lv. 3 Spirit Blade Stellar Swirl DMG) # {}x4
+  - spiritBladeLv3FinalSSw: skill(Windborne Sword Lv. 3 Spirit Blade Final Hit Stellar Swirl DMG)
+  - pinion: skill(Wind Pinion DMG)
+  - skillModeDuration: skill(Armed for Action Duration)
+  - skillCD: skill(CD)
+
+  - burst: burst(Spirit Blade DMG)
+  - burstSSw: burst(Spirit Blade Stellar Swirl DMG)
+
+  - a1Duration: a1#0
+  - a1MaxStacks: a1#1
+  - a1PerStack: a1#2
+  - a4AtkPerCryoAnemo: a4#0
+  - a4EMPerOther: a4#1
+  - c1StellarSwirlBonus: c1#1
+  - c2AtkBonus: c2#0
+  - c4A4Multiplier: c4#0 # "3 times their original values" = +2x
+  - c6Window: c6#0
+  - c6TransposeDMG: c6#1
+  - c6TransposeBladeDMG: c6#2
+  - c6StellarSwirlElevate: c6#3
+
+docs:
+  fields:
+    .vesna.mode: 1 while Armed for Action is active, 0 otherwise.
+    .vesna.essence: Current Sword Essence (0-90; one stack is 30).
+    .vesna.essence-stacks: Current Sword Essence in whole stacks (0-3).
+    .vesna.ws-level: Level of the next Windborne Sword (1-3) while Armed for Action is active, 0 otherwise.
+    .vesna.lv3-uses: Number of Lv. 3 Windborne Swords used in the current Armed for Action, 0 outside it.
+    .vesna.lv3-left: Lv. 3 Windborne Swords left before the use cap (3, or 4 at C1) ends Armed for Action, 0 outside it.
+    .vesna.a1-stacks: Current number of Disciplinary Action (A1) stacks.
+    .vesna.c1-free: 1 if the C1 free Lv. 3 Windborne Sword is still available in this Armed for Action.
+    .vesna.transpose: 1 while the C6 Windborne Sword Transpose window is open (the next Normal Attack or Elemental Skill is Windborne Sword Transpose), 0 otherwise.
+  issues:
+    - "No frame count sheet. Most cancels and hit times are counted from footage with the hitlag of Vesna's own hits removed, partly from recordings that are not public. N2 to N6 hit times are good to about 5 frames."
+    - "Footage: IWinToLose Gaming (https://youtu.be/mirfJTbl1Ck, most Normal and Charged Attack cancels), Genshin Academy (https://youtu.be/tOr_yf8cfkc), Nokapt (https://youtu.be/fXVXE8xh7RM), MMOJACKX57 (https://youtu.be/l457oGGdNDA), SevenPls (https://youtu.be/AtAX2jhLAPU). All but Nokapt's are from before the release."
+    - "Borrowed from Odette: the Charged Attack hit, N4 -> Charged Attack, the walk / dash / jump cancels of most actions, the Burst's Energy drain delay and the Xingqiu N0 delay. Both plunges use Keqing's frames."
+    - "Estimated frames: Windborne Sword Lv. 1 and Lv. 2 cancels other than into skill, Normal Attack and (Lv. 1) burst, Lv. 3's recovery, tap E -> swap, and the animation lengths of N3 to N6, tap E, Windborne Sword Lv. 1 and Lv. 2 and the Burst."
+    - "Normal Attack cancels into skill, burst, dash, jump and swap, and the Charged Attack's into dash, jump and swap, are set at the attack's last hit (estimate)."
+    - "Tap E -> Normal Attack was counted at 22 frames but is 25, the frame Armed for Action starts, so the next action after a tap E always sees the mode."
+    - "Wind Pinions per attack are counted from footage: N1 1, N2 1, N3 2, N4 1, N5 1, N6 3, Charged Attack 2, Plunge 2. N5 and N6 could also be 2 and 2. One recording showed 12 pinions where this summons 10."
+    - "Wind Pinions land 49 frames after the summoning hit (54 for Charged Attacks). Plunge and C6 Transpose pinions were not counted and use 49. N6's three land together here but staggered in game."
+    - "The Lv. 2 Spirit Blade and the first four Lv. 3 Spirit Blades land 4 frames after the game data's animation points, as counted from footage. The cause is unknown."
+    - "The Burst's blade samples Radiance 33 frames before its hit and its position is fixed at the press (both estimates)."
+    - "Stellar Jubilee adds to Odette's identical passive. Whether the game takes only the larger one is not known."
+    - "A4 counts Vesna herself as an Anemo party member (from the game data, not confirmed)."
+    - "C6 Transpose has not been seen in footage. Its damage, ICD, poise, hitlag and hit radii are from the game data; its frames are borrowed from Windborne Sword Lv. 2."
+    - "C6 Transpose, other assumptions: both hits are Vesna's own and centred on her, they count as no attack type, it works once per Lv. 3 Windborne Sword, it costs no Sword Essence and gives no Disciplinary Action stack."
+    - "C6 Transpose can drop the Skill's particle, and its Spirit Blade gets Disciplinary Action's bonus as the talent text says. The game data's damage handler does not list that blade."
+    - "C6 Transpose used with attack runs as a Normal Attack action, so effects on using an Elemental Skill miss it; use skill to trigger them. charge cannot follow it directly."
+    - "A Stellar Swirl triggered by the tap E hit gets C1's in-mode +20%, because gcsim resolves it 3 frames later. In the game data the hit comes before the mode."
+    - "Every Windborne Sword resets the Normal Attack combo. The game data has a C6 flag that keeps it, which is not implemented."
+
+abilities:
+  - name: attack
+    hitbox:
+      - name: N1
+        shape: Box
+        center: Player
+        offset: [0, -1]
+        box: [2.26, 5.43]
+        hitlag: { time: 0.05, scale: 0.01, defense_halt: true }
+
+      - name: N2
+        shape: Circle
+        center: Player
+        offset: [0, 0.98]
+        radius: 2.4
+        hitlag: { time: 0.05, scale: 0.01, defense_halt: true }
+
+      - name: N3-1
+        shape: Box
+        center: Player
+        offset: [0, -1.53]
+        box: [2.26, 5.43]
+        hitlag: { time: 0.03, scale: 0.01, defense_halt: true }
+
+      - name: N3-2
+        shape: Box
+        center: Player
+        offset: [0, -1.53]
+        box: [2.26, 5.43]
+        hitlag: { time: 0.03, scale: 0.01, defense_halt: true }
+
+      - name: N4
+        shape: Circle
+        center: Player
+        offset: [0, 0.2]
+        radius: 3
+        hitlag: { time: 0.02, scale: 0.01, defense_halt: true }
+
+      - name: N5
+        shape: Circle
+        center: Player
+        offset: [0, 0.5]
+        radius: 2.8
+        hitlag: { time: 0.03, scale: 0.01, defense_halt: true }
+
+      - name: N6
+        shape: Box
+        center: Player
+        offset: [-0.43, -0.76]
+        box: [6, 5]
+        hitlag: { time: 0.08, scale: 0.01, defense_halt: true }
+
+      - name: Wind-Pinion
+        note: Summoned in Armed for Action by Normal, Charged and Plunging Attacks and by C6 Windborne Sword Transpose. A tracking bullet.
+        shape: Circle
+        center: PrimaryTarget
+        radius: 0.6
+        hitlag: { deployable: true }
+
+  - name: charge
+    hitbox:
+      - name: CA
+        shape: Circle
+        center: Player
+        offset: [0, 0.57]
+        radius: 3
+        hitlag: { time: 0.03, scale: 0.01 }
+
+  - name: low_plunge
+    note: Previous action must be a jump buffed via Xianyun's burst or a jump inside a Stellar Swirl vortex.
+    params:
+      collision: 0 for no collision dmg (default), 1 for collision dmg.
+    hitbox:
+      - name: Plunge-Collision
+        shape: Circle
+        center: Player
+        offset: [0, 1]
+        radius: 1
+
+      - name: Low-Plunge
+        shape: Circle
+        center: Player
+        offset: [0, 1]
+        radius: 3
+
+  - name: high_plunge
+    note: Previous action must be a jump buffed via Xianyun's burst or a jump inside a Stellar Swirl vortex.
+    params:
+      collision: 0 for no collision dmg (default), 1 for collision dmg.
+    hitbox:
+      - name: High-Plunge
+        shape: Circle
+        center: Player
+        offset: [0, 1]
+        radius: 5
+
+  - name: skill
+    note: In Armed for Action, skill is Windborne Sword at the current level. At C6, in the 5 s after a Lv. 3 Windborne Sword, skill (or attack) is Windborne Sword Transpose instead.
+    hitbox:
+      - name: E
+        shape: Circle
+        center: Player
+        radius: 5
+
+      - name: Windborne-Lv1
+        shape: Single
+        center: PrimaryTarget
+
+      - name: Windborne-Lv2
+        shape: Circle
+        center: Player
+        offset: [0, 2.3]
+        radius: 5
+        hitlag: { time: 0.03, scale: 0.01 }
+
+      - name: Spirit-Blade-Lv2
+        note: Vesna dashes to the target first, so the blade is centred on the target (approximation; it is probably near the target, not exactly on it, which does not change single-target damage).
+        shape: Circle
+        center: PrimaryTarget
+        radius: 5
+        hitlag: { deployable: true }
+
+      - name: Spirit-Blade-Lv3
+        note: Four blades and a final hit.
+        shape: Circle
+        center: Player
+        offset: [0, 1]
+        radius: 6
+        hitlag: { time: 0.03, scale: 0.01 }
+
+  - name: burst
+    hitbox:
+      - name: Q-Spirit-Blade
+        note: Placed 5 m in front of where Vesna stands at the press (estimate; the blade itself appears about 106 frames later). It does not move.
+        shape: Circle
+        center: Player
+        offset: [0, 5]
+        radius: 6.5
+        hitlag: { time: 0.05, scale: 0.05, deployable: true }
+
+  - name: cons
+    hitbox:
+      - name: C6-Transpose
+        note: Where the hit is centred is not in the data used; Vesna is assumed. Modelled as Vesna's own hit (her hitlag applies).
+        shape: Circle
+        center: Player
+        radius: 3
+        hitlag: { time: 0.04, scale: 0.01 }
+
+      - name: C6-Transpose-Spirit-Blade
+        note: Where the hit is centred is not in the data used; Vesna is assumed. Modelled as Vesna's own hit like the Lv. 3 blades (her hitlag applies), not as a gadget.
+        shape: Circle
+        center: Player
+        radius: 4
+        hitlag: { time: 0.03, scale: 0.01 }

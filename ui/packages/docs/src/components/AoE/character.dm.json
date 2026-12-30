@@ -13201,6 +13201,172 @@
       "box_y": 1
     }
   ],
+  "vesna": [
+    {
+      "ability": "attack",
+      "name": "N1",
+      "shape": "Box",
+      "center": "Player",
+      "offset_y": -1,
+      "box_x": 2.26,
+      "box_y": 5.43
+    },
+    {
+      "ability": "attack",
+      "name": "N2",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 0.98,
+      "radius": 2.4
+    },
+    {
+      "ability": "attack",
+      "name": "N3-1",
+      "shape": "Box",
+      "center": "Player",
+      "offset_y": -1.53,
+      "box_x": 2.26,
+      "box_y": 5.43
+    },
+    {
+      "ability": "attack",
+      "name": "N3-2",
+      "shape": "Box",
+      "center": "Player",
+      "offset_y": -1.53,
+      "box_x": 2.26,
+      "box_y": 5.43
+    },
+    {
+      "ability": "attack",
+      "name": "N4",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 0.2,
+      "radius": 3
+    },
+    {
+      "ability": "attack",
+      "name": "N5",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 0.5,
+      "radius": 2.8
+    },
+    {
+      "ability": "attack",
+      "name": "N6",
+      "shape": "Box",
+      "center": "Player",
+      "offset_x": -0.43,
+      "offset_y": -0.76,
+      "box_x": 6,
+      "box_y": 5
+    },
+    {
+      "ability": "attack",
+      "name": "Wind-Pinion",
+      "note": "Summoned in Armed for Action by Normal, Charged and Plunging Attacks and by C6 Windborne Sword Transpose. A tracking bullet.",
+      "shape": "Circle",
+      "center": "PrimaryTarget",
+      "radius": 0.6
+    },
+    {
+      "ability": "charge",
+      "name": "CA",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 0.57,
+      "radius": 3
+    },
+    {
+      "ability": "low_plunge",
+      "name": "Plunge-Collision",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 1,
+      "radius": 1
+    },
+    {
+      "ability": "low_plunge",
+      "name": "Low-Plunge",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 1,
+      "radius": 3
+    },
+    {
+      "ability": "high_plunge",
+      "name": "High-Plunge",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 1,
+      "radius": 5
+    },
+    {
+      "ability": "skill",
+      "name": "E",
+      "shape": "Circle",
+      "center": "Player",
+      "radius": 5
+    },
+    {
+      "ability": "skill",
+      "name": "Windborne-Lv1",
+      "shape": "Single",
+      "center": "PrimaryTarget"
+    },
+    {
+      "ability": "skill",
+      "name": "Windborne-Lv2",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 2.3,
+      "radius": 5
+    },
+    {
+      "ability": "skill",
+      "name": "Spirit-Blade-Lv2",
+      "note": "Vesna dashes to the target first, so the blade is centred on the target (approximation; it is probably near the target, not exactly on it, which does not change single-target damage).",
+      "shape": "Circle",
+      "center": "PrimaryTarget",
+      "radius": 5
+    },
+    {
+      "ability": "skill",
+      "name": "Spirit-Blade-Lv3",
+      "note": "Four blades and a final hit.",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 1,
+      "radius": 6
+    },
+    {
+      "ability": "burst",
+      "name": "Q-Spirit-Blade",
+      "note": "Placed 5 m in front of where Vesna stands at the press (estimate; the blade itself appears about 106 frames later). It does not move.",
+      "shape": "Circle",
+      "center": "Player",
+      "offset_y": 5,
+      "radius": 6.5
+    },
+    {
+      "ability": "cons",
+      "name": "C6-Transpose",
+      "note": "Where the hit is centred is not in the data used; Vesna is assumed. Modelled as Vesna's own hit (her hitlag applies).",
+      "shape": "Circle",
+      "center": "Player",
+      "radius": 3
+    },
+    {
+      "ability": "cons",
+      "name": "C6-Transpose-Spirit-Blade",
+      "note": "Where the hit is centred is not in the data used; Vesna is assumed. Modelled as Vesna's own hit like the Lv. 3 blades (her hitlag applies), not as a gadget.",
+      "shape": "Circle",
+      "center": "Player",
+      "radius": 4
+    }
+  ],
   "vodyanitsa": [
     {
       "ability": "attack",

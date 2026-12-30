@@ -267,6 +267,44 @@
       "desc": "Number of Void Rifts on the field."
     }
   ],
+  "vesna": [
+    {
+      "field": ".vesna.a1-stacks",
+      "desc": "Current number of Disciplinary Action (A1) stacks."
+    },
+    {
+      "field": ".vesna.c1-free",
+      "desc": "1 if the C1 free Lv. 3 Windborne Sword is still available in this Armed for Action."
+    },
+    {
+      "field": ".vesna.essence",
+      "desc": "Current Sword Essence (0-90; one stack is 30)."
+    },
+    {
+      "field": ".vesna.essence-stacks",
+      "desc": "Current Sword Essence in whole stacks (0-3)."
+    },
+    {
+      "field": ".vesna.lv3-left",
+      "desc": "Lv. 3 Windborne Swords left before the use cap (3, or 4 at C1) ends Armed for Action, 0 outside it."
+    },
+    {
+      "field": ".vesna.lv3-uses",
+      "desc": "Number of Lv. 3 Windborne Swords used in the current Armed for Action, 0 outside it."
+    },
+    {
+      "field": ".vesna.mode",
+      "desc": "1 while Armed for Action is active, 0 otherwise."
+    },
+    {
+      "field": ".vesna.transpose",
+      "desc": "1 while the C6 Windborne Sword Transpose window is open (the next Normal Attack or Elemental Skill is Windborne Sword Transpose), 0 otherwise."
+    },
+    {
+      "field": ".vesna.ws-level",
+      "desc": "Level of the next Windborne Sword (1-3) while Armed for Action is active, 0 otherwise."
+    }
+  ],
   "vodyanitsa": [
     {
       "field": ".vodyanitsa.chorus",

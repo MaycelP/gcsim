@@ -4655,6 +4655,128 @@
       "deployable": true
     }
   ],
+  "vesna": [
+    {
+      "ability": "attack",
+      "name": "N1",
+      "time": 0.05,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
+    },
+    {
+      "ability": "attack",
+      "name": "N2",
+      "time": 0.05,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
+    },
+    {
+      "ability": "attack",
+      "name": "N3-1",
+      "time": 0.03,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
+    },
+    {
+      "ability": "attack",
+      "name": "N3-2",
+      "time": 0.03,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
+    },
+    {
+      "ability": "attack",
+      "name": "N4",
+      "time": 0.02,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
+    },
+    {
+      "ability": "attack",
+      "name": "N5",
+      "time": 0.03,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
+    },
+    {
+      "ability": "attack",
+      "name": "N6",
+      "time": 0.08,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
+    },
+    {
+      "ability": "attack",
+      "name": "Wind-Pinion",
+      "time": 0,
+      "scale": 0,
+      "defense_halt": false,
+      "deployable": true
+    },
+    {
+      "ability": "charge",
+      "name": "CA",
+      "time": 0.03,
+      "scale": 0.01,
+      "defense_halt": false,
+      "deployable": false
+    },
+    {
+      "ability": "skill",
+      "name": "Windborne-Lv2",
+      "time": 0.03,
+      "scale": 0.01,
+      "defense_halt": false,
+      "deployable": false
+    },
+    {
+      "ability": "skill",
+      "name": "Spirit-Blade-Lv2",
+      "time": 0,
+      "scale": 0,
+      "defense_halt": false,
+      "deployable": true
+    },
+    {
+      "ability": "skill",
+      "name": "Spirit-Blade-Lv3",
+      "time": 0.03,
+      "scale": 0.01,
+      "defense_halt": false,
+      "deployable": false
+    },
+    {
+      "ability": "burst",
+      "name": "Q-Spirit-Blade",
+      "time": 0.05,
+      "scale": 0.05,
+      "defense_halt": false,
+      "deployable": true
+    },
+    {
+      "ability": "cons",
+      "name": "C6-Transpose",
+      "time": 0.04,
+      "scale": 0.01,
+      "defense_halt": false,
+      "deployable": false
+    },
+    {
+      "ability": "cons",
+      "name": "C6-Transpose-Spirit-Blade",
+      "time": 0.03,
+      "scale": 0.01,
+      "defense_halt": false,
+      "deployable": false
+    }
+  ],
   "wriothesley": [
     {
       "ability": "attack",

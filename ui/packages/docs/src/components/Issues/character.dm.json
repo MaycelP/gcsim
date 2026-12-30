@@ -23,6 +23,26 @@
   "mualani": [
     "Doing Mualani E-> Shark Bite -> Swap will trigger 2 or 3 yelan/xq waves. In game it only does 1. Do Mualani E -> Shark Bite -> Walk -> Swap to workaround this issue."
   ],
+  "vesna": [
+    "No frame count sheet. Most cancels and hit times are counted from footage with the hitlag of Vesna's own hits removed, partly from recordings that are not public. N2 to N6 hit times are good to about 5 frames.",
+    "Footage: IWinToLose Gaming (https://youtu.be/mirfJTbl1Ck, most Normal and Charged Attack cancels), Genshin Academy (https://youtu.be/tOr_yf8cfkc), Nokapt (https://youtu.be/fXVXE8xh7RM), MMOJACKX57 (https://youtu.be/l457oGGdNDA), SevenPls (https://youtu.be/AtAX2jhLAPU). All but Nokapt's are from before the release.",
+    "Borrowed from Odette: the Charged Attack hit, N4 -> Charged Attack, the walk / dash / jump cancels of most actions, the Burst's Energy drain delay and the Xingqiu N0 delay. Both plunges use Keqing's frames.",
+    "Estimated frames: Windborne Sword Lv. 1 and Lv. 2 cancels other than into skill, Normal Attack and (Lv. 1) burst, Lv. 3's recovery, tap E -> swap, and the animation lengths of N3 to N6, tap E, Windborne Sword Lv. 1 and Lv. 2 and the Burst.",
+    "Normal Attack cancels into skill, burst, dash, jump and swap, and the Charged Attack's into dash, jump and swap, are set at the attack's last hit (estimate).",
+    "Tap E -> Normal Attack was counted at 22 frames but is 25, the frame Armed for Action starts, so the next action after a tap E always sees the mode.",
+    "Wind Pinions per attack are counted from footage: N1 1, N2 1, N3 2, N4 1, N5 1, N6 3, Charged Attack 2, Plunge 2. N5 and N6 could also be 2 and 2. One recording showed 12 pinions where this summons 10.",
+    "Wind Pinions land 49 frames after the summoning hit (54 for Charged Attacks). Plunge and C6 Transpose pinions were not counted and use 49. N6's three land together here but staggered in game.",
+    "The Lv. 2 Spirit Blade and the first four Lv. 3 Spirit Blades land 4 frames after the game data's animation points, as counted from footage. The cause is unknown.",
+    "The Burst's blade samples Radiance 33 frames before its hit and its position is fixed at the press (both estimates).",
+    "Stellar Jubilee adds to Odette's identical passive. Whether the game takes only the larger one is not known.",
+    "A4 counts Vesna herself as an Anemo party member (from the game data, not confirmed).",
+    "C6 Transpose has not been seen in footage. Its damage, ICD, poise, hitlag and hit radii are from the game data; its frames are borrowed from Windborne Sword Lv. 2.",
+    "C6 Transpose, other assumptions: both hits are Vesna's own and centred on her, they count as no attack type, it works once per Lv. 3 Windborne Sword, it costs no Sword Essence and gives no Disciplinary Action stack.",
+    "C6 Transpose can drop the Skill's particle, and its Spirit Blade gets Disciplinary Action's bonus as the talent text says. The game data's damage handler does not list that blade.",
+    "C6 Transpose used with attack runs as a Normal Attack action, so effects on using an Elemental Skill miss it; use skill to trigger them. charge cannot follow it directly.",
+    "A Stellar Swirl triggered by the tap E hit gets C1's in-mode +20%, because gcsim resolves it 3 frames later. In the game data the hit comes before the mode.",
+    "Every Windborne Sword resets the Normal Attack combo. The game data has a C6 flag that keeps it, which is not implemented."
+  ],
   "xianyun": [
     "Not all characters can plunge after a Adeptal Assistance boosted jump"
   ]
