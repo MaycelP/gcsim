@@ -57,14 +57,7 @@ func (t *Tmpl) ShieldStrength(ele attributes.Element, bonus float64) float64 {
 }
 
 func (t *Tmpl) OnDamage(dmg float64, ele attributes.Element, bonus float64) (float64, bool) {
-	same := 1.0
-	if ele == t.Ele {
-		same = 2.5
-	}
-	if ele == attributes.Geo {
-		same = 1.5
-	}
-	block := t.HP * same * (1 + bonus)
+	block := t.ShieldStrength(ele, bonus)
 	t.HP -= t.HP * (dmg / block)
 	if t.HP < 0 {
 		t.HP = 0
