@@ -24,32 +24,35 @@ func (c *char) a1Init() {
 		return
 	}
 
-	dmgp := attributes.EleToDmgP(c.conversionElem)
+	// the DMG bonus needs a Pyro, Hydro, Electro or Cryo character in the party
+	if c.convertToFourWinds() {
+		dmgp := attributes.EleToDmgP(c.conversionElem)
 
-	m := make([]float64, attributes.EndStatType)
+		m := make([]float64, attributes.EndStatType)
 
-	c.AddStatMod(character.StatMod{
-		Base:         modifier.NewBase("varka-a1-anemo", -1),
-		AffectedStat: attributes.AnemoP,
-		Amount: func() []float64 {
-			m[dmgp] = 0
-			m[attributes.AnemoP] = c.a1Buff
-			return m
-		},
-	})
+		c.AddStatMod(character.StatMod{
+			Base:         modifier.NewBase("varka-a1-anemo", -1),
+			AffectedStat: attributes.AnemoP,
+			Amount: func() []float64 {
+				m[dmgp] = 0
+				m[attributes.AnemoP] = c.a1Buff
+				return m
+			},
+		})
 
-	c.AddStatMod(character.StatMod{
-		Base:         modifier.NewBase("varka-a1-"+c.conversionElem.String(), -1),
-		AffectedStat: dmgp,
-		Amount: func() []float64 {
-			m[dmgp] = c.a1Buff
-			m[attributes.AnemoP] = 0
-			return m
-		},
-	})
+		c.AddStatMod(character.StatMod{
+			Base:         modifier.NewBase("varka-a1-"+c.conversionElem.String(), -1),
+			AffectedStat: dmgp,
+			Amount: func() []float64 {
+				m[dmgp] = c.a1Buff
+				m[attributes.AnemoP] = 0
+				return m
+			},
+		})
 
-	// the buff updates every 1s
-	c.a1UpdateBuff()
+		// the buff updates every 1s
+		c.a1UpdateBuff()
+	}
 
 	elementCount := make(map[attributes.Element]int)
 	for _, char := range c.Core.Player.Chars() {
