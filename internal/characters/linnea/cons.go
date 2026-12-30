@@ -222,11 +222,13 @@ func (c *char) c6C1Stacks() int {
 	return 18
 }
 
+// c6C1Mult returns the multiplier on consumed Field Catalog stacks and the per-stack scaling.
+// At C6 twice the stacks are consumed for 150% of the pre-C6 total, so each is worth 75%.
 func (c *char) c6C1Mult() (int, float64) {
 	if c.Base.Cons < 6 {
 		return 1, 1.0
 	}
-	return 2, 1.5
+	return 2, 0.75
 }
 
 func (c *char) c6Init() {
