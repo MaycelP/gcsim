@@ -49,7 +49,7 @@ func (c *char) c2() {
 		amt = 3
 	}
 
-	c.AddEnergy(c1Key, amt)
+	c.AddEnergy(c2Key, amt)
 }
 
 func (c *char) c4c6() {

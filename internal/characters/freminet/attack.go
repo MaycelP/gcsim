@@ -41,7 +41,8 @@ func init() {
 }
 
 func (c *char) Attack(p map[string]int) (action.Info, error) {
-	if c.skillStacks >= 4 {
+	// level 4 replaces the normal attack only while Pers Timer is active
+	if c.skillStacks >= 4 && c.StatusIsActive(persTimeKey) {
 		c.NormalCounter = 0
 		return c.detonateSkill()
 	}
