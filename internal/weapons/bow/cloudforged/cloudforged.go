@@ -26,13 +26,7 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 	refine := p.Refine
 
 	m := make([]float64, attributes.EndStatType)
-	c.Events.Subscribe(event.OnEnergyChange, func(args ...any) {
-		index := args[0].(*character.CharWrapper).Index()
-		amount := args[2].(float64)
-
-		if char.Index() != index || amount >= 0 {
-			return
-		}
+	addStack := func() {
 		if !char.StatModIsActive(buffKey) {
 			w.stacks = 0
 		}
@@ -47,7 +41,29 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 				return m
 			},
 		})
+	}
+
+	c.Events.Subscribe(event.OnEnergyChange, func(args ...any) {
+		index := args[0].(*character.CharWrapper).Index()
+		amount := args[2].(float64)
+
+		if char.Index() != index || amount >= 0 {
+			return
+		}
+		addStack()
 	}, fmt.Sprintf("cloudforged-%v", char.Base.Key))
+
+	// the energy drained by an Elemental Burst is also a decrease
+	c.Events.Subscribe(event.OnEnergyBurst, func(args ...any) {
+		index := args[0].(*character.CharWrapper).Index()
+		preEnergy := args[1].(float64)
+		amount := args[2].(float64)
+
+		if char.Index() != index || preEnergy <= 0 || amount <= 0 {
+			return
+		}
+		addStack()
+	}, fmt.Sprintf("cloudforged-burst-%v", char.Base.Key))
 
 	return &w, nil
 }
