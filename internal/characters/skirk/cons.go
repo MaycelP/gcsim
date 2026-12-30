@@ -159,6 +159,9 @@ func (c *char) c6OnAttackCB() func(a info.AttackCB) {
 		if a.Target.Type() != info.TargettableEnemy {
 			return
 		}
+		if c.StatusIsActive(c6IcdKey) {
+			return
+		}
 
 		hasStack := false
 		for !c.c6Stacks.IsEmpty() {
@@ -172,9 +175,6 @@ func (c *char) c6OnAttackCB() func(a info.AttackCB) {
 			return
 		}
 
-		if c.StatusIsActive(c6IcdKey) {
-			return
-		}
 		c.AddStatus(c6IcdKey, c6Icd, true)
 
 		ai := info.AttackInfo{

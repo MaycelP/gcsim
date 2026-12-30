@@ -131,7 +131,7 @@ func (c *char) Attack(p map[string]int) (action.Info, error) {
 		}
 		c.QueueCharTask(func() {
 			c.Core.QueueAttack(ai, ap, 0, 0)
-		}, attackHitmarks[c.NormalCounter][i]-windup)
+		}, attackHitmarks[c.NormalCounter][i]-windupRemove)
 	}
 
 	c.prevNASkillState = false
