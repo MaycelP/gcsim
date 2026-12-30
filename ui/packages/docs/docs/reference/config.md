@@ -96,7 +96,7 @@ With the exception of the stats (i.e. `hp`, `atk`, etc...), all other fields not
 :::danger
 
 :::info
-An optional param flag may be added to the character/weapon/artifact set via the `+params` flag. This optional param is defined by each character/weapon/artifact set.
+An optional param flag may be added to the character/weapon/artifact set via the `+params` flag. This optional param is defined by each character/weapon/artifact set. The value must be a whole number.
 :::
 
 #### Optional global character params

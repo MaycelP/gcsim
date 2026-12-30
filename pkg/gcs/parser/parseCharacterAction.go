@@ -131,13 +131,18 @@ func (p *Parser) acceptOptionalParamReturnOnlyIntMap() (map[string]int, error) {
 	}
 
 	for k, v := range result.(*ast.MapExpr).Fields {
-		switch v.(type) {
-		case *ast.NumberLit:
-			// skip
-		default:
+		n, ok := v.(*ast.NumberLit)
+		if !ok {
 			return nil, fmt.Errorf("expected number in the map, got %v", v.String())
 		}
-		r[k] = int(v.(*ast.NumberLit).IntVal)
+		r[k] = int(n.IntVal)
+		if n.IsFloat {
+			// IntVal is not set on a decimal
+			r[k] = int(n.FloatVal)
+			if float64(r[k]) != n.FloatVal {
+				return nil, ast.NewErrorf(p.file.Position(n.Pos), "expected whole number for param %v, got %v", k, n.FloatVal)
+			}
+		}
 	}
 	return r, nil
 }
