@@ -26,6 +26,7 @@ type char struct {
 	c6count      int
 	c4count      int // keep track of number of enemies tagged
 	burstWatcher *minazuki.Watcher
+	burstTravel  int // Exquisite Throw travel time of the current burst
 }
 
 func NewChar(s *core.Core, w *character.CharWrapper, p info.CharacterProfile) error {
@@ -37,6 +38,7 @@ func NewChar(s *core.Core, w *character.CharWrapper, p info.CharacterProfile) er
 	c.BurstCon = 3
 	c.SkillCon = 5
 
+	c.burstTravel = burstTravelDefault
 	c.c2icd = 0
 	c.c6count = 0
 
