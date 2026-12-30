@@ -152,6 +152,8 @@ func (c *char) burstBuffInit() {
 		}
 	}, "illuga-burst-song")
 
+	// TODO: Moondrifts are constructs in the sim, so they give stacks here and at Burst cast.
+	// The talent text does not say whether they should.
 	c.Core.Events.Subscribe(event.OnConstructSpawned, func(args ...any) {
 		if c.nightingalesSongExtraConstruct <= 0 {
 			return
@@ -161,7 +163,7 @@ func (c *char) burstBuffInit() {
 			return
 		}
 
-		construct, ok := args[0].(construct.Construct)
+		construct, ok := args[0].(*construct.Construct)
 
 		if !ok {
 			return
@@ -169,7 +171,7 @@ func (c *char) burstBuffInit() {
 
 		playerPos := c.Core.Combat.Player().Pos()
 
-		dist := playerPos.Distance(construct.Pos())
+		dist := playerPos.Distance((*construct).Pos())
 
 		if dist > 30 {
 			return
