@@ -70,7 +70,8 @@ func (c *char) popOldestKitsune() {
 
 	// here check for status
 	if len(c.kitsunes) > 0 {
-		dur := c.Core.F - c.kitsunes[0].src + (kitsuneDur + c.revelationBonusSkillDur() - skillStart)
+		// time left on the new oldest totem: its expiry frame minus now
+		dur := c.kitsunes[0].src + (kitsuneDur + c.revelationBonusSkillDur() - skillStart) - c.Core.F
 		if dur < 0 {
 			log.Panicf("oldest totem should have expired already? dur: %v totem: %v", dur, *c.kitsunes[0])
 		}
