@@ -34,6 +34,7 @@ func init() {
 
 func (c *char) Attack(p map[string]int) (action.Info, error) {
 	// C6: Additionally, Searing Onslaught will not interrupt the Normal Attack combo.
+	// (the combo in progress is saved when the skill is used)
 	if c.Base.Cons >= 6 && c.Core.Player.CurrentState() == action.SkillState {
 		c.NormalCounter = c.savedNormalCounter
 	}
@@ -69,10 +70,7 @@ func (c *char) Attack(p map[string]int) (action.Info, error) {
 	}
 	c.Core.QueueAttack(ai, ap, attackHitmarks[c.NormalCounter], attackHitmarks[c.NormalCounter])
 
-	defer func() {
-		c.AdvanceNormalIndex()
-		c.savedNormalCounter = c.NormalCounter
-	}()
+	defer c.AdvanceNormalIndex()
 
 	return action.Info{
 		Frames:          frames.NewAttackFunc(c.Character, attackFrames),

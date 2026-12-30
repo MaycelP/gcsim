@@ -58,6 +58,14 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 		c.eCounter = 0
 	}
 
+	// C6: Additionally, Searing Onslaught will not interrupt the Normal Attack combo.
+	// Save the combo in progress; other actions and swaps have already reset the counter.
+	// If the last action was this skill, it reset the counter: keep what it saved.
+	// (not CurrentState: it is Idle after a wait between the casts)
+	if c.Base.Cons >= 6 && c.Core.Player.LastAction.Type != action.ActionSkill {
+		c.savedNormalCounter = c.NormalCounter
+	}
+
 	// C6: After casting Searing Onslaught, the next 2 Normal Attacks within the
 	// next 6s will have their DMG and ATK SPD increased by 30%.
 	if c.Base.Cons >= 6 {
@@ -84,9 +92,8 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 			Base:         modifier.NewBaseWithHitlag("diluc-c6-speed", 360),
 			AffectedStat: attributes.AtkSpd,
 			Amount: func() []float64 {
-				if c.Core.Player.CurrentState() != action.NormalAttackState {
-					return nil
-				}
+				// no animation state check: only his Normal Attack frames read ATK SPD,
+				// in Attack() before the state changes
 				if c.c6Count > 1 {
 					return nil
 				}
