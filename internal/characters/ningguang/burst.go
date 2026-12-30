@@ -1,6 +1,8 @@
 package ningguang
 
 import (
+	"fmt"
+
 	"github.com/genshinsim/gcsim/internal/frames"
 	"github.com/genshinsim/gcsim/pkg/core/action"
 	"github.com/genshinsim/gcsim/pkg/core/attacks"
@@ -28,6 +30,14 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 	if !ok {
 		travel = 0
 	}
+	// fires 6 normally
+	jade, ok := p["jade"]
+	if !ok {
+		jade = 6
+	}
+	if jade > len(burstHitmarks) {
+		return action.Info{}, fmt.Errorf("invalid jade param supplied, expected at most %v, got %v", len(burstHitmarks), jade)
+	}
 
 	ai := info.AttackInfo{
 		ActorIndex:         c.Index(),
@@ -45,11 +55,6 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 	}
 	ap := combat.NewCircleHit(c.Core.Combat.Player(), c.Core.Combat.PrimaryTarget(), nil, 0.5)
 
-	// fires 6 normally
-	jade, ok := p["jade"]
-	if !ok {
-		jade = 6
-	}
 	for i := 0; i < jade; i++ {
 		c.Core.QueueAttack(ai, ap, 0, burstHitmarks[i]+travel)
 	}
