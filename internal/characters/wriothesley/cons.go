@@ -21,7 +21,8 @@ const (
 )
 
 func (c *char) c1Ready() bool {
-	return c.c1N5Proc || (c.CurrentHPRatio() < 0.6 && !c.StatusIsActive(c1ICDKey))
+	// see makeC1N5CB
+	return c.c1N5Proc
 }
 
 // The Gracious Rebuke from the Passive Talent "There Shall Be a Plea for Justice" is changed to this:
@@ -109,8 +110,8 @@ func (c *char) makeC1N5CB(naCounter int) info.AttackCBFunc {
 			})
 			return
 		}
-		// check if E active
-		if !c.StatusIsActive(skillKey) {
+		// check if HP is less than 60% or E active
+		if c.CurrentHPRatio() >= 0.6 && !c.StatusIsActive(skillKey) {
 			return
 		}
 		// check CD

@@ -45,7 +45,8 @@ func (c *char) ChargeAttack(p map[string]int) (action.Info, error) {
 
 	// TODO: snapshot timing
 	snap := c.Snapshot(&ai)
-	var ap info.AttackPattern
+	// plain Vaulting Fist; Rebuke: Vaulting Fist needs the first Ascension Talent
+	ap := combat.NewBoxHitOnTarget(c.Core.Combat.Player(), info.Point{Y: -1.2}, 2.8, 3.6)
 	var rebukeCB info.AttackCBFunc
 	var particleCB info.AttackCBFunc
 	var c6Attack bool
@@ -59,8 +60,6 @@ func (c *char) ChargeAttack(p map[string]int) (action.Info, error) {
 		if rebukeCB != nil {
 			particleCB = c.particleCB
 			ap = combat.NewBoxHitOnTarget(c.Core.Combat.Player(), info.Point{Y: -0.8}, 4, 5)
-		} else {
-			ap = combat.NewBoxHitOnTarget(c.Core.Combat.Player(), info.Point{Y: -1.2}, 2.8, 3.6)
 		}
 	}
 
