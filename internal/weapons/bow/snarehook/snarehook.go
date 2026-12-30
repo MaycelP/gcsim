@@ -3,6 +3,7 @@ package snarehook
 import (
 	"fmt"
 
+	"github.com/genshinsim/gcsim/internal/template/dendrocore"
 	"github.com/genshinsim/gcsim/pkg/core"
 	"github.com/genshinsim/gcsim/pkg/core/attributes"
 	"github.com/genshinsim/gcsim/pkg/core/event"
@@ -31,7 +32,10 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 	m := make([]float64, attributes.EndStatType)
 
 	onReact := func(args ...any) {
-		if _, ok := args[0].(*enemy.Enemy); !ok {
+		// Hyperbloom and Burgeon are reactions on a Dendro Core, not on an enemy
+		switch args[0].(type) {
+		case *enemy.Enemy, *dendrocore.Gadget:
+		default:
 			return
 		}
 
