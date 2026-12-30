@@ -88,13 +88,18 @@ func (c *char) c4() {
 		if !ok {
 			return
 		}
-		if counter == 5 {
-			return
-		}
 		if !t.StatusIsActive(skillPressMarkKey) && !t.StatusIsActive(skillHoldMarkKey) {
 			return
 		}
 		if ae.Info.Abil != burstInitialAbil && ae.Info.Abil != burstDotAbil {
+			return
+		}
+		dmg := 0.1
+		ae.Snapshot.Stats[attributes.DmgP] += dmg
+		c.Core.Log.NewEvent("charlotte c4 adding dmg%", glog.LogCharacterEvent, c.Index()).Write("dmg%", dmg)
+
+		// only the energy restoration is limited to 5 times every 20s
+		if counter == 5 {
 			return
 		}
 		if counter == 0 {
@@ -102,9 +107,6 @@ func (c *char) c4() {
 				counter = 0
 			}, 1200)
 		}
-		dmg := 0.1
-		ae.Snapshot.Stats[attributes.DmgP] += dmg
-		c.Core.Log.NewEvent("charlotte c4 adding dmg%", glog.LogCharacterEvent, c.Index()).Write("dmg%", dmg)
 		c.AddEnergy("charlotte-c4", 2)
 		counter++
 	}, "charlotte-c4")
