@@ -33,7 +33,9 @@ func (c *char) a1() {
 			return
 		}
 
-		if hi.Target != c.Core.Player.Active() && hi.Target != -1 {
+		// the healing has to overflow on the active character; a party-wide
+		// heal emits one event per character, args[1] is the one healed
+		if args[1].(int) != c.Core.Player.Active() {
 			return
 		}
 
