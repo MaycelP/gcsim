@@ -42,6 +42,10 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 		if c.Player.Active() != char.Index() {
 			return
 		}
+		// only Normal or Charged Attack hits grant a stack and use the icd
+		if atk.Info.AttackTag != attacks.AttackTagNormal && atk.Info.AttackTag != attacks.AttackTagExtra {
+			return
+		}
 		if char.StatusIsActive(buffIcd) {
 			return
 		}
@@ -55,24 +59,21 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 		}
 
 		char.AddStatus(buffIcd, 0.3*60, true)
-		switch atk.Info.AttackTag {
-		case attacks.AttackTagNormal, attacks.AttackTagExtra:
-			char.AddAttackMod(character.AttackMod{
-				Base: modifier.NewBaseWithHitlag(buffKey, 6*60),
-				Amount: func(atk *info.AttackEvent, t info.Target) []float64 {
-					switch atk.Info.AttackTag {
-					case attacks.AttackTagNormal:
-						na[attributes.DmgP] = (0.06 + 0.02*float64(r)) * float64(stacks)
-						return na
-					case attacks.AttackTagExtra:
-						ca[attributes.DmgP] = (0.045 + 0.015*float64(r)) * float64(stacks)
-						return ca
-					default:
-						return nil
-					}
-				},
-			})
-		}
+		char.AddAttackMod(character.AttackMod{
+			Base: modifier.NewBaseWithHitlag(buffKey, 6*60),
+			Amount: func(atk *info.AttackEvent, t info.Target) []float64 {
+				switch atk.Info.AttackTag {
+				case attacks.AttackTagNormal:
+					na[attributes.DmgP] = (0.06 + 0.02*float64(r)) * float64(stacks)
+					return na
+				case attacks.AttackTagExtra:
+					ca[attributes.DmgP] = (0.045 + 0.015*float64(r)) * float64(stacks)
+					return ca
+				default:
+					return nil
+				}
+			},
+		})
 	}, fmt.Sprintf("ballad-of-the-boundless-blue-%v", char.Base.Key.String()))
 
 	return w, nil
