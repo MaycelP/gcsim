@@ -90,7 +90,7 @@ func init() {
 func (c *char) LowPlungeAttack(p map[string]int) (action.Info, error) {
 	defer c.Core.Player.SetAirborne(player.Grounded)
 	if c.Core.Player.Airborne() == player.AirborneXianyun || c.canBikePlunge {
-		if c.nightsoulState.HasBlessing() {
+		if c.nightsoulState.HasBlessing() && c.armamentState == bike {
 			return c.bikePlungeAttack(lowBikePlungeFrames, lowPlungeHitmark), nil
 		}
 		return c.lowPlungeXY(p), nil
@@ -204,6 +204,7 @@ func (c *char) bikePlungeAttack(bikePlungeFrames []int, delay int) action.Info {
 		Durability:     25,
 		Mult:           skillPlunge[c.TalentLvlSkill()],
 		HitlagFactor:   0.1,
+		IgnoreInfusion: true,
 	}
 	c.Core.QueueAttack(
 		ai,

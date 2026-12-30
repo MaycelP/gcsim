@@ -60,25 +60,37 @@ func (c *char) c2Init() {
 	})
 }
 
+// c2Ring (re)starts the DEF shred loop of the ring; it stops itself once the ring no longer
+// follows the active character.
 func (c *char) c2Ring() {
 	if c.Base.Cons < 2 {
 		return
 	}
-	if !c.isRingFollowing() {
-		return
+	c.c2Src = c.Core.F
+	c.c2RingTask(c.c2Src)()
+}
+
+func (c *char) c2RingTask(src int) func() {
+	return func() {
+		if c.c2Src != src {
+			return
+		}
+		if !c.isRingFollowing() {
+			return
+		}
+		ap := combat.NewCircleHitOnTarget(
+			c.Core.Combat.Player(),
+			info.Point{Y: 1.0},
+			6,
+		)
+		for _, e := range c.Core.Combat.EnemiesWithinArea(ap, nil) {
+			e.AddDefMod(info.DefMod{
+				Base:  modifier.NewBaseWithHitlag("mavuika-c2", 30),
+				Value: -0.2,
+			})
+		}
+		c.QueueCharTask(c.c2RingTask(src), 18)
 	}
-	ap := combat.NewCircleHitOnTarget(
-		c.Core.Combat.Player(),
-		info.Point{Y: 1.0},
-		6,
-	)
-	for _, e := range c.Core.Combat.EnemiesWithinArea(ap, nil) {
-		e.AddDefMod(info.DefMod{
-			Base:  modifier.NewBaseWithHitlag("mavuika-c2", 30),
-			Value: -0.2,
-		})
-	}
-	c.QueueCharTask(c.c2Ring, 18)
 }
 
 func (c *char) c2BikeNA() float64 {
@@ -126,9 +138,13 @@ func (c *char) c4DecayRate() int {
 }
 
 // this is just used for c2
+// below C6 only the Ring of Searing Radiance shreds DEF; at C6 the Flamestrider summons one too.
 func (c *char) isRingFollowing() bool {
+	if !c.nightsoulState.HasBlessing() {
+		return false
+	}
 	if c.Base.Cons < 6 {
-		return c.armamentState == ring && c.nightsoulState.HasBlessing()
+		return c.armamentState == ring
 	}
 	return true
 }
@@ -196,7 +212,7 @@ func (c *char) c6RingAtk(src int) func() {
 			StrikeType:     attacks.StrikeTypePierce,
 			Element:        attributes.Pyro,
 			Durability:     0,
-			Mult:           4.0,
+			Mult:           5.0,
 		}
 		ap := combat.NewCircleHitOnTarget(
 			c.Core.Combat.Player(),

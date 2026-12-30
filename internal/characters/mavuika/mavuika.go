@@ -34,6 +34,7 @@ type char struct {
 	a4stacks           int
 	a4buff             []float64
 	c1buff             []float64
+	c2Src              int
 	c6Src              int
 	savedNormalCounter int
 	caState            ChargeState

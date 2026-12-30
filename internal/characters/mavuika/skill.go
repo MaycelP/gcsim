@@ -114,6 +114,8 @@ func (c *char) enterNightsoulOrRegenerate(points float64) {
 		c.nightsoulState.EnterBlessing(points)
 		c.nightsoulSrc = c.Core.F
 		c.nightsoulPointReduceTask(c.nightsoulSrc)
+		// the armament form may have been set before entering the blessing
+		c.c2Ring()
 		return
 	}
 	c.nightsoulState.GeneratePoints(points)
@@ -154,6 +156,7 @@ func (c *char) enterBike() {
 	c.armamentState = bike
 	c.NormalHitNum = bikeHitNum
 	c.NormalCounter = 0
+	c.c2Ring()
 	c.c6Bike()
 }
 
