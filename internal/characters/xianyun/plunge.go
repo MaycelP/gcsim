@@ -93,7 +93,7 @@ func (c *char) HighPlungeAttack(p map[string]int) (action.Info, error) {
 	}
 
 	switch c.Core.Player.Airborne() {
-	case player.AirborneXianyun:
+	case player.AirborneXianyun, player.AirborneStellarSwirl:
 		return c.highPlungeXY(p), nil
 	default:
 		return action.Info{}, fmt.Errorf("%s high_plunge can only be used while airborne", c.Base.Key.String())
@@ -148,7 +148,7 @@ func (c *char) LowPlungeAttack(p map[string]int) (action.Info, error) {
 	}
 
 	switch c.Core.Player.Airborne() {
-	case player.AirborneXianyun:
+	case player.AirborneXianyun, player.AirborneStellarSwirl:
 		return c.lowPlungeXY(p), nil
 	default:
 		return action.Info{}, fmt.Errorf("%s low_plunge can only be used while airborne", c.Base.Key.String())

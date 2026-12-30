@@ -113,8 +113,10 @@ func (c *char) LowPlungeAttack(p map[string]int) (action.Info, error) {
 	var lowPlungePoiseDMG float64
 	var lowPlungeHitmark int
 	var collisionHitmark int
+	airborne := c.Core.Player.Airborne()
+	boosted := airborne == player.AirborneXianyun || airborne == player.AirborneStellarSwirl
 	switch {
-	case c.Core.Player.Airborne() == player.AirborneXianyun && c.burstJump:
+	case boosted && c.burstJump:
 		a = action.Info{
 			Frames:          frames.NewAbilFunc(lowPlungeFramesXYX),
 			AnimationLength: lowPlungeFramesXYX[action.InvalidAction],
@@ -125,7 +127,7 @@ func (c *char) LowPlungeAttack(p map[string]int) (action.Info, error) {
 		lowPlungeRadius = 4
 		lowPlungeHitmark = lowPlungeHitmarkXYX
 		collisionHitmark = collisionHitmarkXYX
-	case c.Core.Player.Airborne() == player.AirborneXianyun:
+	case boosted:
 		a = action.Info{
 			Frames:          frames.NewAbilFunc(lowPlungeFramesXY),
 			AnimationLength: lowPlungeFramesXY[action.InvalidAction],
@@ -201,8 +203,10 @@ func (c *char) HighPlungeAttack(p map[string]int) (action.Info, error) {
 	var highPlungePoiseDMG float64
 	var highPlungeHitmark int
 	var collisionHitmark int
+	airborne := c.Core.Player.Airborne()
+	boosted := airborne == player.AirborneXianyun || airborne == player.AirborneStellarSwirl
 	switch {
-	case c.Core.Player.Airborne() == player.AirborneXianyun && c.burstJump:
+	case boosted && c.burstJump:
 		a = action.Info{
 			Frames:          frames.NewAbilFunc(highPlungeFramesXYX),
 			AnimationLength: highPlungeFramesXYX[action.InvalidAction],
@@ -213,7 +217,7 @@ func (c *char) HighPlungeAttack(p map[string]int) (action.Info, error) {
 		highPlungeRadius = 6
 		highPlungeHitmark = highPlungeHitmarkXYX
 		collisionHitmark = collisionHitmarkXYX
-	case c.Core.Player.Airborne() == player.AirborneXianyun:
+	case boosted:
 		a = action.Info{
 			Frames:          frames.NewAbilFunc(highPlungeFramesXY),
 			AnimationLength: highPlungeFramesXY[action.InvalidAction],

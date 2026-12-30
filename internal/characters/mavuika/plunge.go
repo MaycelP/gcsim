@@ -89,7 +89,7 @@ func init() {
 // Default = 0
 func (c *char) LowPlungeAttack(p map[string]int) (action.Info, error) {
 	defer c.Core.Player.SetAirborne(player.Grounded)
-	if c.Core.Player.Airborne() == player.AirborneXianyun || c.canBikePlunge {
+	if c.Core.Player.Airborne() == player.AirborneXianyun || c.Core.Player.Airborne() == player.AirborneStellarSwirl || c.canBikePlunge {
 		if c.nightsoulState.HasBlessing() {
 			return c.bikePlungeAttack(lowBikePlungeFrames, lowPlungeHitmark), nil
 		}
@@ -142,7 +142,7 @@ func (c *char) lowPlungeXY(p map[string]int) action.Info {
 func (c *char) HighPlungeAttack(p map[string]int) (action.Info, error) {
 	defer c.Core.Player.SetAirborne(player.Grounded)
 	switch c.Core.Player.Airborne() {
-	case player.AirborneXianyun:
+	case player.AirborneXianyun, player.AirborneStellarSwirl:
 		if c.nightsoulState.HasBlessing() && c.armamentState == bike {
 			return c.bikePlungeAttack(highBikePlungeFrames, highPlungeHitmark), nil
 		}

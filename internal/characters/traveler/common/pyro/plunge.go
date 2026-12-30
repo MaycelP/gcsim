@@ -70,7 +70,7 @@ func (c *Traveler) LowPlungeAttack(p map[string]int) (action.Info, error) {
 	}
 	defer c.Core.Player.SetAirborne(player.Grounded)
 	switch c.Core.Player.Airborne() {
-	case player.AirborneXianyun:
+	case player.AirborneXianyun, player.AirborneStellarSwirl:
 		return c.lowPlungeXY(p), nil
 	default:
 		return action.Info{}, errors.New("low_plunge can only be used while airborne")
@@ -125,12 +125,12 @@ func (c *Traveler) lowPlungeXY(p map[string]int) action.Info {
 func (c *Traveler) HighPlungeAttack(p map[string]int) (action.Info, error) {
 	if c.gender == 0 {
 		// aether not implemented
-		return action.Info{}, fmt.Errorf("%v: action low_plunge not implemented", c.Base.Key)
+		return action.Info{}, fmt.Errorf("%v: action high_plunge not implemented", c.Base.Key)
 	}
 
 	defer c.Core.Player.SetAirborne(player.Grounded)
 	switch c.Core.Player.Airborne() {
-	case player.AirborneXianyun:
+	case player.AirborneXianyun, player.AirborneStellarSwirl:
 		return c.highPlungeXY(p), nil
 	default:
 		return action.Info{}, errors.New("high_plunge can only be used while airborne")

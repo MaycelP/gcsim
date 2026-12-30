@@ -88,7 +88,7 @@ func init() {
 func (c *char) LowPlungeAttack(p map[string]int) (action.Info, error) {
 	defer c.Core.Player.SetAirborne(player.Grounded)
 	switch c.Core.Player.Airborne() {
-	case player.AirborneXianyun:
+	case player.AirborneXianyun, player.AirborneStellarSwirl:
 		if c.StatusIsActive(BurstKey) {
 			return c.lowPlungeBXY(p), nil
 		}
@@ -181,7 +181,7 @@ func (c *char) lowPlungeBXY(p map[string]int) action.Info {
 func (c *char) HighPlungeAttack(p map[string]int) (action.Info, error) {
 	defer c.Core.Player.SetAirborne(player.Grounded)
 	switch c.Core.Player.Airborne() {
-	case player.AirborneXianyun:
+	case player.AirborneXianyun, player.AirborneStellarSwirl:
 		if c.StatusIsActive(BurstKey) {
 			return c.highPlungeBXY(p), nil
 		}

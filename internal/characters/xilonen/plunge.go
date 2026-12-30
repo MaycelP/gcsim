@@ -73,7 +73,7 @@ func init() {
 func (c *char) LowPlungeAttack(p map[string]int) (action.Info, error) {
 	defer c.Core.Player.SetAirborne(player.Grounded)
 	switch c.Core.Player.Airborne() {
-	case player.AirborneXianyun:
+	case player.AirborneXianyun, player.AirborneStellarSwirl:
 		if c.canUseNightsoul() {
 			return action.Info{}, errors.New("xilonen cannot low_plunge while in nightsoul blessing")
 		}
@@ -133,7 +133,7 @@ func (c *char) lowPlungeXY(p map[string]int) action.Info {
 func (c *char) HighPlungeAttack(p map[string]int) (action.Info, error) {
 	defer c.Core.Player.SetAirborne(player.Grounded)
 	switch c.Core.Player.Airborne() {
-	case player.AirborneXianyun:
+	case player.AirborneXianyun, player.AirborneStellarSwirl:
 		return c.highPlungeXY(p), nil
 	default:
 		return action.Info{}, errors.New("high_plunge can only be used while airborne")
