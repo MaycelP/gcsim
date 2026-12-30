@@ -22,9 +22,9 @@ const (
 type char struct {
 	*tmpl.Character
 	riptideDuration int
-	eCast           int  // the frame tartaglia casts E to enter melee stance
-	c4Src           int  // used for c4
-	mlBurstUsed     bool // used for c6
+	eCast           int                    // the frame tartaglia casts E to enter melee stance
+	c4Src           map[info.TargetKey]int // used for c4, one source per enemy
+	mlBurstUsed     bool                   // used for c6
 }
 
 // Initializes character
@@ -38,6 +38,7 @@ func NewChar(s *core.Core, w *character.CharWrapper, _ info.CharacterProfile) er
 	c.NormalHitNum = normalHitNum
 
 	c.riptideDuration = 10 * 60
+	c.c4Src = make(map[info.TargetKey]int)
 
 	w.Character = &c
 

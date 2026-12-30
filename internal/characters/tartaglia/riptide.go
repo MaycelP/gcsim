@@ -39,7 +39,7 @@ func (c *char) rangedBurstApplyRiptide(a info.AttackCB) {
 
 func (c *char) applyRiptide(src string, t *enemy.Enemy) {
 	if c.Base.Cons >= 4 && !t.StatusIsActive(riptideKey) {
-		c.c4Src = c.Core.F
+		c.c4Src[t.Key()] = c.Core.F
 		t.QueueEnemyTask(c.rtC4Tick(c.Core.F, t), 60*3.9)
 	}
 
@@ -57,13 +57,14 @@ func (c *char) applyRiptide(src string, t *enemy.Enemy) {
 // this constellation effect is not subject to ICD.
 func (c *char) rtC4Tick(src int, t *enemy.Enemy) func() {
 	return func() {
-		if c.c4Src != src {
+		if c.c4Src[t.Key()] != src {
 			c.Core.Log.NewEvent("tartaglia c4 src check ignored, src diff", glog.LogCharacterEvent, c.Index()).
 				Write("src", src).
-				Write("new src", c.c4Src)
+				Write("new src", c.c4Src[t.Key()])
 			return
 		}
 		if !t.StatusIsActive(riptideKey) {
+			delete(c.c4Src, t.Key())
 			return
 		}
 
