@@ -128,11 +128,7 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 					} else {
 						dischargeCount = 2
 					}
-					c.previousDischargeCount = dischargeCount
-					if dischargeCount == 0 {
-						return
-					}
-					return
+					break
 				}
 				rand := c.Core.Rand.Float64()
 				switch c.previousDischargeCount {
