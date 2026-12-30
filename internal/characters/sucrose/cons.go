@@ -51,7 +51,7 @@ func (c *char) c6() {
 			AffectedStat: stat,
 			Amount: func() []float64 {
 				c.c6buff[stat] = .20
-				if char.IsHexerei {
+				if c.IsHexerei && char.IsHexerei {
 					c.c6buff[stat] += 0.085714
 				}
 				return c.c6buff
