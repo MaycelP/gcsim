@@ -61,9 +61,11 @@ func (c *char) Aimed(p map[string]int) (action.Info, error) {
 	}
 	weakspot := p["weakspot"]
 
+	// When in the Crowfeather Cover state, a fully-charged arrow will leave a Crowfeather behind after it hits.
+	coverActive := c.Core.Status.Duration(coverKey) > 0 && hold == attacks.AimParamLv1
 	// A1:
 	// While in the Crowfeather Cover state provided by Tengu Stormcall, Aimed Shot charge times are decreased by 60%.
-	skillActive := c.Base.Ascension >= 1 && c.Core.Status.Duration(coverKey) > 0
+	a1Active := c.Base.Ascension >= 1 && coverActive
 
 	ai := info.AttackInfo{
 		ActorIndex:           c.Index(),
@@ -88,7 +90,7 @@ func (c *char) Aimed(p map[string]int) (action.Info, error) {
 
 	var a action.Info
 
-	if skillActive && hold == attacks.AimParamLv1 {
+	if a1Active {
 		ai.Abil += " (A1)"
 		a = action.Info{
 			Frames:          frames.NewAbilFunc(aimedA1Frames),
@@ -119,7 +121,7 @@ func (c *char) Aimed(p map[string]int) (action.Info, error) {
 	)
 
 	// Cover state handling - drops crowfeather, which explodes after 1.5 seconds
-	if skillActive && hold == attacks.AimParamLv1 {
+	if coverActive {
 		ai := info.AttackInfo{
 			ActorIndex: c.Index(),
 			Abil:       "Tengu Juurai: Ambush",
@@ -135,8 +137,10 @@ func (c *char) Aimed(p map[string]int) (action.Info, error) {
 
 		// TODO: snapshot?
 		// Particles are emitted after the ambush thing hits
-		c.Core.QueueAttack(ai, ap, aimedA1Hitmark, aimedA1Hitmark+travel+90, c.makeA4CB(), c.particleCB)
-		c.attackBuff(ap, aimedA1Hitmark+travel+90+1)
+		// the arrow is released at the hitmark of the shot (earlier with A1)
+		release := a.CanQueueAfter
+		c.Core.QueueAttack(ai, ap, release, release+travel+90, c.makeA4CB(), c.particleCB, c.makeC1CB())
+		c.attackBuff(ap, release+travel+90+1)
 
 		c.Core.Status.Delete(coverKey)
 	}

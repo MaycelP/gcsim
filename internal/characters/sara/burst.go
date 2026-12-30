@@ -47,15 +47,7 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 		Mult:       burstMain[c.TalentLvlBurst()],
 	}
 
-	var c1cb info.AttackCBFunc
-	if c.Base.Cons >= 1 {
-		c1cb = func(a info.AttackCB) {
-			if a.Target.Type() != info.TargettableEnemy {
-				return
-			}
-			c.c1()
-		}
-	}
+	c1cb := c.makeC1CB()
 
 	burstInitialDirection := c.Core.Combat.Player().Direction()
 	burstInitialPos := c.Core.Combat.PrimaryTarget().Pos()

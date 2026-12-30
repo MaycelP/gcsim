@@ -53,7 +53,7 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 		}
 		ap := combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 6)
 
-		c.Core.QueueAttack(ai, ap, 50, c2Hitmark, c.makeA4CB())
+		c.Core.QueueAttack(ai, ap, 50, c2Hitmark, c.makeA4CB(), c.makeC1CB())
 		c.attackBuff(ap, c2Hitmark+1)
 	}
 

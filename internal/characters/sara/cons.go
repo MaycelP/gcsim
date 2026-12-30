@@ -28,6 +28,20 @@ func (c *char) c1() {
 		Write("new_cooldown", c.Cooldown(action.ActionSkill))
 }
 
+// When Tengu Juurai grants characters ATK Bonuses or hits opponents, the CD of Tengu Stormcall is decreased by 1s.
+// This is the hit half; attackBuff has the ATK Bonus half. Both share the 3s ICD.
+func (c *char) makeC1CB() info.AttackCBFunc {
+	if c.Base.Cons < 1 {
+		return nil
+	}
+	return func(a info.AttackCB) {
+		if a.Target.Type() != info.TargettableEnemy {
+			return
+		}
+		c.c1()
+	}
+}
+
 func (c *char) c6Init() {
 	if c.Base.Cons < 6 {
 		return
