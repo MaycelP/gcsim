@@ -115,6 +115,8 @@ func (c *char) restorePointsTask(src int) {
 		}
 		if !c.StatusIsActive(burstStatus) {
 			c.c4Stacks = 0
+			// the Kinetic Energy Scale left the field: Nightsoul's Blessing ends
+			c.exitNightsoul()
 			return
 		}
 
