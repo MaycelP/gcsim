@@ -71,7 +71,7 @@ func (c *char) a4() {
 		})
 		// 6% every 2s for 10s part (5 times)
 		c.QueueCharTask(c.a4DotHeal(0), a4DoTHealInterval)
-	}, "hutao-c6")
+	}, "dehya-a4")
 }
 
 // don't need source because it is impossible for multiple a4s to be up at the same time
