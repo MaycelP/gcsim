@@ -31,7 +31,8 @@ func init() {
 func (c *char) Burst(p map[string]int) (action.Info, error) {
 	mult := burst[c.TalentLvlBurst()]
 	if c.StatusIsActive(skillKey) {
-		mult += burstBonus[c.TalentLvlBurst()]
+		// the Song of Ages Past bonus multiplies the Max HP multiplier
+		mult *= 1 + burstBonus[c.TalentLvlBurst()]
 	}
 
 	ai := info.AttackInfo{
