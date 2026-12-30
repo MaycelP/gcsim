@@ -60,7 +60,11 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 		},
 	})
 
+	// these events fire for any on-field character; only the wielder's actions count
 	c.Events.Subscribe(event.OnStateChange, func(args ...any) {
+		if c.Player.Active() != char.Index() {
+			return
+		}
 		next := args[1].(action.AnimationState)
 		if next == action.PlungeAttackState {
 			char.AddStatus(plungeBuff, 15*60, true)
@@ -68,10 +72,16 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 	}, fmt.Sprintf("vividnotions-plunge-%s", char.Base.Key.String()))
 
 	c.Events.Subscribe(event.OnSkill, func(args ...any) {
+		if c.Player.Active() != char.Index() {
+			return
+		}
 		char.AddStatus(skillBurstBuff, 15*60, true)
 	}, fmt.Sprintf("vividnotions-skill-%s", char.Base.Key.String()))
 
 	c.Events.Subscribe(event.OnBurst, func(args ...any) {
+		if c.Player.Active() != char.Index() {
+			return
+		}
 		char.AddStatus(skillBurstBuff, 15*60, true)
 	}, fmt.Sprintf("vividnotions-burst-%s", char.Base.Key.String()))
 
