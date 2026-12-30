@@ -55,6 +55,7 @@ func NewChar(s *core.Core, w *character.CharWrapper, _ info.CharacterProfile) er
 }
 
 func (c *char) Init() error {
+	c.a1DmgMult = 1.0
 	c.a1HealMult = 1.0
 	c.a1Init()
 	c.a4Init()
