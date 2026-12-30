@@ -38,6 +38,7 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 	})
 
 	c.burstSrc = c.Core.F
+	c.burstPactsworn = true
 	c.a1OnBurst()
 
 	c.SetCD(action.ActionBurst, 1200)
@@ -46,8 +47,8 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 	if c.Base.Cons >= 1 {
 		c.c1()
 	}
-	c.c1RevelationOnPactsworn(712)
 	c.c2RevelationOnPactsworn()
+	c.c1RevelationOnPactsworn(712)
 	c.c6OnA1Skill()
 
 	return action.Info{
@@ -79,6 +80,7 @@ func (c *char) burstInit() {
 		prev := args[0].(int)
 		if prev == c.Index() {
 			c.DeleteStatus(burstKey)
+			c.c6Cancel()
 		}
 	}, "cyno-burst-clear")
 }

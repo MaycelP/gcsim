@@ -16,6 +16,7 @@ type char struct {
 	burstEM        []float64
 	burstExtension int
 	burstSrc       int
+	burstPactsworn bool // the current Pactsworn Pathclearer came from the burst (not the skill)
 	c1AtkSpd       []float64
 	c1EM           []float64
 	c2Stacks       int

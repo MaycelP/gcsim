@@ -39,12 +39,16 @@ func (c *char) revelationOnSkill() {
 		},
 	})
 	c.burstSrc = c.Core.F
+	// the burst's Pactsworn Pathclearer (if that was the last one) has ended,
+	// and its Day of the Jackal stacks with it
+	c.c6Cancel()
+	c.burstPactsworn = false
 
 	// cannot extend the duration of Pactsworn when the state is granted by the
 	// revelation passive
 	c.burstExtension = 2
 	c.a1OnSkillRevelation()
 
-	c.c1RevelationOnPactsworn(dur)
 	c.c2RevelationOnPactsworn()
+	c.c1RevelationOnPactsworn(dur)
 }

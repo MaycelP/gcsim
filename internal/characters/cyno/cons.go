@@ -97,14 +97,21 @@ func (c *char) addC1RevelationBuff(ch *character.CharWrapper, dur int) {
 	})
 }
 
+// The upgraded C2 stacks last as long as Together We Rise, so one gained while no
+// party member has it starts without stacks. Call before adding the new one.
 func (c *char) c2RevelationOnPactsworn() {
-	if c.Base.Cons < 1 {
+	if c.Base.Cons < 2 {
 		return
 	}
 	if !c.revelation {
 		return
 	}
-	c.c2Stacks = 0
+	for _, ch := range c.Core.Player.Chars() {
+		if ch.StatusIsActive(c1RevKey) {
+			return
+		}
+	}
+	c.c2RevStacks = 0
 }
 
 // When Cyno's Normal Attacks hit opponents, his Electro DMG Bonus will
@@ -238,6 +245,10 @@ func (c *char) c4Init() {
 			c.AddEnergy("cyno-c4-revelation", 20)
 			return
 		}
+		// only in the Pactsworn Pathclearer state triggered by the burst
+		if !c.burstPactsworn || !c.StatusIsActive(burstKey) {
+			return
+		}
 		if c.c4Counter > 4 { // counting from 0 to 4, 5 instances max
 			return
 		}
@@ -280,6 +291,8 @@ func (c *char) c6OnA1Skill() {
 
 // When he hits opponents with Normal Attacks, he will consume 1 stack of "Day of the Jackal" to fire off one Duststalker Bolt.
 // "Day of the Jackal" lasts for 8s. Max 8 stacks. It will be canceled once Pactsworn Pathclearer ends.
+// (upgraded: Max 8 stacks for each instance of Pactsworn Pathclearer. It will be canceled once
+// Pactsworn Pathclearer from Sacred Rite: Wolf's Swiftness ends.)
 // If Cyno is affected by Together We Rise, he will fire one Duststalker Bolt - Starsame instead.
 // A maximum of 1 Duststalker Bolt can be unleashed this way every 0.4s.
 // You must first unlock the Passive Talent "Featherfall Judgment."
@@ -358,4 +371,17 @@ func (c *char) makeC6CB() info.AttackCBFunc {
 			0,
 		)
 	}
+}
+
+// "Day of the Jackal" is canceled once the burst's Pactsworn Pathclearer ends.
+// Unknown for a skill-granted one, so those stacks are left alone.
+func (c *char) c6Cancel() {
+	if c.Base.Cons < 6 {
+		return
+	}
+	if !c.burstPactsworn {
+		return
+	}
+	c.c6Stacks = 0
+	c.DeleteStatus(c6Key)
 }
