@@ -13,7 +13,8 @@ func (c *char) a1() {
 		if c.Tags["shielded"] == 0 {
 			return 0, false
 		}
-		return float64(c.Tags["a1"]) * 0.05, true
+		// returning true would remove the mod; the passive lasts the whole run
+		return float64(c.Tags["a1"]) * 0.05, false
 	})
 }
 

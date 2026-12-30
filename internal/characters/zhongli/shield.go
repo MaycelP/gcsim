@@ -96,9 +96,9 @@ func (s *shd) OnDamage(dmg float64, ele attributes.Element, bonus float64) (floa
 		})
 	}
 	if !ok {
+		// Fortify lasts until the Jade Shield disappears: the breaking hit leaves no stack
 		s.c.removeJadeShield()
-	}
-	if s.c.Tags["a1"] < 5 {
+	} else if s.c.Tags["a1"] < 5 {
 		s.c.Tags["a1"]++
 	}
 	return taken, ok
