@@ -28,6 +28,10 @@ func (c *char) a1() {
 		if c.StatusIsActive(a1IcdKey) {
 			return
 		}
+		// only while Noelle is off the field
+		if c.Core.Player.Active() == c.Index() {
+			return
+		}
 		active := c.Core.Player.ActiveChar()
 		if active.CurrentHPRatio() >= 0.3 {
 			return
@@ -48,7 +52,7 @@ func (c *char) a1() {
 			ShieldType: shield.NoelleA1,
 			Name:       "Devotion (Shield)",
 			HP:         snap.Stats.TotalDEF() * 4,
-			Ele:        attributes.Cryo,
+			Ele:        attributes.Geo,
 			Expires:    c.Core.F + 1200, // 20 sec
 		})
 	}, "noelle-a1")
