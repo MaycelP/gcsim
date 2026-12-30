@@ -12,8 +12,10 @@ import (
 )
 
 var (
-	attackFrames   [][]int
-	attackHitmarks = [][]int{{10}, {8}, {14, 20}, {39}}
+	attackFrames [][]int
+	// N4 is 3 hits ("4-Hit DMG x3").
+	// TODO: count frames; all 3 hits use the one known hitmark
+	attackHitmarks = [][]int{{10}, {8}, {14, 20}, {39, 39, 39}}
 
 	attackSkillTapFrames []int
 )
@@ -73,7 +75,7 @@ func (c *char) Attack(p map[string]int) (action.Info, error) {
 		Mult:       attack[c.NormalCounter][c.TalentLvlAttack()],
 	}
 
-	for hitmark := range attackHitmarks[c.NormalCounter] {
+	for _, hitmark := range attackHitmarks[c.NormalCounter] {
 		c.Core.QueueAttack(
 			ai,
 			combat.NewBoxHit(
@@ -101,7 +103,7 @@ func (c *char) Attack(p map[string]int) (action.Info, error) {
 func (c *char) attackSkillTap(_ map[string]int) action.Info {
 	ai := info.AttackInfo{
 		ActorIndex:     c.Index(),
-		Abil:           fmt.Sprintf("Normal %v", c.NormalCounter),
+		Abil:           "Multitarget Fire Tap",
 		AttackTag:      attacks.AttackTagNormal,
 		AdditionalTags: []attacks.AttackTag{attacks.AttackTagNightsoul},
 		ICDTag:         attacks.ICDTagChascaTap,
@@ -109,7 +111,7 @@ func (c *char) attackSkillTap(_ map[string]int) action.Info {
 		StrikeType:     attacks.StrikeTypeDefault,
 		Element:        attributes.Anemo,
 		Durability:     25,
-		Mult:           attack[c.NormalCounter][c.TalentLvlAttack()],
+		Mult:           skillNA[c.TalentLvlSkill()],
 	}
 
 	windup := 7

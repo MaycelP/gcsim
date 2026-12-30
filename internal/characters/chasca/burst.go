@@ -63,8 +63,6 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 	ai.ICDTag = attacks.ICDTagChascaBurst
 	ai.ICDGroup = attacks.ICDGroupChascaBurst
 
-	var c4cb info.AttackCBFunc
-
 	enemies := c.Core.Combat.EnemiesWithinArea(ap, nil)
 	burstBullets := make([]attributes.Element, 0, 6)
 	burstBullets = append(burstBullets, c.partyPHECTypes...)
@@ -74,6 +72,8 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 	})
 	burstFrame := c.Core.F
 	for i := range 6 {
+		// only Radiant Soulseeker Shells trigger C4
+		var c4cb info.AttackCBFunc
 		switch {
 		case i < len(burstBullets):
 			ele := burstBullets[i]

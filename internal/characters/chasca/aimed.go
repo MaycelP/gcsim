@@ -213,6 +213,14 @@ func (c *char) fireBullets() {
 
 	// TODO: get the actual target aquire range
 	enemies := c.Core.Combat.EnemiesWithinArea(combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 10), nil)
+	if len(enemies) == 0 {
+		// no opponent in range to choose: the shells have nothing to be fired at
+		c.Core.Log.NewEvent("no enemy in range for shadowhunt shells", glog.LogCharacterEvent, c.Index()).
+			Write("bullets", c.bulletsCharged)
+		c.bulletsCharged = 0
+		c.aimSrc = -1
+		return
+	}
 	for i := 0; i < c.bulletsCharged; i++ {
 		bulletElem := c.bulletsToFire[c.bulletsCharged-1-i] // get bullets starting from the back
 		hitDelay := skillAimHitmarks[i]
