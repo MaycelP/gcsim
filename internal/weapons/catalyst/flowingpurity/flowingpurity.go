@@ -60,13 +60,17 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 			},
 		})
 
+		// debt already holds any owed bond, so add only the newly granted bond
+		prevDebt := 0.0
 		if !char.StatusIsActive(bondKey) {
 			debt = 0
+		} else {
+			prevDebt = char.CurrentHPDebt()
 		}
 		char.AddStatus(bondKey, -1, true)
 
 		char.ModifyHPDebtByRatio(hp)
-		debt += char.CurrentHPDebt()
+		debt += char.CurrentHPDebt() - prevDebt
 		bondDMGP := (debt / 1000) * bondPercentage // use hp debt since you only get the buff after clearing bond anyway
 		if bondDMGP > bondDMGPCap {
 			bondDMGP = bondDMGPCap
