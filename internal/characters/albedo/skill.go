@@ -117,6 +117,10 @@ func (c *char) skillHook() {
 		if atk.Info.Abil == skillAbilInitial {
 			return
 		}
+		// Tectonic Tide DMG and Fatal Blossom DMG will not generate Transient Blossoms
+		if atk.Info.ActorIndex == c.Index() && atk.Info.AttackTag == attacks.AttackTagElementalBurst {
+			return
+		}
 		if dmg == 0 {
 			return
 		}
