@@ -113,6 +113,7 @@ func (c *char) makePressParticleCB() info.AttackCBFunc {
 		if done {
 			return
 		}
+		done = true
 		// Skill actually moves you in game - actual catch is anywhere from 90-110 frames, take 100 as an average
 		c.Core.QueueParticle(c.Base.Key.String(), 3, attributes.Cryo, c.ParticleDelay)
 	}

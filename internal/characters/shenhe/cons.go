@@ -44,6 +44,11 @@ func (c *char) c2Init() {
 			return
 		}
 
+		// the bonus is Cryo CRIT DMG: the Stellar Swirl hit itself is Anemo DMG
+		if atk.Info.Element != attributes.Cryo {
+			return
+		}
+
 		char := c.Core.Player.Chars()[atk.Info.ActorIndex]
 
 		if !char.StatModIsActive(c2BuffKey) {
