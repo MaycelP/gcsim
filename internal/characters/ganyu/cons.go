@@ -29,7 +29,7 @@ func (c *char) c1() info.AttackCBFunc {
 			return
 		}
 		e.AddResistMod(info.ResistMod{
-			Base:  modifier.NewBaseWithHitlag(c1Key, 300),
+			Base:  modifier.NewBaseWithHitlag(c1Key, 6*60),
 			Ele:   attributes.Cryo,
 			Value: -0.15,
 		})
