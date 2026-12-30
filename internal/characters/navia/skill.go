@@ -180,6 +180,10 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 					}
 				}
 				c.Core.Log.NewEvent(fmt.Sprintf("target %v hit %v times", t.Key(), hits), glog.LogCharacterEvent, c.Index())
+				// an enemy that no Shardshot hits takes no attack at all
+				if hits == 0 {
+					continue
+				}
 				// Applies damage based on the hits
 				ai.Mult = skillshotgun[c.TalentLvlSkill()] * skillMultiplier[hits]
 				c.Core.QueueAttackWithSnap(
