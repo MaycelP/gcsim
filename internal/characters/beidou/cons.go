@@ -13,6 +13,14 @@ const c4Key = "beidou-c4"
 
 // Upon being attacked, Beidou's Normal Attacks gain an additional instance of 20% Electro DMG for 10s.
 func (c *char) c4Init() {
+	// she only has to be attacked: a hit that her shield absorbs completely counts too
+	c.Core.Events.Subscribe(event.OnPlayerHit, func(args ...any) {
+		if args[0].(int) != c.Index() {
+			return
+		}
+		c.c4Trigger("c4 triggered on hit")
+	}, c4Key+"-hit")
+	// sources that model a hit on the active character as an external HP drain
 	c.Core.Events.Subscribe(event.OnPlayerHPDrain, func(args ...any) {
 		di := args[0].(*info.DrainInfo)
 		if !di.External {
@@ -21,10 +29,14 @@ func (c *char) c4Init() {
 		if c.Core.Player.Active() != c.Index() {
 			return
 		}
-		c.AddStatus(c4Key, 10*60, true)
-		c.Core.Log.NewEvent("c4 triggered on damage", glog.LogCharacterEvent, c.Index()).
-			Write("expiry", c.StatusExpiry(c4Key))
+		c.c4Trigger("c4 triggered on damage")
 	}, c4Key)
+}
+
+func (c *char) c4Trigger(msg string) {
+	c.AddStatus(c4Key, 10*60, true)
+	c.Core.Log.NewEvent(msg, glog.LogCharacterEvent, c.Index()).
+		Write("expiry", c.StatusExpiry(c4Key))
 }
 
 // TODO: this should also be added to her CA
