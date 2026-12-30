@@ -18,7 +18,7 @@ type char struct {
 	nightsoulSrc   int
 	momentumStacks int
 	momentumSrc    int
-	a4Stacks       int
+	a4Stacks       []int // expiry frame of each Wavechaser's Exploits stack
 	c1Done         bool
 
 	a1Count int

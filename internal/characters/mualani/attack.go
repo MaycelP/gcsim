@@ -126,7 +126,7 @@ func (c *char) sharkBite(p map[string]int) action.Info {
 
 	c.QueueCharTask(func() {
 		c.momentumStacks = 0
-		mult := bite[c.TalentLvlSkill()] + momentumBonus[c.TalentLvlSkill()]*float64(momentumStacks) + c.c1()
+		mult := bite[c.TalentLvlSkill()] + momentumBonus[c.TalentLvlSkill()]*float64(momentumStacks)
 		ai := info.AttackInfo{
 			ActorIndex:     c.Index(),
 			Abil:           fmt.Sprintf("Sharky's Bite (%v momentum)", momentumStacks),
@@ -139,9 +139,12 @@ func (c *char) sharkBite(p map[string]int) action.Info {
 			Durability:     25,
 		}
 
+		// only a Sharky's Surging Bite generates a Puffer
+		var a1cb info.AttackCBFunc
 		if momentumStacks >= 3 {
 			ai.Abil = "Sharky's Surging Bite"
-			mult += surgingBite[c.TalentLvlSkill()]
+			mult += surgingBite[c.TalentLvlSkill()] + c.c1()
+			a1cb = c.a1cb()
 		}
 
 		primaryEnemy, ok := c.Core.Combat.PrimaryTarget().(info.Enemy)
@@ -167,7 +170,7 @@ func (c *char) sharkBite(p map[string]int) action.Info {
 			0,
 			c.particleCB,
 			c.removeEnemyMarkCB,
-			c.a1cb(),
+			a1cb,
 		)
 
 		ai.Abil = "Shark Missile"
