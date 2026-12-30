@@ -52,7 +52,9 @@ func NewSet(c *core.Core, char *character.CharWrapper, count int, param map[stri
 
 	if count >= 4 {
 		c.Events.Subscribe(event.OnHeal, s.OnHeal(), fmt.Sprintf("sodp-4pc-heal-accumulation-%v", char.Base.Key.String()))
-		c.Events.Subscribe(event.OnEnemyHit, s.OnEnemyHit(), fmt.Sprintf("waves-of-days-past-%v", char.Base.Key.String()))
+		// Waves of Days Past is one team-wide effect, so its hit hook has one key: a key per
+		// wearer would apply the bonus and use a charge once per wearer
+		c.Events.Subscribe(event.OnEnemyHit, s.OnEnemyHit(), "sodp-4pc-waves-of-days-past")
 	}
 
 	return &s, nil
