@@ -71,6 +71,9 @@ func NewSet(c *core.Core, char *character.CharWrapper, count int, param map[stri
 		if !ok {
 			return
 		}
+		if ae.Info.ActorIndex != char.Index() {
+			return
+		}
 
 		// Frozen check first so we don't mistaken coexisting cryo
 		if r.AuraContains(attributes.Frozen) {
