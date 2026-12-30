@@ -47,11 +47,7 @@ func (c *char) a4() {
 		return
 	}
 
-	if c.grimheartStacks < 2 {
-		c.grimheartStacks++
-	}
-	c.Core.Log.NewEvent("eula: grimheart stack", glog.LogCharacterEvent, c.Index()).
-		Write("current count", c.grimheartStacks)
+	c.addGrimheartStack()
 
 	c.ResetActionCooldown(action.ActionSkill)
 	c.Core.Log.NewEvent("eula a4 reset skill cd", glog.LogCharacterEvent, c.Index())
